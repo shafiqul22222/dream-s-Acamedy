@@ -46,8 +46,12 @@
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://i.postimg.cc">
+    <link rel="dns-prefetch" href="https://i.ibb.co">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
     <script>
     (function () {
@@ -63,8 +67,7 @@
     })();
     </script>
 
-    <!-- Certificate Generator Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Certificate PDF library is loaded on demand (see loadHtml2Pdf) -->
 
     <!-- ==================== GOOGLE BRAND SCHEMA (STRUCTURED DATA) ==================== -->
     <script type="application/ld+json">
@@ -2573,7 +2576,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
     <header class="main-header">
         <div class="container">
             <a href="#home" class="logo" title="Dreams Academy (ড্রিমস একাডেমি)">
-                <img id="header-logo-img" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy - ড্রিমস একাডেমি Official Logo">
+                <img decoding="async" fetchpriority="high" id="header-logo-img" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy - ড্রিমস একাডেমি Official Logo">
             </a>
             <nav class="main-nav" aria-label="Main Navigation">
                 <ul>
@@ -2615,7 +2618,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                         </div>
                         <div class="profile-dropdown" id="profile-dropdown">
                             <div class="profile-dropdown-header">
-                                <img src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Dreams Academy Student Profile">
+                                <img loading="lazy" decoding="async" src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Dreams Academy Student Profile">
                                 <h4>Student Name</h4>
                                 <p>student@email.com</p>
                             </div>
@@ -2662,7 +2665,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
             <div class="login-card">
                 <button class="close-modal-btn" aria-label="Close">&times;</button>
                 <div class="modal-info-panel">
-                    <a href="#home" class="logo"><img id="header-logo-img-modal" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy Logo"></a>
+                    <a href="#home" class="logo"><img loading="lazy" decoding="async" id="header-logo-img-modal" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy Logo"></a>
                     <h2>Welcome Back</h2>
                     <p>Enter your credentials to continue your skill development journey at Dreams Academy.</p>
                 </div>
@@ -2695,7 +2698,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
             <div class="login-card">
                 <button class="close-modal-btn" aria-label="Close">&times;</button>
                 <div class="modal-info-panel">
-                    <a href="#home" class="logo"><img id="header-logo-img-modal2" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy Logo"></a>
+                    <a href="#home" class="logo"><img loading="lazy" decoding="async" id="header-logo-img-modal2" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy Logo"></a>
                     <h2>Start Your Journey</h2>
                     <p>Join over 1,200+ thriving learners mastering remote earnings and online skills today at Dreams Academy.</p>
                 </div>
@@ -2810,7 +2813,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                 <div>
                     <div class="checkout-section-title"><span>কোর্সের বিবরণ</span><span>মূল্য</span></div>
                     <div class="checkout-item-details">
-                        <img id="checkout-item-img" src="https://i.postimg.cc/KzHvk0wq/Black-White-Modern-Initial-Logo-250-x-110-px.png" alt="Dreams Academy কোর্স কার্ট">
+                        <img loading="lazy" decoding="async" id="checkout-item-img" src="https://i.postimg.cc/KzHvk0wq/Black-White-Modern-Initial-Logo-250-x-110-px.png" alt="Dreams Academy কোর্স কার্ট">
                         <div class="checkout-item-info">
                             <h4 id="checkout-item-name">Loading Course...</h4>
                             <p>ড্রিমস একাডেমি - আপনার স্কিল ও ইনকামের সম্পূর্ণ নিশ্চয়তা।</p>
@@ -2836,11 +2839,11 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     <div class="payment-methods">
                         <label class="payment-method-label active">
                             <div class="pm-left"><input type="radio" name="payment_method" value="bkash" checked> বিকাশ (bKash)</div>
-                            <div class="pm-right"><img src="https://i.postimg.cc/y8gQQgPV/image-removebg-preview.png" alt="bKash Payment - Dreams Academy"></div>
+                            <div class="pm-right"><img loading="lazy" decoding="async" src="https://i.postimg.cc/y8gQQgPV/image-removebg-preview.png" alt="bKash Payment - Dreams Academy"></div>
                         </label>
                         <label class="payment-method-label">
                             <div class="pm-left"><input type="radio" name="payment_method" value="other"> কার্ড বা অন্যান্য</div>
-                            <div class="pm-right" style="display: flex; gap: 8px;"><img src="https://i.postimg.cc/KvrqdhXJ/image-removebg-preview-(2).png" alt="Visa Card - Dreams Academy" style="height: 22px;"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard - Dreams Academy" style="height: 22px;"></div>
+                            <div class="pm-right" style="display: flex; gap: 8px;"><img loading="lazy" decoding="async" src="https://i.postimg.cc/KvrqdhXJ/image-removebg-preview-(2).png" alt="Visa Card - Dreams Academy" style="height: 22px;"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard - Dreams Academy" style="height: 22px;"></div>
                         </label>
                     </div>
                     <button type="button" class="btn-pay-now" id="checkout-pay-btn">পেমেন্টে এগিয়ে যান <span class="material-symbols-outlined">arrow_forward</span></button>
@@ -2851,10 +2854,10 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
         <!-- bKash Modal -->
         <div class="login-modal hidden" id="payment-modal">
             <div class="login-card bk-card">
-                <div class="bk-header"><img src="https://i.postimg.cc/44jBKNGq/image-removebg-preview-(1).png" alt="bKash Payment - Dreams Academy"></div>
+                <div class="bk-header"><img loading="lazy" decoding="async" src="https://i.postimg.cc/44jBKNGq/image-removebg-preview-(1).png" alt="bKash Payment - Dreams Academy"></div>
                 <div class="bk-merchant">
                     <div class="bk-m-left">
-                        <img class="bk-m-logo" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy">
+                        <img loading="lazy" decoding="async" class="bk-m-logo" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy">
                         <div><strong>Dreams Academy</strong><span id="bkash-invoice-no">Inv No: DA-12345678</span></div>
                     </div>
                     <div class="bk-amount" id="bkash-step1-amount">৳0.00</div>
@@ -3060,7 +3063,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                         </div>
                     </div>
                     <div class="hero-image-wrapper">
-                        <img id="hero-image" src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy Student Learning Skills - ড্রিমস একাডেমি শিক্ষার্থী">
+                        <img decoding="async" fetchpriority="high" id="hero-image" src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy Student Learning Skills - ড্রিমস একাডেমি শিক্ষার্থী">
                     </div>
                 </div>
             </section>
@@ -3082,7 +3085,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                 <div class="container">
                     <h2 class="section-title">Why Dreams Academy (কেন ড্রিমস একাডেমি)</h2>
                     <div class="about-grid">
-                        <div class="about-image"><img id="about-us-image" src="https://i.postimg.cc/KvZtVNGT/Green-and-White-Modern-Digital-Marketing-Agency-Professional-Instagram-Post.png" alt="Dreams Academy Classroom and Mentorship - ড্রিমস একাডেমি"></div>
+                        <div class="about-image"><img loading="lazy" decoding="async" id="about-us-image" src="https://i.postimg.cc/KvZtVNGT/Green-and-White-Modern-Digital-Marketing-Agency-Professional-Instagram-Post.png" alt="Dreams Academy Classroom and Mentorship - ড্রিমস একাডেমি"></div>
                         <div class="about-content">
                             <h3>Empowering You with In-Demand Practical Skills at Dreams Academy</h3>
                             <p>ড্রিমস একাডেমি (Dreams Academy) আপনাকে ফ্রিল্যান্সিং ও আধুনিক স্কিল নিয়ে সঠিক পথে পরিচালিত করতে প্রতিশ্রুতিবদ্ধ। রিয়েল-টাইম সাপোর্ট, লাইভ প্রজেক্ট সেশন এবং সঠিক মেথডলজির মাধ্যমে আমরা আপনার সফল ক্যারিয়ার নিশ্চিত করি।</p>
@@ -3162,7 +3165,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                                     </div>
                                 </div>
                             </div>
-                            <div class="contact-img-wrapper"><img id="contact-us-image" src="https://i.ibb.co/mcxJLzJ/portrait-happy-male-student-with-backpack-holding-mobile-phone.png" alt="Dreams Academy Helpline Support - ড্রিমস একাডেমি সাপোর্ট"></div>
+                            <div class="contact-img-wrapper"><img loading="lazy" decoding="async" id="contact-us-image" src="https://i.ibb.co/mcxJLzJ/portrait-happy-male-student-with-backpack-holding-mobile-phone.png" alt="Dreams Academy Helpline Support - ড্রিমস একাডেমি সাপোর্ট"></div>
                         </div>
                     </div>
                 </div>
@@ -3176,7 +3179,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     <h2 class="section-title">Dreams Academy Blog & Insights</h2>
                     <div class="blog-grid">
                         <div class="blog-card">
-                            <img src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy Article on Online Surveys" class="blog-thumbnail" style="background: var(--navy-card);">
+                            <img loading="lazy" decoding="async" src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy Article on Online Surveys" class="blog-thumbnail" style="background: var(--navy-card);">
                             <div class="blog-content">
                                 <span class="blog-date">21 Jun 2026</span>
                                 <h3>How to Start Earning with Online Surveys - Dreams Academy</h3>
@@ -3185,7 +3188,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                             </div>
                         </div>
                         <div class="blog-card">
-                            <img src="https://i.postimg.cc/KvZtVNGT/Green-and-White-Modern-Digital-Marketing-Agency-Professional-Instagram-Post.png" alt="Dreams Academy Article on Remote Skills" class="blog-thumbnail">
+                            <img loading="lazy" decoding="async" src="https://i.postimg.cc/KvZtVNGT/Green-and-White-Modern-Digital-Marketing-Agency-Professional-Instagram-Post.png" alt="Dreams Academy Article on Remote Skills" class="blog-thumbnail">
                             <div class="blog-content">
                                 <span class="blog-date">15 Jun 2026</span>
                                 <h3>5 High-Paying Remote Skills by Dreams Academy</h3>
@@ -3237,7 +3240,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                 <div class="container dashboard-container">
                     <aside class="dashboard-sidebar">
                         <div class="sidebar-welcome-card dx-profile">
-                            <div class="sidebar-user"><img src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Dreams Academy Student Avatar" class="sidebar-avatar-img"><div><h4>Hi, Student</h4><span class="dx-pill">Student</span></div></div>
+                            <div class="sidebar-user"><img loading="lazy" decoding="async" src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Dreams Academy Student Avatar" class="sidebar-avatar-img"><div><h4>Hi, Student</h4><span class="dx-pill">Student</span></div></div>
                             <span class="dx-sid" id="dx-sid" style="position:relative;z-index:1;">Student ID: -</span>
                         </div>
                         <nav class="sidebar-nav">
@@ -3369,7 +3372,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                                 </div>
                                 <div class="profile-summary">
                                     <div class="profile-avatar-wrapper">
-                                        <img class="profile-avatar" id="profile-page-avatar" src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Profile Avatar">
+                                        <img loading="lazy" decoding="async" class="profile-avatar" id="profile-page-avatar" src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Profile Avatar">
                                         <label for="profile-image-upload" class="avatar-upload-label"><span class="material-symbols-outlined" style="font-size: 18px;">photo_camera</span></label>
                                         <input type="file" id="profile-image-upload" accept="image/*" style="display: none;">
                                     </div>
@@ -3498,7 +3501,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
         <div id="certificate-template" style="width: 1056px; height: 816px; padding: 40px; position: relative; background-color: #fff; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box;">
             <div style="border: 10px double #0284c7; width: 100%; height: 100%; padding: 40px 60px; position: relative; background: #ffffff; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: center;">
                 <div style="width: 100%; padding-top: 20px;">
-                    <img src="https://i.postimg.cc/KzHvk0wq/Black-White-Modern-Initial-Logo-250-x-110-px.png" style="height: 65px; margin-bottom: 18px;" alt="Dreams Academy Certificate Logo">
+                    <img loading="lazy" decoding="async" src="https://i.postimg.cc/KzHvk0wq/Black-White-Modern-Initial-Logo-250-x-110-px.png" style="height: 65px; margin-bottom: 18px;" alt="Dreams Academy Certificate Logo">
                     <h1 style="font-size: 46px; font-weight: 800; color: #0f214d; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 8px;">Certificate of Completion</h1>
                     <p style="font-size: 19px; color: #475569; margin-top: 15px; margin-bottom: 12px;">This is proudly presented to</p>
                     <h2 id="cert-student-name" style="font-size: 44px; font-weight: 700; color: #020617; border-bottom: 2px solid #0284c7; display: inline-block; padding-bottom: 4px; margin-bottom: 16px; font-style: italic;">Student Name</h2>
@@ -3527,7 +3530,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <a href="#home" class="logo" title="Dreams Academy" style="margin-bottom: 20px;"><img id="footer-logo-img" src="https://i.postimg.cc/KzHvk0wq/Black-White-Modern-Initial-Logo-250-x-110-px.png" alt="Dreams Academy - ড্রিমস একাডেমি Footer Logo"></a>
+                    <a href="#home" class="logo" title="Dreams Academy" style="margin-bottom: 20px;"><img loading="lazy" decoding="async" id="footer-logo-img" src="https://i.postimg.cc/KzHvk0wq/Black-White-Modern-Initial-Logo-250-x-110-px.png" alt="Dreams Academy - ড্রিমস একাডেমি Footer Logo"></a>
                     <p style="color: var(--text-body); font-size: 0.92rem; margin-bottom: 18px;"><strong>Dreams Academy (ড্রিমস একাডেমি)</strong> শিক্ষার্থীদের অনলাইন স্কিল ডেভেলপমেন্ট ও আর্থিক সচ্ছলতা অর্জনে সার্বক্ষণিক সহায়তা দিয়ে থাকে।</p>
                     <p style="color: var(--text-body); font-size: 0.85rem; margin-bottom: 14px;">অনলাইন সার্ভে কোর্স (Survey Course), ফ্রিল্যান্সিং ও ডিজিটাল স্কিল ট্রেনিং &mdash; লাইভ ক্লাস, রেকর্ডেড মডিউল ও সার্টিফিকেটসহ।</p>
                     <nav aria-label="Dreams Academy site links" style="font-size: 0.85rem; display:flex; flex-wrap:wrap; gap:6px 14px;">
@@ -3545,7 +3548,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                         <li><a href="#courses" class="internal-link-btn">All Courses</a></li>
                         <li><a href="#about" class="internal-link-btn">About Us</a></li>
                         <li><a href="#video-reviews" class="internal-link-btn">Student Reviews</a></li>
-                        <li><a href="https://wa.me/8801701126965" target="_blank">WhatsApp Desk</a></li>
+                        <li><a href="https://wa.me/8801701126965" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -3570,8 +3573,8 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
     </footer>
 
     <!-- Floating WhatsApp Agent -->
-    <a href="https://wa.me/8801701126965" target="_blank" id="floating-whatsapp-btn" aria-label="Dreams Academy WhatsApp Support">
-        <img id="floating-chat-icon-img" src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy WhatsApp Chat Agent - ড্রিমস একাডেমি">
+    <a href="https://wa.me/8801701126965" target="_blank" rel="noopener noreferrer" id="floating-whatsapp-btn" aria-label="Dreams Academy WhatsApp Support">
+        <img loading="lazy" decoding="async" id="floating-chat-icon-img" src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy WhatsApp Chat Agent - ড্রিমস একাডেমি">
     </a>
 
     <div id="toast-container"></div>
@@ -3626,13 +3629,28 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
     </nav>
 
     <!-- EmailJS & Firebase Libraries -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
     <!-- Main Application Scripts -->
     <script>
+        /* Shared helpers */
+        function escHtml(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+        var __h2p;
+        function loadHtml2Pdf() {
+            if (window.html2pdf) return Promise.resolve();
+            if (__h2p) return __h2p;
+            __h2p = new Promise(function (res, rej) {
+                var el = document.createElement('script');
+                el.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+                el.onload = function () { res(); };
+                el.onerror = function () { __h2p = null; rej(new Error('Could not load the PDF library')); };
+                document.head.appendChild(el);
+            });
+            return __h2p;
+        }
         const firebaseConfig = {
             apiKey: "AIzaSyAu6Lo33AH6GWFDHusaP14fmAHb0LEzWOQ",
             authDomain: "go-pixel-f1c13.firebaseapp.com",
@@ -3915,8 +3933,8 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                                             to_email: email,
                                             to_name: name,
                                             otp_code: otp
-                                        }).then(() => console.log("OTP Email Sent!"))
-                                          .catch(err => console.log("OTP Email Error:", err));
+                                        })
+                                          .catch(() => {});
                                     }
                                 }
                             });
@@ -4051,7 +4069,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     if(data.type === 'assignment') icon = 'assignment';
                     if(data.type === 'certificate') { icon = 'workspace_premium'; color = '#f59e0b'; }
                     if(data.type === 'account') { icon = 'verified_user'; color = '#10b981'; }
-                    list.innerHTML += `<li class="notification-list-item" style="${data.read ? 'opacity: 0.6;' : 'background: rgba(26, 86, 219, 0.05);'}" onclick="markNotificationRead('${d.id}')"><div class="notification-icon" style="background: ${color};"><span class="material-symbols-outlined">${icon}</span></div><div class="notification-content"><p><strong>${data.title || 'Notification'}</strong></p><p>${data.message}</p><span class="time">${formatNotificationTime(data.timestamp)}</span></div></li>`; 
+                    list.innerHTML += `<li class="notification-list-item" style="${data.read ? 'opacity: 0.6;' : 'background: rgba(26, 86, 219, 0.05);'}" onclick="markNotificationRead('${d.id}')"><div class="notification-icon" style="background: ${color};"><span class="material-symbols-outlined">${icon}</span></div><div class="notification-content"><p><strong>${escHtml(data.title || 'Notification')}</strong></p><p>${escHtml(data.message)}</p><span class="time">${formatNotificationTime(data.timestamp)}</span></div></li>`; 
                 });
                 if(unread > 0) { badge.classList.remove('hidden'); badge.textContent = unread > 9 ? '9+' : unread; } else badge.classList.add('hidden');
             }
@@ -4162,7 +4180,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                 document.querySelector('.profile-dropdown-header p').textContent = userData.email;
                 document.getElementById('profile-summary-name').textContent = name;
                 document.getElementById('profile-page-avatar').src = photo;
-                document.getElementById('profile-icon').innerHTML = `<img src="${photo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                document.getElementById('profile-icon').innerHTML = `<img loading="lazy" decoding="async" src="${photo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
             }
 
             auth.onAuthStateChanged(user => {
@@ -4257,7 +4275,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
 
                         const stCls = progressPercent >= 100 && totalLessons > 0 ? 'done' : (completedLessons > 0 ? '' : 'new'), stTxt = stCls === 'done' ? 'Completed' : (completedLessons > 0 ? 'In Progress' : 'Not Started');
                         const certBtn2 = stCls === 'done' ? `<button class="btn btn-outline download-cert-btn" data-course="${c.courseName}">Certificate <span class="material-symbols-outlined">workspace_premium</span></button>` : '';
-                        html += `<div class="dx-course"><div class="dx-thumb"><img src="${c.courseImage}" alt="${c.courseName} - Dreams Academy"><span class="dx-status ${stCls}">${stTxt}</span></div><div class="dx-cbody"><h3>${c.courseName}</h3><small>Batch ${c.batch}</small><div class="dx-meter"><span>${completedLessons}/${totalLessons} Lessons</span><b>${progressPercent}%</b></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${progressPercent}%"></div></div><button class="btn ${completedLessons > 0 ? 'btn-gradient' : 'btn-outline'} start-course-btn" data-name="${c.courseName}" data-batch="${c.batch}" data-docid="${d.id}">${completedLessons > 0 ? 'Continue Learning' : 'Start Course'}</button>${certBtn2}</div></div>`;
+                        html += `<div class="dx-course"><div class="dx-thumb"><img loading="lazy" decoding="async" src="${escHtml(c.courseImage)}" alt="${escHtml(c.courseName)} - Dreams Academy"><span class="dx-status ${stCls}">${stTxt}</span></div><div class="dx-cbody"><h3>${escHtml(c.courseName)}</h3><small>Batch ${escHtml(c.batch)}</small><div class="dx-meter"><span>${completedLessons}/${totalLessons} Lessons</span><b>${progressPercent}%</b></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${progressPercent}%"></div></div><button class="btn ${completedLessons > 0 ? 'btn-gradient' : 'btn-outline'} start-course-btn" data-name="${escHtml(c.courseName)}" data-batch="${escHtml(c.batch)}" data-docid="${d.id}">${completedLessons > 0 ? 'Continue Learning' : 'Start Course'}</button>${certBtn2}</div></div>`;
                     } 
                     grid.innerHTML=html; window.dxRender(dxData);
                     document.querySelectorAll('.start-course-btn').forEach(btn => btn.addEventListener('click', e => {
@@ -4438,11 +4456,15 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                         jsPDF: { unit: 'px', format: [1056, 816], orientation: 'landscape' } 
                     };
                     
-                    html2pdf().set(opt).from(element).save().then(() => {
+                    loadHtml2Pdf().then(() => html2pdf().set(opt).from(element).save()).then(() => {
                         wrapper.style.top = '-9999px';
                         wrapper.style.left = '-9999px';
                         showToast("Certificate downloaded successfully!", "success");
                         db.collection('certificates').add({ certificate_id: certId, user_id: user.uid, student_name: studentName, course_name: courseName, issue_date: firebase.firestore.FieldValue.serverTimestamp() });
+                    }).catch(() => {
+                        const w = document.getElementById('certificate-wrapper');
+                        w.style.top = '-9999px'; w.style.left = '-9999px';
+                        showToast("Could not generate the certificate. Check your connection and try again.", "error");
                     });
                 } catch (e) { 
                     document.getElementById('certificate-wrapper').style.top = '-9999px';
@@ -4461,7 +4483,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
             document.getElementById('profile-image-upload').addEventListener('change', e => {
                 const file = e.target.files[0]; const user = auth.currentUser; if(!file || !user) return; showToast("Uploading...", "info");
                 const fd = new FormData(); fd.append('key', IMGBB_API_KEY); fd.append('image', file);
-                fetch("https://api.imgbb.com/1/upload", {method: 'POST', body: fd}).then(r=>r.json()).then(res=>{ if(res.success) return db.collection('users').doc(user.uid).update({photoURL: res.data.url}).then(()=>res.data.url); }).then(url=>{ document.getElementById('profile-page-avatar').src=url; document.querySelector('.profile-dropdown-header img').src=url; document.querySelectorAll('.sidebar-avatar-img').forEach(img=>img.src=url); document.getElementById('profile-icon').innerHTML=`<img src="${url}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`; showToast("Avatar updated!", "success");});
+                fetch("https://api.imgbb.com/1/upload", {method: 'POST', body: fd}).then(r=>r.json()).then(res=>{ if(res.success) return db.collection('users').doc(user.uid).update({photoURL: res.data.url}).then(()=>res.data.url); }).then(url=>{ document.getElementById('profile-page-avatar').src=url; document.querySelector('.profile-dropdown-header img').src=url; document.querySelectorAll('.sidebar-avatar-img').forEach(img=>img.src=url); document.getElementById('profile-icon').innerHTML=`<img loading="lazy" decoding="async" src="${url}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`; showToast("Avatar updated!", "success");});
             });
 
             async function displayLiveClasses() {
@@ -4471,7 +4493,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     let html='', found=false;
                     for (const doc of en.docs) {
                         const {courseName, batch} = doc.data(); const cl = await db.collection('joinClass').where('courseName','==',courseName).where('batch','==',batch).orderBy('dateTime','desc').get();
-                        if(!cl.empty){ found=true; html+=`<h3 style="margin:20px 0 14px; color:var(--water-cyan);">${courseName} (Batch ${batch})</h3><div style="overflow-x:auto;"><table class="class-schedule-table"><thead><tr><th>Class</th><th>Topic</th><th>Date & Time</th><th>Status</th><th>Action</th></tr></thead><tbody>`; cl.forEach(d=>{ const l=d.data(), ct=l.dateTime.toDate(), now=new Date(), diff=(ct-now)/60000; html+=`<tr><td>${l.classNumber}</td><td style="color: var(--text-pure); font-weight:700;">${l.topic}</td><td>${ct.toLocaleString()}</td><td><span class="status-tag ${now>ct?'status-completed':'status-upcoming'}">${now>ct?'Completed':'Upcoming'}</span></td><td>${now<=ct && diff<=15?`<a href="${l.link}" target="_blank" class="btn btn-gradient" style="padding:6px 14px; font-size:0.8rem;">Join</a>`:'-'}</td></tr>`; }); html+='</tbody></table></div>'; }
+                        if(!cl.empty){ found=true; html+=`<h3 style="margin:20px 0 14px; color:var(--water-cyan);">${courseName} (Batch ${batch})</h3><div style="overflow-x:auto;"><table class="class-schedule-table"><thead><tr><th>Class</th><th>Topic</th><th>Date & Time</th><th>Status</th><th>Action</th></tr></thead><tbody>`; cl.forEach(d=>{ const l=d.data(), ct=l.dateTime.toDate(), now=new Date(), diff=(ct-now)/60000; html+=`<tr><td>${l.classNumber}</td><td style="color: var(--text-pure); font-weight:700;">${l.topic}</td><td>${ct.toLocaleString()}</td><td><span class="status-tag ${now>ct?'status-completed':'status-upcoming'}">${now>ct?'Completed':'Upcoming'}</span></td><td>${now<=ct && diff<=15?`<a href="${escHtml(l.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-gradient" style="padding:6px 14px; font-size:0.8rem;">Join</a>`:'-'}</td></tr>`; }); html+='</tbody></table></div>'; }
                     } c.innerHTML=found?html:'<p style="color: var(--text-body);">No active live classes scheduled right now.</p>';
                 }catch(e){}
             }
@@ -4543,7 +4565,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                         let sv = 0;
                         if(oldP > curP && oldP > 0) sv = Math.round(((oldP - curP) / oldP) * 100); 
                         
-                        const m = (v.imageUrl && v.imageUrl.trim() !== '') ? `<img src="${v.imageUrl}" alt="${v.name} - Dreams Academy Service" style="width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">` : `<div class="service-icon-box"><span class="material-symbols-outlined">${iconMap(v.name)}</span></div>`; 
+                        const m = (v.imageUrl && v.imageUrl.trim() !== '') ? `<img loading="lazy" decoding="async" src="${escHtml(v.imageUrl)}" alt="${escHtml(v.name)} - Dreams Academy Service" style="width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">` : `<div class="service-icon-box"><span class="material-symbols-outlined">${iconMap(v.name)}</span></div>`; 
                         
                         let featuresHtml = '';
                         if (v.features) {
@@ -4557,7 +4579,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                             durationText = `<span style="font-size: 0.95rem; color: var(--text-body); font-weight: 600; margin-left: 6px;">/ ${days} Days</span>`;
                         }
 
-                        h += `<div class="service-card"><div class="service-header">${m}<h3>${v.name || 'Service'}</h3><p class="plan-description">${v.shortDescription || v.description || ''}</p></div><div class="pricing-area"><div class="pricing-info">${oldP > 0 ? `<span class="old-price">৳ ${oldP}</span>` : ''}${sv > 0 ? `<span class="save-badge">Save ${sv}%</span>` : ''}</div><div class="current-price"><span class="price-amount">৳ ${curP}</span>${durationText}</div></div><div class="service-body"><ul class="service-features">${featuresHtml}</ul><a href="#" class="btn-service-action buy-now-btn" data-name="${v.name}" data-price="${curP}">Order Package <span class="material-symbols-outlined">shopping_cart_checkout</span></a></div></div>`; 
+                        h += `<div class="service-card"><div class="service-header">${m}<h3>${escHtml(v.name || 'Service')}</h3><p class="plan-description">${escHtml(v.shortDescription || v.description || '')}</p></div><div class="pricing-area"><div class="pricing-info">${oldP > 0 ? `<span class="old-price">৳ ${oldP}</span>` : ''}${sv > 0 ? `<span class="save-badge">Save ${sv}%</span>` : ''}</div><div class="current-price"><span class="price-amount">৳ ${curP}</span>${durationText}</div></div><div class="service-body"><ul class="service-features">${featuresHtml}</ul><a href="#" class="btn-service-action buy-now-btn" data-name="${escHtml(v.name)}" data-price="${curP}">Order Package <span class="material-symbols-outlined">shopping_cart_checkout</span></a></div></div>`; 
                     }); 
                     c.innerHTML = h || '<p style="text-align:center; width:100%; color:var(--text-muted);">No services active.</p>'; 
                     document.querySelectorAll('.buy-now-btn').forEach(b => b.addEventListener('click', handleBuyNowClick)); 
@@ -4583,7 +4605,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                         
                         h += `<div class="course-card">
                                 <div class="card-thumbnail">
-                                    <img src="${img}" alt="${v.name} - Dreams Academy (ড্রিমস একাডেমি)">
+                                    <img loading="lazy" decoding="async" src="${escHtml(img)}" alt="${escHtml(v.name)} - Dreams Academy (ড্রিমস একাডেমি)">
                                     <span class="top-course-tag">Top Ranked</span>
                                 </div>
                                 <div class="card-content">
@@ -4599,7 +4621,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                                         <span class="price">৳ ${curP}</span>
                                         <div class="cf-actions">
                                             <a href="/course/${encodeURIComponent(cpSlug)}" class="btn btn-outline course-module-btn" data-slug="${cpSlug}" >Course Module</a>
-                                            <a href="#" class="btn btn-gradient buy-now-btn" data-name="${v.name}" data-price="${curP}" >Enroll <span class="material-symbols-outlined">arrow_forward</span></a>
+                                            <a href="#" class="btn btn-gradient buy-now-btn" data-name="${escHtml(v.name)}" data-price="${curP}" >Enroll <span class="material-symbols-outlined">arrow_forward</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -4733,7 +4755,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
             document.addEventListener('pointermove', e => { const p = e.target.closest && e.target.closest('.vp.vp-on'); if (p) dxVpWake(p); });
             function dxLightbox(src) {
                 const ov = document.createElement('div'); ov.className = 'dx-lb';
-                ov.innerHTML = `<button type="button" aria-label="Close" class="dx-lb-x"><span class="material-symbols-outlined">close</span></button><img src="${cpEsc(src)}" alt="">`;
+                ov.innerHTML = `<button type="button" aria-label="Close" class="dx-lb-x"><span class="material-symbols-outlined">close</span></button><img loading="lazy" decoding="async" src="${cpEsc(src)}" alt="">`;
                 const kd = e => { if (e.key === 'Escape') close(); }; const close = () => { ov.remove(); document.removeEventListener('keydown', kd); };
                 ov.addEventListener('click', close); document.addEventListener('keydown', kd); document.body.appendChild(ov);
             }
@@ -4745,7 +4767,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     const s = await db.collection('trust_screenshots').get(); 
                     const docs = s.docs.slice().sort((a, b) => dxTime(b) - dxTime(a));
                     let h=''; 
-                    docs.forEach(d=>h+=`<div class="screenshot-item"><img src="${cpEsc(d.data().imageUrl)}" alt="Dreams Academy পেমেন্ট প্রুফ - ড্রিমস একাডেমি আর্নিং প্রমাণ"></div>`); 
+                    docs.forEach(d=>h+=`<div class="screenshot-item"><img loading="lazy" decoding="async" src="${cpEsc(d.data().imageUrl)}" alt="Dreams Academy পেমেন্ট প্রুফ - ড্রিমস একাডেমি আর্নিং প্রমাণ"></div>`); 
                     c.innerHTML = h; 
                     initTrustSlider(); 
                 } catch(e){} 
@@ -5009,7 +5031,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     const rm = Math.floor(Math.random() * 12) + 1; 
                     const rd = Math.floor(Math.random() * 28) + 1;
                     const fd = { name: `${ri(firstNames)} ${ri(lastNames)}`, dob: `${rm.toString().padStart(2, '0')}/${rd.toString().padStart(2, '0')}/${ry}`, number: c === 'USA' ? `${rn(3)}-${rn(2)}-${rn(4)}` : `${rn(9)}`, country: c, state: ri(states[c]), county: ri(counties), city: ri(cities), zip: rn(5) };
-                    document.getElementById('ssn-details-text').innerHTML = `<strong>Name:</strong> ${fd.name}<br><strong>Date of Birth:</strong> ${fd.dob}<br><strong>Number (SSN/ID):</strong> <span style="color: var(--water-cyan); font-weight: 800; font-family: monospace;">${fd.number}</span><br><strong>Country:</strong> ${fd.country}<br><strong>State:</strong> ${fd.state}<br><strong>County:</strong> ${fd.county}<br><strong>City:</strong> ${fd.city}<br><strong>Zip Code:</strong> ${fd.zip}`; document.getElementById('ssn-output-area').classList.remove('hidden');
+                    document.getElementById('ssn-details-text').innerHTML = `<strong>Name:</strong> ${escHtml(fd.name)}<br><strong>Date of Birth:</strong> ${escHtml(fd.dob)}<br><strong>Number (SSN/ID):</strong> <span style="color: var(--water-cyan); font-weight: 800; font-family: monospace;">${escHtml(fd.number)}</span><br><strong>Country:</strong> ${escHtml(fd.country)}<br><strong>State:</strong> ${escHtml(fd.state)}<br><strong>County:</strong> ${escHtml(fd.county)}<br><strong>City:</strong> ${escHtml(fd.city)}<br><strong>Zip Code:</strong> ${escHtml(fd.zip)}`; document.getElementById('ssn-output-area').classList.remove('hidden');
                     try { await db.collection('ssn_list').add({ userId: u.uid, ...fd, timestamp: firebase.firestore.FieldValue.serverTimestamp() }); showToast("Profile generated & saved!", "success"); } catch (e) {}
                     btnGenerateSsn.innerHTML = 'Generate Profile <span class="material-symbols-outlined">autorenew</span>'; btnGenerateSsn.disabled = false;
                 });
@@ -5019,7 +5041,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
             window.ssnDataCache = {};
             async function displaySSNList() {
                 const b = document.getElementById('ssn-list-table-body'); const u = auth.currentUser; if (!u || !b) return;
-                try { const s = await db.collection('ssn_list').where('userId', '==', u.uid).orderBy('timestamp', 'desc').get(); if (s.empty) { b.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-body);">No synthetic SSN generated yet.</td></tr>'; return; } window.ssnDataCache = {}; let h = ''; s.forEach(d => { const v = d.data(); window.ssnDataCache[d.id] = v; const date = v.timestamp ? v.timestamp.toDate().toLocaleDateString() : 'N/A'; h += `<tr><td>${date}</td><td style="color: var(--text-pure); font-weight:600;">${v.name}</td><td style="font-family: monospace; color: var(--water-cyan); font-weight: bold;">${v.number}</td><td>${v.country}</td><td>${v.state}</td><td><button onclick="openSSNModal('${d.id}')" title="Edit" style="background:none; border:none; color:var(--water-cyan); cursor:pointer; margin-right:8px;"><span class="material-symbols-outlined" style="font-size: 20px;">visibility</span></button><button onclick="deleteSSN('${d.id}')" title="Delete" style="background:none; border:none; color:#ef4444; cursor:pointer;"><span class="material-symbols-outlined" style="font-size: 20px;">delete</span></button></td></tr>`; }); b.innerHTML = h; } catch (e) { b.innerHTML = '<tr><td colspan="6" style="text-align: center; color:#ef4444;">Error loading SSN records.</td></tr>'; }
+                try { const s = await db.collection('ssn_list').where('userId', '==', u.uid).orderBy('timestamp', 'desc').get(); if (s.empty) { b.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-body);">No synthetic SSN generated yet.</td></tr>'; return; } window.ssnDataCache = {}; let h = ''; s.forEach(d => { const v = d.data(); window.ssnDataCache[d.id] = v; const date = v.timestamp ? v.timestamp.toDate().toLocaleDateString() : 'N/A'; h += `<tr><td>${date}</td><td style="color: var(--text-pure); font-weight:600;">${escHtml(v.name)}</td><td style="font-family: monospace; color: var(--water-cyan); font-weight: bold;">${escHtml(v.number)}</td><td>${escHtml(v.country)}</td><td>${escHtml(v.state)}</td><td><button onclick="openSSNModal('${d.id}')" title="Edit" style="background:none; border:none; color:var(--water-cyan); cursor:pointer; margin-right:8px;"><span class="material-symbols-outlined" style="font-size: 20px;">visibility</span></button><button onclick="deleteSSN('${d.id}')" title="Delete" style="background:none; border:none; color:#ef4444; cursor:pointer;"><span class="material-symbols-outlined" style="font-size: 20px;">delete</span></button></td></tr>`; }); b.innerHTML = h; } catch (e) { b.innerHTML = '<tr><td colspan="6" style="text-align: center; color:#ef4444;">Error loading SSN records.</td></tr>'; }
             }
             
             window.deleteSSN = async function(docId) { if(await dxConfirm("এই রেকর্ডটি মুছে ফেললে আর ফিরে পাওয়া যাবে না।", "রেকর্ড মুছবেন?", "মুছে ফেলুন")) { try { await db.collection('ssn_list').doc(docId).delete(); showToast("Record deleted.", "success"); displaySSNList(); } catch(e) { showToast("Error deleting SSN.", "error"); } } };
@@ -5142,7 +5164,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     if (!items.length) { box.innerHTML = '<p class="dx-empty">No assignments yet.</p>'; return; }
                     box.innerHTML = items.map(a => { const sb = subs[a.id], due = a.dueDate && a.dueDate.toDate ? a.dueDate.toDate() : null, late = due && due < new Date();
                         const st = sb ? (sb.grade ? 'Graded' : 'Submitted') : (late ? 'Overdue' : 'Pending'), graded = sb && sb.grade;
-                        const gal = (sb && sb.images || []).map(s => `<div class="as-th"><img src="${dxEsc(s)}" alt=""></div>`).join('');
+                        const gal = (sb && sb.images || []).map(s => `<div class="as-th"><img loading="lazy" decoding="async" src="${dxEsc(s)}" alt=""></div>`).join('');
                         return `<div class="dx-panel as-card" data-id="${a.id}" data-course="${dxEsc(a.courseName)}" data-batch="${dxEsc(a.batch || '')}" style="margin-bottom:16px;"><div class="dx-head"><h3>${dxEsc(a.title)}</h3><span class="dx-status ${sb ? 'done' : (late ? '' : 'new')}" style="position:static;">${st}</span></div>
                         <p style="color: var(--text-soft);margin-bottom:6px;">${dxEsc(a.description)}</p><small style="color:var(--text-muted);">${dxEsc(a.courseName)}${due ? ' • Due: ' + dxWhen(a.dueDate) : ''}</small>
                         ${graded ? `<p style="margin-top:10px;color:var(--water-cyan);"><b>Grade: ${dxEsc(sb.grade)}</b>${sb.feedback ? ' - ' + dxEsc(sb.feedback) : ''}</p>${sb.link ? `<p style="margin-top:8px"><a href="${dxEsc(sb.link)}" target="_blank" rel="noopener">${dxEsc(sb.link)}</a></p>` : ''}<div class="as-thumbs as-view">${gal}</div>` :
@@ -5163,7 +5185,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                 const q = s => card.querySelector(s), txt = q('.as-txt'), lk = q('.as-link'), fi = q('.as-file'), th = q('.as-thumbs'), btn = q('.as-sub');
                 const pics = ((sb && sb.images) || []).map(url => ({ url, pv: url }));
                 txt.value = sb ? (sb.answerText != null ? sb.answerText : (sb.answer || '')) : ''; lk.value = (sb && sb.link) || '';
-                const draw = () => { th.innerHTML = pics.map((p, i) => `<div class="as-th"><img src="${dxEsc(p.pv)}" alt=""><button type="button" data-rm="${i}" aria-label="Remove">×</button></div>`).join(''); };
+                const draw = () => { th.innerHTML = pics.map((p, i) => `<div class="as-th"><img loading="lazy" decoding="async" src="${dxEsc(p.pv)}" alt=""><button type="button" data-rm="${i}" aria-label="Remove">×</button></div>`).join(''); };
                 draw();
                 th.addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if (rm) { pics.splice(+rm.dataset.rm, 1); draw(); return; } const im = e.target.closest('img'); if (im) { typeof dxLightbox === 'function' ? dxLightbox(im.src) : window.open(im.src); } });
                 q('.as-add').onclick = () => fi.click();
@@ -5202,7 +5224,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
             }
             function dxMtOpen(m) {
                 const i = dxMtInfo(m); document.querySelectorAll('.mt-ov').forEach(o => o.remove());
-                const body = i.kind === 'image' ? `<img src="${dxEsc(i.view)}" alt="">` : i.kind === 'file-video' ? `<video controls playsinline autoplay src="${dxEsc(i.view)}"></video>` : `<iframe src="${dxEsc(i.view)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                const body = i.kind === 'image' ? `<img loading="lazy" decoding="async" src="${dxEsc(i.view)}" alt="">` : i.kind === 'file-video' ? `<video controls playsinline autoplay src="${dxEsc(i.view)}"></video>` : `<iframe src="${dxEsc(i.view)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
                 const ov = document.createElement('div'); ov.className = 'mt-ov';
                 ov.innerHTML = `<div class="mt-top"><b>${dxEsc(m.title)}</b>${i.dl ? `<a class="dx-join dl" href="${dxEsc(i.dl)}" download target="_blank" rel="noopener"><span class="material-symbols-outlined" style="font-size:18px">download</span> ডাউনলোড</a>` : ''}<a class="dx-join" href="${dxEsc(i.link)}" target="_blank" rel="noopener" aria-label="Open in new tab"><span class="material-symbols-outlined" style="font-size:18px">open_in_new</span></a><button type="button" class="dx-join off mt-close" aria-label="Close"><span class="material-symbols-outlined" style="font-size:18px">close</span></button></div><div class="mt-body">${body}</div>`;
                 document.body.appendChild(ov); document.body.classList.add('cx-lock');
@@ -5314,7 +5336,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                                 <button type="button" class="btn btn-outline cp-share"><span class="material-symbols-outlined">link</span> লিংক কপি</button>
                             </div>
                         </div>
-                        <div class="cp-hero-img"><img src="${cpEsc(c.img)}" alt="${cpEsc(c.name)} - Dreams Academy"></div>
+                        <div class="cp-hero-img"><img loading="lazy" decoding="async" src="${cpEsc(c.img)}" alt="${cpEsc(c.name)} - Dreams Academy"></div>
                     </section>
                     <div class="cp-facts">${facts.map(f => `<div class="cp-fact"><span class="material-symbols-outlined">${f[0]}</span><div><small>${f[1]}</small><b>${cpEsc(f[2])}</b></div></div>`).join('')}</div>
                     <section class="cp-sec"><h2>আপনি যা শিখবেন</h2><p class="cp-sub">এই কোর্সে যা যা পাবেন</p>
@@ -5337,7 +5359,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     <section class="cp-sec hidden" id="cp-reviews-sec"><h2>শিক্ষার্থীদের রিভিউ</h2><p class="cp-sub">যারা এই কোর্স করেছেন তাদের অভিজ্ঞতা</p><div class="video-grid" id="cp-rv-videos"></div><div class="cp-rv-imgs" id="cp-rv-imgs"></div></section>
                     <section class="cp-sec"><h2>যে প্রশ্নগুলো প্রায়ই আসে</h2><p class="cp-sub">&nbsp;</p>
                         <div class="cp-faq">${faqList.map(f => `<div class="cp-faq-item"><button type="button" class="cp-faq-q"><span>${cpEsc(f.q)}</span><span class="material-symbols-outlined">add</span></button><div class="cp-faq-a">${cpEsc(f.a)}</div></div>`).join('')}</div></section>
-                    ${others.length ? `<section class="cp-sec"><h2>আমাদের অন্যান্য কোর্স</h2><p class="cp-sub">আপনার জন্য আরও কোর্স</p><div class="cp-others">${others.map(o => `<a class="cp-other" href="/course/${encodeURIComponent(o.slug)}" data-course="${cpEsc(o.slug)}"><img src="${cpEsc(o.img)}" alt="${cpEsc(o.name)}"><div><b>${cpEsc(o.name)}</b><span>৳ ${o.curP}</span></div></a>`).join('')}</div></section>` : ''}
+                    ${others.length ? `<section class="cp-sec"><h2>আমাদের অন্যান্য কোর্স</h2><p class="cp-sub">আপনার জন্য আরও কোর্স</p><div class="cp-others">${others.map(o => `<a class="cp-other" href="/course/${encodeURIComponent(o.slug)}" data-course="${cpEsc(o.slug)}"><img loading="lazy" decoding="async" src="${cpEsc(o.img)}" alt="${cpEsc(o.name)}"><div><b>${cpEsc(o.name)}</b><span>৳ ${o.curP}</span></div></a>`).join('')}</div></section>` : ''}
                     <section class="cp-cta"><h2>ভর্তি বা তথ্যের জন্য যোগাযোগ করুন</h2><p>আমাদের টিম আপনার প্রশ্নের উত্তর দিতে প্রস্তুত।</p>
                         <div class="cp-actions"><a href="#" class="btn btn-gradient buy-now-btn" data-name="${cpEsc(c.name)}" data-price="${c.curP}">এখনই ভর্তি হন</a><a href="${cpEsc(wa)}" target="_blank" rel="noopener" class="btn btn-outline"><span class="material-symbols-outlined">chat</span> WhatsApp-এ জানুন</a></div></section>
                 </div>
@@ -5372,7 +5394,7 @@ button.dx-join,a.dx-join{border:0;cursor:pointer;font-family:inherit;display:inl
                     box.querySelectorAll('img').forEach(im => im.addEventListener('click', () => {
                         const ov = document.createElement('div');
                         ov.style.cssText = 'position:fixed;inset:0;z-index:5000;background:rgba(2,6,23,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;';
-                        ov.innerHTML = `<img src="${im.src}" style="max-width:100%;max-height:100%;border-radius:12px;">`;
+                        ov.innerHTML = `<img loading="lazy" decoding="async" src="${im.src}" style="max-width:100%;max-height:100%;border-radius:12px;">`;
                         ov.addEventListener('click', () => ov.remove()); document.body.appendChild(ov);
                     }));
                 } catch (e) { console.warn('course reviews', e); }
