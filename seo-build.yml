@@ -6,7 +6,7 @@ on:
     - cron: '0 3 * * *'       # every day, picks up new/changed courses
   push:
     branches: [main]
-    paths: ['scripts/build-seo.mjs']
+    paths: ['scripts/build-seo.mjs', 'index.html']
 
 permissions:
   contents: write
