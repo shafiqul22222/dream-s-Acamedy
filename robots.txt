@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /scripts/
 
-Sitemap: https://dreamsedu.publicvm.com/sitemap.xml
+Sitemap: https://dreamsacademyit.com/sitemap.xml
