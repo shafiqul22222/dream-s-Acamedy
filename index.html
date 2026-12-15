@@ -3537,6 +3537,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                                 <li data-page="support-page"><a href="#support-page"><span class="material-symbols-outlined">support_agent</span> Support Center</a></li>
                                 <li data-page="noticeboard"><a href="#noticeboard"><span class="material-symbols-outlined">campaign</span> Notice Board</a></li>
                                 <li data-page="my-services-page"><a href="#my-services-page"><span class="material-symbols-outlined">design_services</span> My Services</a></li>
+                                <li data-page="my-ip-page"><a href="#my-ip-page"><span class="material-symbols-outlined">lan</span> My IP</a></li>
                                 <li data-page="ssn-generate-page"><a href="#ssn-generate-page"><span class="material-symbols-outlined">badge</span> SSN Generator</a></li>
                                 <li data-page="ssn-list-page"><a href="#ssn-list-page"><span class="material-symbols-outlined">list_alt</span> Saved SSN List</a></li>
                             </ul>
@@ -3718,6 +3719,14 @@ body:not(.in-dashboard){padding-bottom:0!important}
                                     <div class="cx-prog"><div><span><b id="cx-pct">0%</b> সম্পন্ন</span><span id="cx-cntx"></span></div><div class="cx-bar"><i id="cx-fill"></i></div><input class="cx-search" id="cx-search" type="search" placeholder="লেসন খুঁজুন..."></div>
 <div id="curriculum-list-container"><p>Loading curriculum lessons...</p></div>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- My IP -->
+                        <div class="dashboard-page hidden" id="my-ip-page">
+                            <div class="content-card">
+                                <div class="content-header"><h2>My IP</h2></div>
+                                <div id="my-ip-list"><p style="color: var(--text-body);">Loading...</p></div>
                             </div>
                         </div>
 
@@ -4170,7 +4179,9 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 if (targetPageId === 'my-courses-page') displayMyCourses();
                 if (targetPageId === 'class-joining-page') displayLiveClasses();
                 if (targetPageId === 'my-services-page') displayMyServices();
+                if (targetPageId === 'my-ip-page') displayMyIPs();
                 if (targetPageId === 'ssn-list-page') displaySSNList();
+                if (targetPageId === 'ssn-generate-page' && window.dxHasSsnAccess) window.dxHasSsnAccess();
                 if (targetPageId === 'progress-page' && window.dxProgressPage) window.dxProgressPage();
                 if (targetPageId === 'assignments-page' && window.dxAssignments) window.dxAssignments();
                 if (targetPageId === 'materials-page' && window.dxMaterials) window.dxMaterials();
@@ -4626,12 +4637,12 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         // Lesson titles of THIS batch's curriculum only (same source the player uses)
                         const lessonTitles = [];
                         if(!currSnap.empty) (currSnap.docs[0].data().modules || []).forEach(m => (m.videos || []).forEach(v => lessonTitles.push(v.title)));
-                        const totalLessons = lessonTitles.length;
+                        const totalLessons = window.dxTotalLessons(c.courseName, lessonTitles.length);
                         // Progress saved under another batch must not be carried over
                         const progressValid = !c.progressBatch || String(c.progressBatch) === String(c.batch);
                         const doneSet = new Set(progressValid ? (c.completed_lessons || []) : []);
                         // Count only lessons that really exist in the current batch -> can never exceed 100%
-                        const completedLessons = lessonTitles.filter(t => doneSet.has(t)).length;
+                        const completedLessons = Math.min(totalLessons, lessonTitles.filter(t => doneSet.has(t)).length);
                         const remainingLessons = Math.max(0, totalLessons - completedLessons);
                         const progressPercent = totalLessons === 0 ? 0 : Math.min(100, Math.round((completedLessons / totalLessons) * 100));
                         dxData.push({ name: c.courseName, batch: c.batch, total: totalLessons, done: completedLessons, pct: progressPercent });
@@ -4693,7 +4704,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     });
                     container.innerHTML = html;
                     const links = [...container.querySelectorAll('.video-item-link')];
-                    const prog = () => { const n = lessons.filter(l => done.has(l.title)).length, p = lessons.length ? Math.round(n / lessons.length * 100) : 0; $('cx-pct').textContent = p + '%'; $('cx-fill').style.width = p + '%'; $('cx-cntx').textContent = n + '/' + lessons.length + ' ক্লাস'; };
+                    const prog = () => { const tot = window.dxTotalLessons(courseName, lessons.length), n = Math.min(tot, lessons.filter(l => done.has(l.title)).length), p = tot ? Math.round(n / tot * 100) : 0; $('cx-pct').textContent = p + '%'; $('cx-fill').style.width = p + '%'; $('cx-cntx').textContent = n + '/' + tot + ' ক্লাস'; };
                     prog();
                     container.querySelectorAll('.module-header').forEach(h => h.addEventListener('click', () => { h.classList.toggle('active'); document.getElementById(h.dataset.target).classList.toggle('show'); }));
                     player.onload = () => loader.classList.add('hidden');
@@ -4912,6 +4923,56 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     window._liveGroups = groups; renderLiveClasses();
                     if (!window._liveTick) window._liveTick = setInterval(() => { const p = document.getElementById('class-joining-page'); if (p && !p.classList.contains('hidden')) renderLiveClasses(); }, 30000);
                 } catch(e) { console.error('displayLiveClasses', e); c.innerHTML = '<p style="color:#ef4444;">Could not load the class schedule. Please refresh.</p>'; }
+            }
+
+            // ===== SSN access: only students enrolled in "Survey Course with Instant Income" =====
+            window.DX_SSN_COURSE = 'survey course with instant income';
+            window._ssnAccess = { uid: null, ok: false, at: 0 };
+            window.dxHasSsnAccess = async function(force) {
+                const u = auth.currentUser; if (!u) return false;
+                const c = window._ssnAccess;
+                if (!force && c.uid === u.uid && Date.now() - c.at < 60000) return c.ok;
+                let ok = false;
+                try {
+                    const sn = await db.collection('enrollments').where('studentUid', '==', u.uid).get();
+                    sn.forEach(d => { if (String(d.data().courseName || '').toLowerCase().replace(/\s+/g, ' ').trim().includes(window.DX_SSN_COURSE)) ok = true; });
+                } catch (e) { console.warn('ssn access', e); return c.uid === u.uid ? c.ok : false; }
+                window._ssnAccess = { uid: u.uid, ok, at: Date.now() };
+                window.dxApplySsnLock(ok); return ok;
+            };
+            window.dxApplySsnLock = function(ok) {
+                const b = document.getElementById('btn-generate-ssn'); if (!b) return;
+                b.style.opacity = ok ? '' : '.6'; b.dataset.locked = ok ? '' : '1';
+                const old = b.querySelector('.dx-lock'); if (old) old.remove();
+                if (!ok) { const i = document.createElement('span'); i.className = 'material-symbols-outlined dx-lock'; i.textContent = 'lock'; b.appendChild(i); }
+            };
+            window.dxSsnDenied = () => showToast('\u0986\u09AA\u09A8\u09BE\u0995\u09C7 \u0986\u0997\u09C7 \u0995\u09CB\u09B0\u09CD\u09B8\u09C7 \u09AD\u09B0\u09CD\u09A4\u09BF \u09B9\u09A4\u09C7 \u09B9\u09AC\u09C7!', 'error');
+
+            window.dxTotalLessons = (courseName, n) => /survey course with instant income/i.test(String(courseName || '')) ? 4 : n;
+
+            // ===== My IP (data entered by admin in Firestore collection "user_ips") =====
+            async function displayMyIPs() {
+                const box = document.getElementById('my-ip-list'), u = auth.currentUser; if (!box || !u) return;
+                try {
+                    const rows = new Map(), email = u.email || '', emails = [...new Set([email, email.toLowerCase()])].filter(Boolean);
+                    const run = async (f, v) => { try { const sn = await db.collection('user_ips').where(f, '==', v).get(); sn.forEach(d => rows.set(d.id, d.data())); } catch (e) { console.warn('user_ips', f, e.code || e); } };
+                    await Promise.all([run('userId', u.uid), ...emails.map(e => run('userEmail', e))]);
+                    const DAY = 86400000, now = Date.now();
+                    const items = [...rows.values()].map(v => {
+                        const start = dxToDate(v.startDate || v.assignedAt || v.timestamp);
+                        let exp = dxToDate(v.expiresAt || v.expiryDate || v.endDate);
+                        if (!exp && start && Number(v.validityDays)) exp = new Date(start.getTime() + Number(v.validityDays) * DAY);
+                        const left = exp ? Math.ceil((exp.getTime() - now) / DAY) : null;
+                        return { v, start, exp, left, expired: exp ? exp.getTime() < now : false };
+                    }).sort((a, b) => (a.expired - b.expired) || ((a.exp ? a.exp.getTime() : 9e15) - (b.exp ? b.exp.getTime() : 9e15)));
+                    if (!items.length) { box.innerHTML = '<p style="color: var(--text-body);">No IP has been assigned to you yet.</p>'; return; }
+                    const fld = (label, val, copy) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--navy-border);"><span>${label}</span><span style="display:flex; align-items:center; gap:8px;"><strong style="color:var(--text-pure); font-family:monospace; word-break:break-all;">${escHtml(val || '-')}</strong>${copy && val ? `<button type="button" data-copy="${escHtml(val)}" title="Copy" style="background:none; border:0; color:var(--water-cyan); cursor:pointer;"><span class="material-symbols-outlined" style="font-size:18px;">content_copy</span></button>` : ''}</span></div>`;
+                    box.innerHTML = items.map(({ v, start, exp, left, expired }) => {
+                        const tag = expired ? '<span class="status-tag status-cancelled">Expired</span>' : (left !== null && left <= 3 ? `<span class="status-tag status-pending">${left} day${left === 1 ? '' : 's'} left</span>` : (left !== null ? `<span class="status-tag status-ok">${left} days left</span>` : '<span class="status-tag status-ok">Active</span>'));
+                        return `<div style="border:1px solid ${expired ? '#ef4444' : 'var(--navy-border)'}; background:var(--panel); border-radius:14px; padding:18px; margin-bottom:16px; ${expired ? 'opacity:.8;' : ''}"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><h3 style="margin:0; color:var(--text-pure);">${escHtml(v.title || v.label || 'IP Details')}</h3>${tag}</div>${fld('IP', v.ip, 1)}${fld('Port', v.port, 1)}${fld('Username', v.username, 1)}${fld('Password', v.password, 1)}${fld('Start Date', start ? start.toLocaleDateString() : '')}${fld(expired ? 'Expired On' : 'Valid Until', exp ? exp.toLocaleDateString() : '')}${fld('Validity', expired ? 'Expired' : (left !== null ? left + ' day(s) remaining' : 'No expiry'))}${v.note ? `<p style="margin-top:10px;">${escHtml(v.note)}</p>` : ''}</div>`;
+                    }).join('');
+                    if (!box._copyBound) { box._copyBound = true; box.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(() => showToast('Copied!', 'success')).catch(() => showToast('Copy failed.', 'error')); }); }
+                } catch (e) { console.error('displayMyIPs', e); box.innerHTML = '<p style="color:#ef4444;">Could not load your IP details.</p>'; }
             }
 
             // ===== Subscribed Services: every payment / enrollment of the student, with status + details =====
@@ -5558,6 +5619,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
             if(btnGenerateSsn) {
                 btnGenerateSsn.addEventListener('click', async () => {
                     const c = document.getElementById('ssn-country-select').value; const u = auth.currentUser; if(!u) return;
+                    if (!(await window.dxHasSsnAccess(true))) { window.dxSsnDenied(); return; }
                     btnGenerateSsn.innerHTML = 'Generating... <span class="material-symbols-outlined">hourglass_empty</span>'; btnGenerateSsn.disabled = true;
                     const g = document.getElementById('ssn-gender-select'); const fdx = dxGenProfile(c, g ? g.value : 'Random'); const idLabel = fdx.idLabel; delete fdx.idLabel; const fd = fdx;
                     const zipLabel = c === 'USA' ? 'Zip Code' : 'Postal Code';
@@ -5580,6 +5642,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
             
             if(document.getElementById('ssn-edit-form')) {
                 document.getElementById('ssn-edit-form').addEventListener('submit', async (e) => { 
+                    e.preventDefault(); if (!(await window.dxHasSsnAccess(true))) { window.dxSsnDenied(); return; }
                     e.preventDefault(); 
                     const id = document.getElementById('edit-ssn-id').value; 
                     const data = { name: document.getElementById('edit-ssn-name').value, gender: document.getElementById('edit-ssn-gender').value, dob: document.getElementById('edit-ssn-dob').value, number: document.getElementById('edit-ssn-number').value, country: document.getElementById('edit-ssn-country').value, state: document.getElementById('edit-ssn-state').value, county: document.getElementById('edit-ssn-county').value, city: document.getElementById('edit-ssn-city').value, zip: document.getElementById('edit-ssn-zip').value }; 
