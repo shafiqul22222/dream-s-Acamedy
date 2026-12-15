@@ -1674,6 +1674,12 @@
         }
         .status-upcoming { background: rgba(225, 18, 25, 0.15); color: var(--water-cyan); border: 1px solid rgba(225, 18, 25, 0.3); }
         .status-completed { background: rgba(148, 163, 184, 0.15); color: var(--text-body); }
+        .status-ok { background: rgba(16,185,129,.15); color:#10b981; }
+        .status-pending { background: rgba(245,158,11,.15); color:#f59e0b; }
+        .status-cancelled { background: rgba(239,68,68,.15); color:#ef4444; }
+        .dx-notif-enable { display:flex; align-items:center; gap:8px; width:calc(100% - 24px); margin:8px 12px; padding:9px 12px; border:1px dashed var(--water-cyan); background:transparent; color:var(--water-cyan); border-radius:10px; font-weight:700; cursor:pointer; font-size:.85rem; }
+        .status-live { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); animation: dxLivePulse 1.6s ease-in-out infinite; }
+        @keyframes dxLivePulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
 
         /* Curriculum Cinema Player */
         .curriculum-layout { display: grid; grid-template-columns: 1.9fr 1.1fr; gap: 28px; }
@@ -2819,6 +2825,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         <div class="notification-dropdown-header">
                            <h3>Notifications</h3>
                         </div>
+                        <button type="button" id="dx-notif-enable" class="dx-notif-enable hidden"><span class="material-symbols-outlined" style="font-size:18px;">notifications_active</span> Turn on phone/browser notifications</button>
                         <ul class="notification-list" id="notification-list-container">
                            <li class="no-notification-message">No new notifications.</li>
                         </ul>
@@ -2831,7 +2838,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         </div>
                         <div class="profile-dropdown" id="profile-dropdown">
                             <div class="profile-dropdown-header">
-                                <img loading="lazy" decoding="async" src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Dreams Academy Student Profile">
+                                <img loading="lazy" decoding="async" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23475569'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23cbd5e1'/%3E%3Cpath d='M14 92c4-22 20-32 36-32s32 10 36 32z' fill='%23cbd5e1'/%3E%3C/svg%3E" alt="Dreams Academy Student Profile">
                                 <h4>Student Name</h4>
                                 <p>student@email.com</p>
                             </div>
@@ -3247,6 +3254,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         <input type="hidden" id="edit-ssn-id">
                         <div class="form-grid">
                             <div class="input-group"><input type="text" id="edit-ssn-name" placeholder=" " required><label>Full Name</label><span class="material-symbols-outlined">person</span></div>
+                            <div class="input-group"><input type="text" id="edit-ssn-gender" placeholder=" "><label>Gender</label><span class="material-symbols-outlined">wc</span></div>
                             <div class="input-group"><input type="text" id="edit-ssn-dob" placeholder=" " required><label>Date of Birth</label><span class="material-symbols-outlined">calendar_month</span></div>
                             <div class="input-group"><input type="text" id="edit-ssn-number" placeholder=" " required><label>SSN / Number</label><span class="material-symbols-outlined">badge</span></div>
                             <div class="input-group"><input type="text" id="edit-ssn-country" placeholder=" " required><label>Country</label><span class="material-symbols-outlined">public</span></div>
@@ -3515,7 +3523,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 <div class="container dashboard-container">
                     <aside class="dashboard-sidebar">
                         <div class="sidebar-welcome-card dx-profile">
-                            <div class="sidebar-user"><img loading="lazy" decoding="async" src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Dreams Academy Student Avatar" class="sidebar-avatar-img"><div><h4>Hi, Student</h4><span class="dx-pill">Student</span></div></div>
+                            <div class="sidebar-user"><img loading="lazy" decoding="async" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23475569'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23cbd5e1'/%3E%3Cpath d='M14 92c4-22 20-32 36-32s32 10 36 32z' fill='%23cbd5e1'/%3E%3C/svg%3E" alt="Dreams Academy Student Avatar" class="sidebar-avatar-img"><div><h4>Hi, Student</h4><span class="dx-pill">Student</span></div></div>
                             <span class="dx-sid" id="dx-sid" style="position:relative;z-index:1;">Student ID: -</span>
                         </div>
                         <nav class="sidebar-nav">
@@ -3639,7 +3647,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                                 </div>
                                 <div class="profile-summary">
                                     <div class="profile-avatar-wrapper">
-                                        <img loading="lazy" decoding="async" class="profile-avatar" id="profile-page-avatar" src="https://i.ibb.co/L1LQtBm/default-avatar.png" alt="Profile Avatar">
+                                        <img loading="lazy" decoding="async" class="profile-avatar" id="profile-page-avatar" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23475569'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23cbd5e1'/%3E%3Cpath d='M14 92c4-22 20-32 36-32s32 10 36 32z' fill='%23cbd5e1'/%3E%3C/svg%3E" alt="Profile Avatar">
                                         <label for="profile-image-upload" class="avatar-upload-label"><span class="material-symbols-outlined" style="font-size: 18px;">photo_camera</span></label>
                                         <input type="file" id="profile-image-upload" accept="image/*" style="display: none;">
                                     </div>
@@ -3719,8 +3727,8 @@ body:not(.in-dashboard){padding-bottom:0!important}
                                 <div class="content-header"><h2>Subscribed Services</h2></div>
                                 <div style="overflow-x:auto;">
                                     <table class="class-schedule-table">
-                                        <thead><tr><th>Date</th><th>Service Name</th><th>Amount</th><th>Status</th></tr></thead>
-                                        <tbody id="my-services-table-body"><tr><td colspan="4" style="text-align: center;">Loading services...</td></tr></tbody>
+                                        <thead><tr><th>Date</th><th>Service Name</th><th>Amount</th><th>Status</th><th>Details</th></tr></thead>
+                                        <tbody id="my-services-table-body"><tr><td colspan="5" style="text-align: center;">Loading services...</td></tr></tbody>
                                     </table>
                                 </div>
                             </div>
@@ -3734,6 +3742,9 @@ body:not(.in-dashboard){padding-bottom:0!important}
                                     <label style="color: var(--text-soft); font-weight: 600; display: block; margin-bottom: 8px;">Select Country Region</label>
                                     <select id="ssn-country-select" style="width: 100%; padding: 12px 16px; background: var(--panel); border: 1px solid var(--navy-border); border-radius: var(--radius-sm); color: var(--text-pure); font-weight: 700;">
                                         <option value="USA">USA</option><option value="CANADA">CANADA</option><option value="UK">UK</option>
+                                    </select>
+                                    <select id="ssn-gender-select" style="width: 100%; margin-top: 12px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--navy-border); border-radius: var(--radius-sm); color: var(--text-pure); font-weight: 700;">
+                                        <option value="Random">Gender: Random</option><option value="Male">Gender: Male</option><option value="Female">Gender: Female</option>
                                     </select>
                                     <button id="btn-generate-ssn" class="btn btn-gradient" style="margin-top: 16px; width: 100%;">Generate Profile <span class="material-symbols-outlined">autorenew</span></button>
                                 </div>
@@ -3900,6 +3911,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-messaging.js"></script>
 
     <!-- Main Application Scripts -->
     <script>
@@ -4341,9 +4353,51 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 if(unread > 0) { badge.classList.remove('hidden'); badge.textContent = unread > 9 ? '9+' : unread; } else badge.classList.add('hidden');
             }
             window.markNotificationRead = function(docId) { db.collection('notifications').doc(docId).update({ read: true }); };
+            // ===== Browser / phone notifications =====
+            // Paste your Web Push key (Firebase Console > Project settings > Cloud Messaging > Web Push certificates) to receive alerts even when the site is closed.
+            window.DX_VAPID_KEY = '';
+            window.dxSwReg = null;
+            async function dxRegisterSW() {
+                if (!('serviceWorker' in navigator)) return null;
+                try { window.dxSwReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js'); } catch (e) { console.warn('SW register failed', e); }
+                return window.dxSwReg;
+            }
+            async function dxSaveFcmToken() {
+                try {
+                    const u = auth.currentUser; if (!u || !window.DX_VAPID_KEY || !firebase.messaging || !firebase.messaging.isSupported()) return;
+                    const reg = window.dxSwReg || await dxRegisterSW(); if (!reg) return;
+                    const token = await firebase.messaging().getToken({ vapidKey: window.DX_VAPID_KEY, serviceWorkerRegistration: reg });
+                    if (token) await db.collection('users').doc(u.uid).update({ fcmTokens: firebase.firestore.FieldValue.arrayUnion(token) });
+                } catch (e) { console.warn('FCM token', e); }
+            }
+            function dxRefreshNotifButton() {
+                const b = document.getElementById('dx-notif-enable'); if (!b) return;
+                const ok = 'Notification' in window && Notification.permission === 'default';
+                b.classList.toggle('hidden', !ok);
+            }
+            window.dxShowBrowserNotif = async function(id, d) {
+                if (!document.hidden) { showToast(escHtml((d.title ? d.title + ': ' : '') + (d.message || '')), 'info'); return; }
+                if (!('Notification' in window) || Notification.permission !== 'granted') return;
+                const opts = { body: d.message || '', icon: (document.querySelector('link[rel~="icon"]') || {}).href, tag: id, data: { url: '/' } };
+                try { const reg = window.dxSwReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) { await reg.showNotification(d.title || 'Dreams Academy', opts); return; } } catch (e) {}
+                try { const n = new Notification(d.title || 'Dreams Academy', opts); n.onclick = () => { window.focus(); n.close(); }; } catch (e) {}
+            };
+            document.addEventListener('click', async e => {
+                if (!e.target.closest('#dx-notif-enable')) return;
+                if (!('Notification' in window)) { showToast('This browser does not support notifications.', 'error'); return; }
+                const p = await Notification.requestPermission(); dxRefreshNotifButton();
+                if (p === 'granted') { await dxRegisterSW(); await dxSaveFcmToken(); showToast('Notifications turned on!', 'success'); }
+                else showToast('Notifications are blocked. Enable them from your browser settings.', 'error');
+            });
             function initializeNotifications(user) {
                 if(!user) return; if(notificationListener) notificationListener();
-                notificationListener = db.collection('notifications').where('targetUid','==',user.uid).orderBy('timestamp','desc').limit(20).onSnapshot(s => updateNotificationUI(s.docs));
+                dxRefreshNotifButton(); if ('Notification' in window && Notification.permission === 'granted') dxRegisterSW().then(dxSaveFcmToken);
+                let first = true;
+                notificationListener = db.collection('notifications').where('targetUid','==',user.uid).orderBy('timestamp','desc').limit(20).onSnapshot(s => {
+                    updateNotificationUI(s.docs);
+                    if (first) { first = false; return; }
+                    s.docChanges().forEach(ch => { if (ch.type === 'added' && !ch.doc.metadata.hasPendingWrites) { const d = ch.doc.data(); if (!d.read) window.dxShowBrowserNotif(ch.doc.id, d); } });
+                }, err => console.error('notifications listener', err));
             }
 
             // ================= Continue with Google =================
@@ -4433,25 +4487,64 @@ body:not(.in-dashboard){padding-bottom:0!important}
             }
             document.querySelectorAll('.btn-google').forEach(b => b.addEventListener('click', () => handleGoogleSignIn(b)));
 
+            
+            // ===== Avatars: every student gets their own initials avatar until they upload a photo =====
+            window.DX_BLANK_AVATAR = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23475569'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23cbd5e1'/%3E%3Cpath d='M14 92c4-22 20-32 36-32s32 10 36 32z' fill='%23cbd5e1'/%3E%3C/svg%3E";
+            window.dxInitialsAvatar = function(name, key) {
+                const n = String(name || '').trim(); if (!n) return window.DX_BLANK_AVATAR;
+                const parts = n.split(/\s+/), ini = ((parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+                let h = 0; const k = String(key || n); for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 360;
+                const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='hsl(${h},55%,42%)'/><text x='50' y='50' dy='.35em' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' font-weight='700' fill='#fff'>${ini.replace(/[<>&]/g, '')}</text></svg>`;
+                return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+            };
+            window.dxApplyPhoto = function(photo, name) {
+                const fb = window.dxInitialsAvatar(name, auth.currentUser && auth.currentUser.uid);
+                const bad = function() { this.onerror = null; this.src = fb; };
+                document.querySelectorAll('.sidebar-avatar-img').forEach(img => { img.onerror = bad; img.src = photo; });
+                const dd = document.querySelector('.profile-dropdown-header img'); if (dd) { dd.onerror = bad; dd.src = photo; }
+                const pg = document.getElementById('profile-page-avatar'); if (pg) { pg.onerror = bad; pg.src = photo; }
+                const ic = document.getElementById('profile-icon'); ic.innerHTML = ''; const im = document.createElement('img'); im.onerror = bad; im.src = photo; im.style.cssText = 'width:100%; height:100%; border-radius:50%; object-fit:cover;'; ic.appendChild(im);
+            };
+            window.dxResetAvatars = function() {
+                const b = window.DX_BLANK_AVATAR;
+                document.querySelectorAll('.sidebar-avatar-img').forEach(img => img.src = b);
+                const dd = document.querySelector('.profile-dropdown-header img'); if (dd) dd.src = b;
+                const pg = document.getElementById('profile-page-avatar'); if (pg) pg.src = b;
+            };
+            window.dxResizeImage = function(file, size, quality) {
+                return new Promise((resolve, reject) => {
+                    const url = URL.createObjectURL(file), img = new Image();
+                    img.onload = () => {
+                        try {
+                            const side = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = size;
+                            c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+                            let q = quality, out = c.toDataURL('image/jpeg', q);
+                            while (out.length > 140000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+                            URL.revokeObjectURL(url); resolve(out);
+                        } catch (e) { reject(e); }
+                    };
+                    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+                    img.src = url;
+                });
+            };
+
             // Auth State Change
             function populateUI(userData) {
                 if (!userData) return;
                 const name = userData.name || userData.email;
-                const photo = userData.photoURL || 'https://i.ibb.co/L1LQtBm/default-avatar.png';
-                document.querySelectorAll('.sidebar-avatar-img').forEach(img => img.src = photo);
+                const photo = (userData.photoURL && String(userData.photoURL).trim()) || window.dxInitialsAvatar(name, auth.currentUser && auth.currentUser.uid);
                 document.querySelector('.sidebar-user h4').textContent = `Hi, ${name.split(' ')[0]}`;
                 document.querySelectorAll('.dx-name').forEach(e => e.textContent = name);
                 const dxSid = document.getElementById('dx-sid'); if (dxSid) dxSid.textContent = 'Student ID: -'; if (auth.currentUser && window.dxEnsureId) window.dxEnsureId(auth.currentUser);
-                document.querySelector('.profile-dropdown-header img').src = photo;
                 document.querySelector('.profile-dropdown-header h4').textContent = name;
                 document.querySelector('.profile-dropdown-header p').textContent = userData.email;
                 document.getElementById('profile-summary-name').textContent = name;
-                document.getElementById('profile-page-avatar').src = photo;
-                document.getElementById('profile-icon').innerHTML = `<img loading="lazy" decoding="async" src="${photo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                window.dxApplyPhoto(photo, name);
             }
 
             auth.onAuthStateChanged(user => {
                 if (user) {
+                    window.dxResetAvatars();
                     ensureGoogleProfile(user).then(doc => {
                         if(doc.exists) {
                             const data = doc.data();
@@ -4482,7 +4575,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     if(notificationListener) notificationListener();
                     document.getElementById('notification-list-container').innerHTML='<li class="no-notification-message">No notifications.</li>';
                     document.getElementById('notification-badge').classList.add('hidden');
-                    document.getElementById('profile-icon').innerHTML = '<span class="material-symbols-outlined">person</span>';
+                    document.getElementById('profile-icon').innerHTML = '<span class="material-symbols-outlined">person</span>'; window.dxResetAvatars();
                     if (!initialRouteHandled) { handleInitialRoute(false); initialRouteHandled = true; } else navigateTo('home', true);
                 }
             });
@@ -4530,18 +4623,23 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     for(let d of snap.docs) { 
                         const c = d.data(); 
                         const currSnap = await db.collection('curriculum').where('courseName','==',c.courseName).where('batch','==',c.batch).get();
-                        let totalLessons = 0;
-                        if(!currSnap.empty) currSnap.docs[0].data().modules.forEach(m => totalLessons += (m.videos ? m.videos.length : 0));
-                        
-                        const completedLessons = c.completed_lessons ? c.completed_lessons.length : 0;
+                        // Lesson titles of THIS batch's curriculum only (same source the player uses)
+                        const lessonTitles = [];
+                        if(!currSnap.empty) (currSnap.docs[0].data().modules || []).forEach(m => (m.videos || []).forEach(v => lessonTitles.push(v.title)));
+                        const totalLessons = lessonTitles.length;
+                        // Progress saved under another batch must not be carried over
+                        const progressValid = !c.progressBatch || String(c.progressBatch) === String(c.batch);
+                        const doneSet = new Set(progressValid ? (c.completed_lessons || []) : []);
+                        // Count only lessons that really exist in the current batch -> can never exceed 100%
+                        const completedLessons = lessonTitles.filter(t => doneSet.has(t)).length;
                         const remainingLessons = Math.max(0, totalLessons - completedLessons);
-                        const progressPercent = totalLessons === 0 ? 0 : Math.round((completedLessons / totalLessons) * 100);
+                        const progressPercent = totalLessons === 0 ? 0 : Math.min(100, Math.round((completedLessons / totalLessons) * 100));
                         dxData.push({ name: c.courseName, batch: c.batch, total: totalLessons, done: completedLessons, pct: progressPercent });
 
-                        let certBtnHtml = progressPercent >= 100 && totalLessons > 0 ? `<button class="btn btn-outline download-cert-btn" data-course="${c.courseName}" style="width:100%; margin-top:12px; border-color:var(--water-cyan); color:var(--water-cyan);">Download Certificate <span class="material-symbols-outlined">workspace_premium</span></button>` : '';
+                        let certBtnHtml = progressPercent >= 100 && totalLessons > 0 ? `<button class="btn btn-outline download-cert-btn" data-course="${escHtml(c.courseName)}" style="width:100%; margin-top:12px; border-color:var(--water-cyan); color:var(--water-cyan);">Download Certificate <span class="material-symbols-outlined">workspace_premium</span></button>` : '';
 
                         const stCls = progressPercent >= 100 && totalLessons > 0 ? 'done' : (completedLessons > 0 ? '' : 'new'), stTxt = stCls === 'done' ? 'Completed' : (completedLessons > 0 ? 'In Progress' : 'Not Started');
-                        const certBtn2 = stCls === 'done' ? `<button class="btn btn-outline download-cert-btn" data-course="${c.courseName}">Certificate <span class="material-symbols-outlined">workspace_premium</span></button>` : '';
+                        const certBtn2 = stCls === 'done' ? `<button class="btn btn-outline download-cert-btn" data-course="${escHtml(c.courseName)}">Certificate <span class="material-symbols-outlined">workspace_premium</span></button>` : '';
                         html += `<div class="dx-course"><div class="dx-thumb"><img loading="lazy" decoding="async" src="${escHtml(c.courseImage)}" alt="${escHtml(c.courseName)} - Dreams Academy"><span class="dx-status ${stCls}">${stTxt}</span></div><div class="dx-cbody"><h3>${escHtml(c.courseName)}</h3><small>Batch ${escHtml(c.batch)}</small><div class="dx-meter"><span>${completedLessons}/${totalLessons} Lessons</span><b>${progressPercent}%</b></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${progressPercent}%"></div></div><button class="btn ${completedLessons > 0 ? 'btn-gradient' : 'btn-outline'} start-course-btn" data-name="${escHtml(c.courseName)}" data-batch="${escHtml(c.batch)}" data-docid="${d.id}">${completedLessons > 0 ? 'Continue Learning' : 'Start Course'}</button>${certBtn2}</div></div>`;
                     } 
                     grid.innerHTML=html; window.dxRender(dxData);
@@ -4550,7 +4648,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         document.getElementById('curriculum-course-title').textContent = `${name} - Batch ${batch}`; navigateTo('course-curriculum-page'); fetchAndDisplayCurriculum(name, batch);
                     }));
                     document.querySelectorAll('.download-cert-btn').forEach(btn => btn.addEventListener('click', e => generateCertificatePDF(e.currentTarget.dataset.course)));
-                }catch(e){}
+                }catch(e){ console.error('displayMyCourses', e); grid.innerHTML='<p style="color:#ef4444;">Could not load your courses. Please refresh.</p>'; }
             }
 
             function dxMedia(url) {
@@ -4567,7 +4665,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
             const cxToast = (t, k) => { try { showToast(t, k || 'info'); } catch (e) {} };
             window.cxStop = function () {
                 const p = document.getElementById('youtube-player'), s = document.getElementById('cx-stage'); if (!p || !s) return;
-                p.src = ''; s.classList.remove('cx-on', 'cx-fs'); document.body.classList.remove('cx-lock');
+                clearTimeout(window._cxTimer); p.src = ''; s.classList.remove('cx-on', 'cx-fs'); document.body.classList.remove('cx-lock');
             };
             if (!window._cxFsInit) {
                 window._cxFsInit = true;
@@ -4579,12 +4677,13 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 const $ = id => document.getElementById(id);
                 const container = $('curriculum-list-container'), player = $('youtube-player'), ph = $('video-placeholder'), noteC = $('class-note-container'), stage = $('cx-stage'), info = $('cx-info'), loader = $('cx-loader');
                 cxStop(); ph.classList.remove('hidden'); noteC.classList.add('hidden'); info.classList.add('hidden');
-                const key = 'cx_last_' + courseName + '_' + batch, lessons = [], done = new Set(); let cur = -1;
+                const key = 'cx_last_' + courseName + '_' + batch, lessons = [], done = new Set(); let cur = -1, needReset = false;
+                const CX_MIN_WATCH_SEC = 120; // a lesson counts as finished only after it stayed open this long
                 $('cx-wm').textContent = (auth.currentUser && auth.currentUser.email) || '';
                 try {
                     const q = await db.collection('curriculum').where('courseName', '==', courseName).where('batch', '==', batch).limit(1).get();
                     if (q.empty) { container.innerHTML = '<p style="color: var(--text-body);">No curriculum found.</p>'; return; }
-                    if (window.currentEnrollmentDocId) { try { const e = await db.collection('enrollments').doc(window.currentEnrollmentDocId).get(); ((e.data() || {}).completed_lessons || []).forEach(t => done.add(t)); } catch (_) {} }
+                    if (window.currentEnrollmentDocId) { try { const e = await db.collection('enrollments').doc(window.currentEnrollmentDocId).get(), ed = e.data() || {}; const same = !ed.progressBatch || String(ed.progressBatch) === String(batch); if (same) (ed.completed_lessons || []).forEach(t => done.add(t)); else needReset = true; } catch (_) {} }
                     let html = '';
                     (q.docs[0].data().modules || []).forEach((m, i) => {
                         html += `<div class="curriculum-module"><div class="module-header ${i === 0 ? 'active' : ''}" data-target="module-vids-${i}"><span>${cxEsc(m.title)}<span class="cx-cnt">${(m.videos || []).length} ক্লাস</span></span><span class="material-symbols-outlined">expand_more</span></div><ul class="module-videos ${i === 0 ? 'show' : ''}" id="module-vids-${i}">`;
@@ -4598,6 +4697,15 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     prog();
                     container.querySelectorAll('.module-header').forEach(h => h.addEventListener('click', () => { h.classList.toggle('active'); document.getElementById(h.dataset.target).classList.toggle('show'); }));
                     player.onload = () => loader.classList.add('hidden');
+                    const markDone = (L, i) => {
+                        if (done.has(L.title)) return; done.add(L.title);
+                        const ic = links[i] && links[i].querySelector('.cx-ic'); if (ic) { ic.textContent = 'check_circle'; ic.classList.add('ok'); } prog();
+                        if (!window.currentEnrollmentDocId) return;
+                        const ref = db.collection('enrollments').doc(window.currentEnrollmentDocId), F = firebase.firestore.FieldValue;
+                        const data = needReset ? { completed_lessons: [L.title], progressBatch: String(batch) } : { completed_lessons: F.arrayUnion(L.title), progressBatch: String(batch) };
+                        needReset = false;
+                        ref.update(data).catch(() => ref.update({ completed_lessons: F.arrayUnion(L.title) }).catch(() => {}));
+                    };
                     const play = i => {
                         const L = lessons[i]; if (!L) return; const md = dxMedia(L.url); if (!md) return cxToast('ভিডিওর লিংক পাওয়া যায়নি', 'error');
                         cur = i; try { localStorage.setItem(key, i); } catch (e) {}
@@ -4606,8 +4714,8 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         $('cx-prev').disabled = i === 0; $('cx-next').disabled = i === lessons.length - 1;
                         links.forEach((a, k) => a.classList.toggle('playing', k === i));
                         if (L.note) { noteC.innerHTML = `<h4 style="color:var(--water-cyan); margin-bottom:10px;">Module Notes</h4><div class="note-content" style="color: var(--text-soft);">${L.note}</div>`; noteC.classList.remove('hidden'); } else noteC.classList.add('hidden');
-                        if (!done.has(L.title)) { done.add(L.title); const ic = links[i].querySelector('.cx-ic'); ic.textContent = 'check_circle'; ic.classList.add('ok'); prog();
-                            if (window.currentEnrollmentDocId) db.collection('enrollments').doc(window.currentEnrollmentDocId).update({ completed_lessons: firebase.firestore.FieldValue.arrayUnion(L.title) }).catch(() => {}); }
+                        clearTimeout(window._cxTimer);
+                        if (!done.has(L.title)) window._cxTimer = setTimeout(() => markDone(L, i), CX_MIN_WATCH_SEC * 1000);
                         stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     };
                     links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); play(+a.dataset.i); }));
@@ -4747,27 +4855,107 @@ body:not(.in-dashboard){padding-bottom:0!important}
             }
             document.getElementById('profile-update-form').addEventListener('submit', e => { e.preventDefault(); const user=auth.currentUser; if(!user) return; db.collection('users').doc(user.uid).update({name:document.getElementById('fullName').value, mobile:document.getElementById('mobile').value, dob:document.getElementById('dob').value, title:document.getElementById('title').value}).then(()=>{showToast('Profile updated!', 'success');}); });
             document.getElementById('change-password-form').addEventListener('submit', e => { e.preventDefault(); const old=document.getElementById('old-password').value, newP=document.getElementById('new-password').value, user=auth.currentUser; if(newP!==document.getElementById('confirm-new-password').value) return showToast('Passwords do not match', 'error'); user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, old)).then(()=>user.updatePassword(newP)).then(()=>{showToast('Password changed.', 'success'); e.target.reset();}).catch(()=>showToast('Error changing password.', 'error')); });
-            document.getElementById('profile-image-upload').addEventListener('change', e => {
-                const file = e.target.files[0]; const user = auth.currentUser; if(!file || !user) return; showToast("Uploading...", "info");
-                const fd = new FormData(); fd.append('key', IMGBB_API_KEY); fd.append('image', file);
-                fetch("https://api.imgbb.com/1/upload", {method: 'POST', body: fd}).then(r=>r.json()).then(res=>{ if(res.success) return db.collection('users').doc(user.uid).update({photoURL: res.data.url}).then(()=>res.data.url); }).then(url=>{ document.getElementById('profile-page-avatar').src=url; document.querySelector('.profile-dropdown-header img').src=url; document.querySelectorAll('.sidebar-avatar-img').forEach(img=>img.src=url); document.getElementById('profile-icon').innerHTML=`<img loading="lazy" decoding="async" src="${url}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`; showToast("Avatar updated!", "success");});
+            document.getElementById('profile-image-upload').addEventListener('change', async e => {
+                const input = e.target, file = input.files[0], user = auth.currentUser; if (!file || !user) return;
+                if (!/^image\//.test(file.type)) { showToast('Please choose an image file.', 'error'); input.value = ''; return; }
+                if (file.size > 15 * 1024 * 1024) { showToast('Image is too large (max 15 MB).', 'error'); input.value = ''; return; }
+                showToast('Saving your photo...', 'info');
+                try {
+                    const url = await window.dxResizeImage(file, 320, 0.85);
+                    await db.collection('users').doc(user.uid).update({ photoURL: url, photoUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    const nm = (document.getElementById('profile-summary-name') || {}).textContent || user.email;
+                    window.dxApplyPhoto(url, nm); showToast('Profile photo saved!', 'success');
+                } catch (err) { console.error('photo save', err); showToast('Could not save the photo. Please try again.', 'error'); }
+                finally { input.value = ''; }
             });
 
+            // ---- Live class helpers: Upcoming -> Live Now -> Completed ----
+            window.DX_DEFAULT_CLASS_MIN = 90; // used when a class has no duration / endDateTime
+            window.dxClassState = function(l, now) {
+                now = now || new Date();
+                const start = l.dateTime.toDate();
+                let end;
+                if (l.endDateTime && l.endDateTime.toDate) end = l.endDateTime.toDate();
+                else { const mins = Number(l.duration || l.durationMinutes) || window.DX_DEFAULT_CLASS_MIN; end = new Date(start.getTime() + mins * 60000); }
+                const state = now < start ? 'upcoming' : (now < end ? 'live' : 'completed');
+                return { state, start, end, canJoin: state === 'live' || (state === 'upcoming' && (start - now) / 60000 <= 15) };
+            };
+            window.dxClassSort = (a, b) => String(a.classNumber == null ? '' : a.classNumber).localeCompare(String(b.classNumber == null ? '' : b.classNumber), undefined, { numeric: true }) || (a.dateTime.toDate() - b.dateTime.toDate());
+            window._liveGroups = [];
+            function renderLiveClasses() {
+                const c = document.getElementById('live-class-schedule-container'); if (!c) return;
+                const now = new Date(); let html = '';
+                window._liveGroups.forEach(g => {
+                    html += `<h3 style="margin:20px 0 14px; color:var(--water-cyan);">${escHtml(g.courseName)} (Batch ${escHtml(g.batch)})</h3><div style="overflow-x:auto;"><table class="class-schedule-table"><thead><tr><th>Class</th><th>Topic</th><th>Date & Time</th><th>Status</th><th>Action</th></tr></thead><tbody>`;
+                    g.items.forEach(l => {
+                        const st = window.dxClassState(l, now);
+                        const tag = st.state === 'live' ? '<span class="status-tag status-live">&#9679; Class Running</span>' : (st.state === 'completed' ? '<span class="status-tag status-completed">Completed</span>' : '<span class="status-tag status-upcoming">Upcoming</span>');
+                        const act = st.canJoin && l.link ? `<a href="${escHtml(l.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-gradient" style="padding:6px 14px; font-size:0.8rem;">Join</a>` : '-';
+                        html += `<tr><td>${escHtml(l.classNumber)}</td><td style="color: var(--text-pure); font-weight:700;">${escHtml(l.topic)}</td><td>${st.start.toLocaleString()}</td><td>${tag}</td><td>${act}</td></tr>`;
+                    });
+                    html += '</tbody></table></div>';
+                });
+                c.innerHTML = html || '<p style="color: var(--text-body);">No active live classes scheduled right now.</p>';
+            }
             async function displayLiveClasses() {
                 const c = document.getElementById('live-class-schedule-container'); const u = auth.currentUser; if(!u || !c) return;
                 try {
                     const en = await db.collection('enrollments').where('studentUid','==',u.uid).get(); if(en.empty) { c.innerHTML='<p style="color: var(--text-body);">No schedules available.</p>'; return; }
-                    let html='', found=false;
+                    const groups = [];
                     for (const doc of en.docs) {
-                        const {courseName, batch} = doc.data(); const cl = await db.collection('joinClass').where('courseName','==',courseName).where('batch','==',batch).orderBy('dateTime','desc').get();
-                        if(!cl.empty){ found=true; html+=`<h3 style="margin:20px 0 14px; color:var(--water-cyan);">${courseName} (Batch ${batch})</h3><div style="overflow-x:auto;"><table class="class-schedule-table"><thead><tr><th>Class</th><th>Topic</th><th>Date & Time</th><th>Status</th><th>Action</th></tr></thead><tbody>`; cl.forEach(d=>{ const l=d.data(), ct=l.dateTime.toDate(), now=new Date(), diff=(ct-now)/60000; html+=`<tr><td>${l.classNumber}</td><td style="color: var(--text-pure); font-weight:700;">${l.topic}</td><td>${ct.toLocaleString()}</td><td><span class="status-tag ${now>ct?'status-completed':'status-upcoming'}">${now>ct?'Completed':'Upcoming'}</span></td><td>${now<=ct && diff<=15?`<a href="${escHtml(l.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-gradient" style="padding:6px 14px; font-size:0.8rem;">Join</a>`:'-'}</td></tr>`; }); html+='</tbody></table></div>'; }
-                    } c.innerHTML=found?html:'<p style="color: var(--text-body);">No active live classes scheduled right now.</p>';
-                }catch(e){}
+                        const {courseName, batch} = doc.data();
+                        // no orderBy -> no composite index needed; sorted below: Class 1, Class 2, Class 3...
+                        const cl = await db.collection('joinClass').where('courseName','==',courseName).where('batch','==',batch).get();
+                        const items = cl.docs.map(d => d.data()).filter(l => l.dateTime && l.dateTime.toDate).sort(window.dxClassSort);
+                        if (items.length) groups.push({ courseName, batch, items });
+                    }
+                    window._liveGroups = groups; renderLiveClasses();
+                    if (!window._liveTick) window._liveTick = setInterval(() => { const p = document.getElementById('class-joining-page'); if (p && !p.classList.contains('hidden')) renderLiveClasses(); }, 30000);
+                } catch(e) { console.error('displayLiveClasses', e); c.innerHTML = '<p style="color:#ef4444;">Could not load the class schedule. Please refresh.</p>'; }
             }
 
+            // ===== Subscribed Services: every payment / enrollment of the student, with status + details =====
+            window.dxToDate = function(x) { if (!x) return null; if (x.toDate) return x.toDate(); const d = new Date(x); return isNaN(d) ? null : d; };
+            window.dxStatus = function(raw) {
+                const t = String(raw || '').toLowerCase().trim();
+                if (/cancel|reject|declin|fail|refund|void|expire/.test(t)) return ['Cancelled', 'status-cancelled'];
+                if (/partial|due/.test(t)) return ['Partially Paid', 'status-pending'];
+                if (/pend|review|process|wait|hold|unpaid|verif.*pend/.test(t)) return ['Pending', 'status-pending'];
+                if (!t) return ['Completed', 'status-ok'];
+                if (/approv|complet|paid|success|active|confirm|verified|enrol|done/.test(t)) return ['Completed', 'status-ok'];
+                return [t.charAt(0).toUpperCase() + t.slice(1), 'status-completed'];
+            };
+            const dxMoney = v => (v === undefined || v === null || v === '') ? '' : (isNaN(String(v).replace(/,/g, '')) ? String(v) : '\u09F3' + Number(String(v).replace(/,/g, '')).toLocaleString());
             async function displayMyServices() {
                 const b = document.getElementById('my-services-table-body'); const u = auth.currentUser; if (!u || !b) return;
-                try { const snap = await db.collection('payments').where('userId', '==', u.uid).orderBy('timestamp', 'desc').get(); if (snap.empty) { b.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-body);">No services active.</td></tr>'; return; } let html = ''; snap.forEach(d => { const v = d.data(), date = v.timestamp ? v.timestamp.toDate().toLocaleDateString() : 'N/A'; html += `<tr><td>${date}</td><td style="color: var(--text-pure); font-weight:700;">${v.itemName}</td><td style="color:var(--water-cyan); font-weight:700;">৳${v.amount}</td><td><span class="status-tag status-completed">${v.status || 'Active'}</span></td></tr>`; }); b.innerHTML = html; } catch (e) { b.innerHTML = '<tr><td colspan="4" style="text-align: center; color:#ef4444;">Error loading services.</td></tr>'; }
+                try {
+                    const rows = new Map(), email = u.email || '', emails = [...new Set([email, email.toLowerCase()])].filter(Boolean);
+                    const run = async (col, field, val) => { try { const sn = await db.collection(col).where(field, '==', val).get(); sn.forEach(d => rows.set(col + '/' + d.id, Object.assign({ _col: col, _id: d.id }, d.data()))); } catch (e) { console.warn('services query', col, field, e.code || e); } };
+                    const jobs = [run('payments', 'userId', u.uid), run('payments', 'studentUid', u.uid), run('enrollments', 'studentUid', u.uid)];
+                    emails.forEach(em => ['userEmail', 'studentEmail', 'email'].forEach(f => jobs.push(run('payments', f, em))));
+                    emails.forEach(em => jobs.push(run('enrollments', 'studentEmail', em)));
+                    await Promise.all(jobs);
+                    const pays = [], enrs = [];
+                    rows.forEach(v => (v._col === 'payments' ? pays : enrs).push(v));
+                    const nameOf = v => v.itemName || v.courseName || v.serviceName || v.service || v.name || 'Service';
+                    const items = pays.map(v => ({ v, kind: 'payment', name: nameOf(v), date: dxToDate(v.timestamp || v.createdAt || v.paymentDate || v.date), amount: v.amount !== undefined ? v.amount : (v.totalAmount !== undefined ? v.totalAmount : v.price), st: dxStatus(v.status) }));
+                    const paidNames = new Set(pays.map(p => nameOf(p).toLowerCase().trim()));
+                    enrs.forEach(v => { if (paidNames.has(String(v.courseName || '').toLowerCase().trim())) return; items.push({ v, kind: 'enrollment', name: v.courseName || 'Course', date: dxToDate(v.enrollmentDate || v.timestamp), amount: v.amount !== undefined ? v.amount : (v.paidAmount !== undefined ? v.paidAmount : v.price), st: dxStatus(v.status || 'enrolled') }); });
+                    items.sort((x, y) => ((y.date ? y.date.getTime() : 0) - (x.date ? x.date.getTime() : 0)));
+                    window._svcItems = items;
+                    if (!items.length) { b.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-body);">No payments or services yet.</td></tr>'; return; }
+                    b.innerHTML = items.map((it, i) => `<tr><td>${it.date ? it.date.toLocaleDateString() : 'N/A'}</td><td style="color: var(--text-pure); font-weight:700;">${escHtml(it.name)}</td><td style="color:var(--water-cyan); font-weight:700;">${escHtml(dxMoney(it.amount) || '-')}</td><td><span class="status-tag ${it.st[1]}">${escHtml(it.st[0])}</span></td><td><button type="button" class="btn btn-gradient" data-svc="${i}" style="padding:6px 14px; font-size:0.8rem;">View</button></td></tr>`).join('');
+                    if (!b._svcBound) { b._svcBound = true; b.addEventListener('click', e => { const t = e.target.closest('[data-svc]'); if (t) dxShowServiceDetails(Number(t.dataset.svc)); }); }
+                } catch (e) { console.error('displayMyServices', e); b.innerHTML = '<tr><td colspan="5" style="text-align: center; color:#ef4444;">Error loading services.</td></tr>'; }
+            }
+            function dxShowServiceDetails(i) {
+                const it = (window._svcItems || [])[i]; if (!it) return; const v = it.v;
+                const L = [['Service', it.name], ['Status', it.st[0]], ['Date & Time', it.date ? it.date.toLocaleString() : ''], ['Total Amount', dxMoney(it.amount)], ['Paid', dxMoney(v.paidAmount !== undefined ? v.paidAmount : v.paid)], ['Due', dxMoney(v.dueAmount !== undefined ? v.dueAmount : v.due)], ['Discount', dxMoney(v.discount)], ['Coupon', v.coupon || v.couponCode], ['Payment Method', v.paymentMethod || v.method || v.gateway], ['Sender Number', v.senderNumber || v.sender], ['Transaction ID', v.transactionId || v.trxId || v.trxID], ['Batch', v.batch], ['Invoice', v.invoiceId || v.invoiceNo || v.invoice], ['Note', v.note || v.notes || v.remarks || v.reason || v.cancelReason], ['Entry', it.kind === 'enrollment' ? 'Enrollment (added by admin)' : (v.addedBy || v.createdBy || v.manual ? 'Added by admin' : 'Online payment')]];
+                const old = document.getElementById('dx-svc-modal'); if (old) old.remove();
+                const m = document.createElement('div'); m.id = 'dx-svc-modal'; m.style.cssText = 'position:fixed; inset:0; z-index:100000; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:16px;';
+                m.innerHTML = `<div style="background:var(--panel); color:var(--text-body); border:1px solid var(--navy-border); border-radius:16px; width:100%; max-width:460px; max-height:85vh; overflow:auto; padding:22px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;"><h3 style="color:var(--text-pure); margin:0;">Payment Details</h3><button type="button" id="dx-svc-close" style="background:none; border:0; color:var(--text-pure); font-size:1.6rem; cursor:pointer;">&times;</button></div>${L.filter(r => r[1]).map(r => `<div style="display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid var(--navy-border);"><span>${escHtml(r[0])}</span><strong style="color:var(--text-pure); text-align:right; word-break:break-word;">${escHtml(r[1])}</strong></div>`).join('')}</div>`;
+                m.addEventListener('click', e => { if (e.target === m || e.target.id === 'dx-svc-close') m.remove(); });
+                document.body.appendChild(m);
             }
 
             // Public Services & Courses Fetching
@@ -5286,20 +5474,95 @@ body:not(.in-dashboard){padding-bottom:0!important}
             document.getElementById('dollar-sell-form').addEventListener('submit', e=>{ e.preventDefault(); const u=auth.currentUser; if(!u) return; db.collection('dollar_sells').add({ userId:u.uid, userEmail:u.email, cardType:document.getElementById('ds-card-type').value, cardLink:document.getElementById('ds-card-link').value, paymentMethod:document.getElementById('ds-payment-method').value, phoneNumber:document.getElementById('ds-phone-number').value, status:'pending', timestamp:firebase.firestore.FieldValue.serverTimestamp() }).then(()=>{ showToast('Dollar sell request submitted!', 'success'); document.getElementById('dollar-sell-modal').classList.add('hidden'); navigateTo(getUnderlyingPage()); document.getElementById('dollar-sell-form').reset(); }); });
 
             // ================= Synthetic SSN System =================
+
+            // ===== Realistic synthetic profile generator (real state/city/ZIP combinations) =====
+            const SSN_DB = {
+                USA: { country: 'United States', label: 'SSN', regions: {
+                    'California|CA': [['Los Angeles','Los Angeles County',['90012','90015','90024']],['San Diego','San Diego County',['92101','92103','92109']],['San Jose','Santa Clara County',['95112','95125','95128']],['Sacramento','Sacramento County',['95814','95816','95825']],['San Francisco','San Francisco County',['94103','94107','94110']],['Fresno','Fresno County',['93721','93710','93727']],['Irvine','Orange County',['92618','92612','92620']],['Oakland','Alameda County',['94607','94610','94612']]],
+                    'New York|NY': [['New York','New York County',['10001','10011','10025']],['Brooklyn','Kings County',['11201','11215','11231']],['Buffalo','Erie County',['14202','14209','14222']],['Rochester','Monroe County',['14604','14607','14620']],['Albany','Albany County',['12207','12203','12208']],['Syracuse','Onondaga County',['13202','13210','13203']],['Yonkers','Westchester County',['10701','10704','10710']],['Flushing','Queens County',['11354','11355','11358']]],
+                    'Texas|TX': [['Houston','Harris County',['77002','77004','77019']],['Dallas','Dallas County',['75201','75204','75219']],['Austin','Travis County',['78701','78704','78731']],['San Antonio','Bexar County',['78205','78209','78212']],['Fort Worth','Tarrant County',['76102','76107','76109']],['El Paso','El Paso County',['79901','79902','79912']],['Plano','Collin County',['75024','75074','75093']],['Arlington','Tarrant County',['76010','76011','76013']]],
+                    'Florida|FL': [['Miami','Miami-Dade County',['33130','33131','33133']],['Orlando','Orange County',['32801','32803','32806']],['Tampa','Hillsborough County',['33602','33606','33609']],['Jacksonville','Duval County',['32202','32205','32207']],['Tallahassee','Leon County',['32301','32303','32308']],['Fort Lauderdale','Broward County',['33301','33304','33308']],['St. Petersburg','Pinellas County',['33701','33704','33705']]],
+                    'Illinois|IL': [['Chicago','Cook County',['60601','60607','60614']],['Springfield','Sangamon County',['62701','62703','62704']],['Naperville','DuPage County',['60540','60563','60564']],['Peoria','Peoria County',['61602','61604','61614']],['Rockford','Winnebago County',['61101','61103','61107']],['Aurora','Kane County',['60505','60506','60504']],['Champaign','Champaign County',['61820','61821','61822']]],
+                    'Washington|WA': [['Seattle','King County',['98101','98103','98109']],['Spokane','Spokane County',['99201','99205','99208']],['Tacoma','Pierce County',['98402','98405','98406']],['Bellevue','King County',['98004','98006','98008']]],
+                    'Pennsylvania|PA': [['Philadelphia','Philadelphia County',['19103','19104','19106']],['Pittsburgh','Allegheny County',['15222','15213','15219']],['Harrisburg','Dauphin County',['17101','17102','17110']],['Allentown','Lehigh County',['18101','18102','18104']]],
+                    'Ohio|OH': [['Columbus','Franklin County',['43215','43201','43212']],['Cleveland','Cuyahoga County',['44113','44114','44106']],['Cincinnati','Hamilton County',['45202','45219','45220']]],
+                    'Georgia|GA': [['Atlanta','Fulton County',['30303','30309','30318']],['Savannah','Chatham County',['31401','31405','31406']]],
+                    'Massachusetts|MA': [['Boston','Suffolk County',['02108','02116','02118']],['Worcester','Worcester County',['01608','01609','01602']],['Cambridge','Middlesex County',['02138','02139','02142']]],
+                    'Arizona|AZ': [['Phoenix','Maricopa County',['85004','85012','85016']],['Tucson','Pima County',['85701','85705','85719']]],
+                    'North Carolina|NC': [['Charlotte','Mecklenburg County',['28202','28203','28209']],['Raleigh','Wake County',['27601','27603','27609']]]
+                } },
+                CANADA: { country: 'Canada', label: 'SIN', regions: {
+                    'Ontario|ON': [['Toronto','Toronto',['M5H','M5V','M4Y']],['Ottawa','Ottawa',['K1P','K1N','K2P']],['Mississauga','Peel Region',['L5B','L5N','L4Z']],['Hamilton','Hamilton',['L8P','L8N','L9A']]],
+                    'Quebec|QC': [['Montreal','Montréal',['H3B','H2X','H3A']],['Quebec City','Capitale-Nationale',['G1R','G1K','G1V']],['Laval','Laval',['H7N','H7T','H7W']],['Gatineau','Outaouais',['J8X','J8Y','J9A']]],
+                    'British Columbia|BC': [['Vancouver','Metro Vancouver',['V6B','V6E','V6Z']],['Victoria','Capital Regional District',['V8W','V8V','V8T']],['Surrey','Metro Vancouver',['V3T','V3S','V3R']],['Burnaby','Metro Vancouver',['V5H','V5G','V5J']]],
+                    'Alberta|AB': [['Calgary','Division No. 6',['T2P','T2G','T2E']],['Edmonton','Division No. 11',['T5J','T5K','T6E']],['Red Deer','Division No. 8',['T4N','T4P','T4R']]],
+                    'Manitoba|MB': [['Winnipeg','Division No. 11',['R3C','R3B','R3T']],['Brandon','Division No. 7',['R7A','R7B','R7C']]]
+                } },
+                UK: { country: 'United Kingdom', label: 'NI Number', regions: {
+                    'England|': [['London','Greater London',['E1','N1','SE1','SW1V','W1D']],['Manchester','Greater Manchester',['M1','M2','M3']],['Birmingham','West Midlands',['B1','B2','B3']],['Leeds','West Yorkshire',['LS1','LS2','LS6']],['Liverpool','Merseyside',['L1','L2','L3']],['Bristol','City of Bristol',['BS1','BS2','BS8']],['Sheffield','South Yorkshire',['S1','S2','S10']]],
+                    'Scotland|': [['Edinburgh','City of Edinburgh',['EH1','EH2','EH3']],['Glasgow','Glasgow City',['G1','G2','G3']],['Aberdeen','Aberdeen City',['AB10','AB11','AB15']]],
+                    'Wales|': [['Cardiff','Cardiff',['CF10','CF11','CF24']],['Swansea','Swansea',['SA1','SA2','SA3']]],
+                    'Northern Ireland|': [['Belfast','County Antrim',['BT1','BT2','BT7']]]
+                } }
+            };
+            const SSN_NAMES = {
+                us: { M: ['James','John','Robert','Michael','William','David','Richard','Joseph','Thomas','Daniel','Matthew','Andrew','Christopher','Anthony','Ryan','Brian'], F: ['Emma','Olivia','Sophia','Isabella','Charlotte','Amelia','Emily','Jessica','Sarah','Jennifer','Elizabeth','Megan','Hannah','Rachel','Laura','Katherine'], L: ['Smith','Johnson','Williams','Brown','Jones','Miller','Davis','Wilson','Anderson','Taylor','Moore','Thompson','Clark','Walker','Hall','Young','Allen','King','Wright','Scott','Garcia','Martinez','Rodriguez','Lopez'] },
+                fr: { M: ['Jean','Luc','Mathieu','Étienne','Olivier','Alexandre','Philippe','Nicolas'], F: ['Camille','Sophie','Isabelle','Émilie','Marie','Julie','Catherine','Chloé'], L: ['Tremblay','Gagnon','Roy','Côté','Bouchard','Gauthier','Morin','Lavoie','Fortin','Bélanger'] },
+                uk: { M: ['Oliver','George','Harry','Jack','Charlie','Thomas','Oscar','Henry','Edward','Alfie'], F: ['Olivia','Amelia','Isla','Ava','Emily','Grace','Poppy','Ella','Lucy','Charlotte'], L: ['Smith','Jones','Taylor','Brown','Williams','Wilson','Davies','Evans','Thomas','Roberts','Walker','Wright','Hughes','Edwards','Green'] },
+                sc: { L: ['Macdonald','Campbell','Stewart','Murray','Robertson','Reid','Ross','Henderson'] },
+                wa: { L: ['Jones','Davies','Evans','Williams','Thomas','Roberts','Hughes','Lewis','Morgan','Griffiths'] },
+                ni: { L: ['Murphy',"O'Neill",'McCarthy','Kelly','Quinn','Doherty','Brennan','Gallagher'] }
+            };
+            function dxGenProfile(country, genderPref) {
+                const ri = a => a[Math.floor(Math.random() * a.length)];
+                const rd = (n) => Array.from({ length: n }, () => Math.floor(Math.random() * 10)).join('');
+                const pad = (n) => String(n).padStart(2, '0');
+                const db_ = SSN_DB[country] || SSN_DB.USA;
+                const gender = genderPref === 'Male' || genderPref === 'Female' ? genderPref : (Math.random() < 0.5 ? 'Male' : 'Female');
+                const g = gender === 'Male' ? 'M' : 'F';
+                const [rk, places] = ri(Object.entries(db_.regions)); const [stateName, ab] = rk.split('|');
+                const [city, county, zips] = ri(places);
+                // ---- name (matches gender and region) ----
+                let pool = SSN_NAMES.us;
+                if (country === 'UK') { pool = Object.assign({}, SSN_NAMES.uk); if (stateName === 'Scotland') pool.L = SSN_NAMES.sc.L; else if (stateName === 'Wales') pool.L = SSN_NAMES.wa.L; else if (stateName === 'Northern Ireland') pool.L = SSN_NAMES.ni.L; }
+                else if (country === 'CANADA' && ab === 'QC') pool = SSN_NAMES.fr;
+                const name = `${ri(pool[g])} ${ri(pool.L)}`;
+                // ---- date of birth: adult aged 22 to 45 ----
+                const now = new Date(), minAge = 22, maxAge = 45;
+                const from = new Date(now.getFullYear() - maxAge, now.getMonth(), now.getDate()).getTime(), to = new Date(now.getFullYear() - minAge, now.getMonth(), now.getDate()).getTime();
+                const bd = new Date(from + Math.random() * (to - from)), Y = bd.getFullYear(), M = pad(bd.getMonth() + 1), D = pad(bd.getDate());
+                const dob = country === 'USA' ? `${M}/${D}/${Y}` : (country === 'UK' ? `${D}/${M}/${Y}` : `${Y}-${M}-${D}`);
+                // ---- ID number in the correct national format ----
+                let number = '';
+                if (country === 'USA') {
+                    let area; do { area = 1 + Math.floor(Math.random() * 899); } while (area === 666);
+                    const grp = 1 + Math.floor(Math.random() * 99), ser = 1 + Math.floor(Math.random() * 9999);
+                    number = `${String(area).padStart(3, '0')}-${pad(grp)}-${String(ser).padStart(4, '0')}`;
+                } else if (country === 'CANADA') {
+                    const d = [1 + Math.floor(Math.random() * 7)]; for (let i = 1; i < 8; i++) d.push(Math.floor(Math.random() * 10));
+                    let sum = 0; d.forEach((x, i) => { if (i % 2 === 1) { x *= 2; if (x > 9) x -= 9; } sum += x; }); d.push((10 - sum % 10) % 10);
+                    number = `${d.slice(0, 3).join('')} ${d.slice(3, 6).join('')} ${d.slice(6).join('')}`;
+                } else {
+                    const A1 = 'ABCEGHJKLMNPRSTWXYZ', A2 = 'ABCEGHJKLMNPRSTWXYZ', bad = ['BG','GB','NK','KN','TN','NT','ZZ']; let p;
+                    do { p = ri(A1.split('')) + ri(A2.split('')); } while (bad.includes(p));
+                    const n = rd(6); number = `${p} ${n.slice(0, 2)} ${n.slice(2, 4)} ${n.slice(4)} ${ri(['A','B','C','D'])}`;
+                }
+                // ---- ZIP / postal code ----
+                let zip; const base = ri(zips);
+                if (country === 'USA') zip = base;
+                else if (country === 'CANADA') zip = `${base} ${Math.floor(Math.random() * 10)}${ri('ABCEGHJKLMNPRSTVWXYZ'.split(''))}${Math.floor(Math.random() * 10)}`;
+                else zip = `${base} ${Math.floor(Math.random() * 10)}${ri('ABDEFGHJLNPQRSTUWXYZ'.split(''))}${ri('ABDEFGHJLNPQRSTUWXYZ'.split(''))}`;
+                return { name, gender, dob, number, country: db_.country, state: ab ? `${stateName} (${ab})` : stateName, county, city, zip, idLabel: db_.label };
+            }
             const btnGenerateSsn = document.getElementById('btn-generate-ssn');
             if(btnGenerateSsn) {
                 btnGenerateSsn.addEventListener('click', async () => {
                     const c = document.getElementById('ssn-country-select').value; const u = auth.currentUser; if(!u) return;
                     btnGenerateSsn.innerHTML = 'Generating... <span class="material-symbols-outlined">hourglass_empty</span>'; btnGenerateSsn.disabled = true;
-                    const firstNames = ["James", "John", "Robert", "Michael", "William", "David", "Richard", "Joseph", "Thomas", "Charles", "Emma", "Olivia", "Ava", "Isabella", "Sophia", "Mia", "Amelia", "Harper"]; const lastNames = ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez"]; const states = { "USA": ["CA", "NY", "TX", "FL", "IL"], "CANADA": ["ON", "QC", "BC", "AB", "MB"], "UK": ["ENG", "SCT", "WAL", "NIR"] }; const cities = ["Springfield", "Riverside", "Georgetown", "Fairview", "Madison", "Franklin", "Greenville", "Bristol", "Clinton"]; const counties = ["Orange County", "Cook County", "King County", "Wayne County", "Dallas County"];
-                    const ri = (arr) => arr[Math.floor(Math.random() * arr.length)]; 
-                    const rn = (len) => Math.floor(Math.random() * Math.pow(10, len)).toString().padStart(len, '0'); 
-                    const ry = Math.floor(Math.random() * (2000 - 1950 + 1)) + 1950; 
-                    const rm = Math.floor(Math.random() * 12) + 1; 
-                    const rd = Math.floor(Math.random() * 28) + 1;
-                    const fd = { name: `${ri(firstNames)} ${ri(lastNames)}`, dob: `${rm.toString().padStart(2, '0')}/${rd.toString().padStart(2, '0')}/${ry}`, number: c === 'USA' ? `${rn(3)}-${rn(2)}-${rn(4)}` : `${rn(9)}`, country: c, state: ri(states[c]), county: ri(counties), city: ri(cities), zip: rn(5) };
-                    document.getElementById('ssn-details-text').innerHTML = `<strong>Name:</strong> ${escHtml(fd.name)}<br><strong>Date of Birth:</strong> ${escHtml(fd.dob)}<br><strong>Number (SSN/ID):</strong> <span style="color: var(--water-cyan); font-weight: 800; font-family: monospace;">${escHtml(fd.number)}</span><br><strong>Country:</strong> ${escHtml(fd.country)}<br><strong>State:</strong> ${escHtml(fd.state)}<br><strong>County:</strong> ${escHtml(fd.county)}<br><strong>City:</strong> ${escHtml(fd.city)}<br><strong>Zip Code:</strong> ${escHtml(fd.zip)}`; document.getElementById('ssn-output-area').classList.remove('hidden');
-                    try { await db.collection('ssn_list').add({ userId: u.uid, ...fd, timestamp: firebase.firestore.FieldValue.serverTimestamp() }); showToast("Profile generated & saved!", "success"); } catch (e) {}
+                    const g = document.getElementById('ssn-gender-select'); const fdx = dxGenProfile(c, g ? g.value : 'Random'); const idLabel = fdx.idLabel; delete fdx.idLabel; const fd = fdx;
+                    const zipLabel = c === 'USA' ? 'Zip Code' : 'Postal Code';
+                    document.getElementById('ssn-details-text').innerHTML = `<strong>Name:</strong> ${escHtml(fd.name)}<br><strong>Gender:</strong> ${escHtml(fd.gender)}<br><strong>Date of Birth:</strong> ${escHtml(fd.dob)}<br><strong>${escHtml(idLabel)}:</strong> <span style="color: var(--water-cyan); font-weight: 800; font-family: monospace;">${escHtml(fd.number)}</span><br><strong>Country:</strong> ${escHtml(fd.country)}<br><strong>State:</strong> ${escHtml(fd.state)}<br><strong>County:</strong> ${escHtml(fd.county)}<br><strong>City:</strong> ${escHtml(fd.city)}<br><strong>${zipLabel}:</strong> ${escHtml(fd.zip)}`; document.getElementById('ssn-output-area').classList.remove('hidden');
+                    try { await db.collection('ssn_list').add({ userId: u.uid, ...fd, timestamp: firebase.firestore.FieldValue.serverTimestamp() }); showToast("Profile generated & saved!", "success"); } catch (e) { console.error(e); showToast("Generated, but could not save to your list.", "error"); }
                     btnGenerateSsn.innerHTML = 'Generate Profile <span class="material-symbols-outlined">autorenew</span>'; btnGenerateSsn.disabled = false;
                 });
             }
@@ -5312,14 +5575,14 @@ body:not(.in-dashboard){padding-bottom:0!important}
             }
             
             window.deleteSSN = async function(docId) { if(await dxConfirm("এই রেকর্ডটি মুছে ফেললে আর ফিরে পাওয়া যাবে না।", "রেকর্ড মুছবেন?", "মুছে ফেলুন")) { try { await db.collection('ssn_list').doc(docId).delete(); showToast("Record deleted.", "success"); displaySSNList(); } catch(e) { showToast("Error deleting SSN.", "error"); } } };
-            window.openSSNModal = function(docId) { const d = window.ssnDataCache[docId]; if(!d) return showToast("Data not found!", "error"); document.getElementById('edit-ssn-id').value = docId; document.getElementById('edit-ssn-name').value = d.name || ''; document.getElementById('edit-ssn-dob').value = d.dob || ''; document.getElementById('edit-ssn-number').value = d.number || ''; document.getElementById('edit-ssn-country').value = d.country || ''; document.getElementById('edit-ssn-state').value = d.state || ''; document.getElementById('edit-ssn-county').value = d.county || ''; document.getElementById('edit-ssn-city').value = d.city || ''; document.getElementById('edit-ssn-zip').value = d.zip || ''; document.getElementById('ssn-view-edit-modal').classList.remove('hidden'); };
+            window.openSSNModal = function(docId) { const d = window.ssnDataCache[docId]; if(!d) return showToast("Data not found!", "error"); document.getElementById('edit-ssn-id').value = docId; document.getElementById('edit-ssn-name').value = d.name || ''; document.getElementById('edit-ssn-gender').value = d.gender || ''; document.getElementById('edit-ssn-dob').value = d.dob || ''; document.getElementById('edit-ssn-number').value = d.number || ''; document.getElementById('edit-ssn-country').value = d.country || ''; document.getElementById('edit-ssn-state').value = d.state || ''; document.getElementById('edit-ssn-county').value = d.county || ''; document.getElementById('edit-ssn-city').value = d.city || ''; document.getElementById('edit-ssn-zip').value = d.zip || ''; document.getElementById('ssn-view-edit-modal').classList.remove('hidden'); };
             if(document.getElementById('close-ssn-modal-btn')) document.getElementById('close-ssn-modal-btn').addEventListener('click', () => document.getElementById('ssn-view-edit-modal').classList.add('hidden'));
             
             if(document.getElementById('ssn-edit-form')) {
                 document.getElementById('ssn-edit-form').addEventListener('submit', async (e) => { 
                     e.preventDefault(); 
                     const id = document.getElementById('edit-ssn-id').value; 
-                    const data = { name: document.getElementById('edit-ssn-name').value, dob: document.getElementById('edit-ssn-dob').value, number: document.getElementById('edit-ssn-number').value, country: document.getElementById('edit-ssn-country').value, state: document.getElementById('edit-ssn-state').value, county: document.getElementById('edit-ssn-county').value, city: document.getElementById('edit-ssn-city').value, zip: document.getElementById('edit-ssn-zip').value }; 
+                    const data = { name: document.getElementById('edit-ssn-name').value, gender: document.getElementById('edit-ssn-gender').value, dob: document.getElementById('edit-ssn-dob').value, number: document.getElementById('edit-ssn-number').value, country: document.getElementById('edit-ssn-country').value, state: document.getElementById('edit-ssn-state').value, county: document.getElementById('edit-ssn-county').value, city: document.getElementById('edit-ssn-city').value, zip: document.getElementById('edit-ssn-zip').value }; 
                     const b = e.target.querySelector('button'); 
                     b.disabled = true; 
                     b.innerHTML = 'Updating...'; 
@@ -5376,14 +5639,14 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 try {
                     const now = new Date(); let items = [];
                     for (const c of list) {
-                        const s = await db.collection('joinClass').where('courseName','==',c.name).where('batch','==',c.batch).orderBy('dateTime','desc').get();
-                        s.forEach(d => { const l = d.data(), t = l.dateTime.toDate(); if (t.getTime() > now.getTime() - 2*3600000) items.push({ l, t }); });
+                        const s = await db.collection('joinClass').where('courseName','==',c.name).where('batch','==',c.batch).get();
+                        s.forEach(d => { const l = d.data(); if (!l.dateTime || !l.dateTime.toDate) return; const st = window.dxClassState(l, now); if (st.state !== 'completed') items.push({ l, st }); });
                     }
-                    items.sort((a, b) => a.t - b.t); items = items.slice(0, 3);
-                    document.getElementById('dx-live-badge').classList.toggle('hidden', !items.some(x => (x.t - now) / 60000 <= 15));
-                    box.innerHTML = items.length ? items.map(({ l, t }) => {
-                        const open = (t - now) / 60000 <= 15, when = t.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-                        return `<div class="dx-row"><div class="dx-ico"><span class="material-symbols-outlined">videocam</span></div><div><p>${dxEsc(l.topic)}</p><small>${when}</small></div>${open ? `<a class="dx-join" href="${dxEsc(l.link)}" target="_blank" rel="noopener">Join</a>` : '<span class="dx-join off">Soon</span>'}</div>`;
+                    items.sort((a, b) => a.st.start - b.st.start); items = items.slice(0, 3);
+                    document.getElementById('dx-live-badge').classList.toggle('hidden', !items.some(x => x.st.canJoin));
+                    box.innerHTML = items.length ? items.map(({ l, st }) => {
+                        const when = st.start.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+                        return `<div class="dx-row"><div class="dx-ico"><span class="material-symbols-outlined">videocam</span></div><div><p>${dxEsc(l.topic)}</p><small>${when}${st.state === 'live' ? ' &bull; Class Running' : ''}</small></div>${st.canJoin && l.link ? `<a class="dx-join" href="${dxEsc(l.link)}" target="_blank" rel="noopener">Join</a>` : '<span class="dx-join off">Soon</span>'}</div>`;
                     }).join('') : '<p class="dx-empty">No upcoming live classes.</p>';
                 } catch (e) { box.innerHTML = '<p class="dx-empty">No upcoming live classes.</p>'; }
             }
