@@ -4950,26 +4950,27 @@ body:not(.in-dashboard){padding-bottom:0!important}
 
             window.dxTotalLessons = (courseName, n) => /survey course with instant income/i.test(String(courseName || '')) ? 4 : n;
 
-            // ===== My IP (data entered by admin in Firestore collection "user_ips") =====
+            // ===== My IP (admin adds IP/Port/Username/Password to the student's package in "subscriptions") =====
             async function displayMyIPs() {
                 const box = document.getElementById('my-ip-list'), u = auth.currentUser; if (!box || !u) return;
                 try {
                     const rows = new Map(), email = u.email || '', emails = [...new Set([email, email.toLowerCase()])].filter(Boolean);
-                    const run = async (f, v) => { try { const sn = await db.collection('user_ips').where(f, '==', v).get(); sn.forEach(d => rows.set(d.id, d.data())); } catch (e) { console.warn('user_ips', f, e.code || e); } };
+                    const run = async (f, v) => { try { const sn = await db.collection('subscriptions').where(f, '==', v).get(); sn.forEach(d => rows.set(d.id, d.data())); } catch (e) { console.warn('subscriptions', f, e.code || e); } };
                     await Promise.all([run('userId', u.uid), ...emails.map(e => run('userEmail', e))]);
                     const DAY = 86400000, now = Date.now();
                     const items = [...rows.values()].map(v => {
                         const start = dxToDate(v.startDate || v.assignedAt || v.timestamp);
                         let exp = dxToDate(v.expiresAt || v.expiryDate || v.endDate);
+                        if (!exp && start && Number(v.durationDays)) exp = new Date(start.getTime() + Number(v.durationDays) * DAY);
                         if (!exp && start && Number(v.validityDays)) exp = new Date(start.getTime() + Number(v.validityDays) * DAY);
                         const left = exp ? Math.ceil((exp.getTime() - now) / DAY) : null;
                         return { v, start, exp, left, expired: exp ? exp.getTime() < now : false };
                     }).sort((a, b) => (a.expired - b.expired) || ((a.exp ? a.exp.getTime() : 9e15) - (b.exp ? b.exp.getTime() : 9e15)));
-                    if (!items.length) { box.innerHTML = '<p style="color: var(--text-body);">No IP has been assigned to you yet.</p>'; return; }
+                    if (!items.length) { box.innerHTML = '<p style="color: var(--text-body);">No IP or timed package has been assigned to you yet.</p>'; return; }
                     const fld = (label, val, copy) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--navy-border);"><span>${label}</span><span style="display:flex; align-items:center; gap:8px;"><strong style="color:var(--text-pure); font-family:monospace; word-break:break-all;">${escHtml(val || '-')}</strong>${copy && val ? `<button type="button" data-copy="${escHtml(val)}" title="Copy" style="background:none; border:0; color:var(--water-cyan); cursor:pointer;"><span class="material-symbols-outlined" style="font-size:18px;">content_copy</span></button>` : ''}</span></div>`;
                     box.innerHTML = items.map(({ v, start, exp, left, expired }) => {
                         const tag = expired ? '<span class="status-tag status-cancelled">Expired</span>' : (left !== null && left <= 3 ? `<span class="status-tag status-pending">${left} day${left === 1 ? '' : 's'} left</span>` : (left !== null ? `<span class="status-tag status-ok">${left} days left</span>` : '<span class="status-tag status-ok">Active</span>'));
-                        return `<div style="border:1px solid ${expired ? '#ef4444' : 'var(--navy-border)'}; background:var(--panel); border-radius:14px; padding:18px; margin-bottom:16px; ${expired ? 'opacity:.8;' : ''}"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><h3 style="margin:0; color:var(--text-pure);">${escHtml(v.title || v.label || 'IP Details')}</h3>${tag}</div>${fld('IP', v.ip, 1)}${fld('Port', v.port, 1)}${fld('Username', v.username, 1)}${fld('Password', v.password, 1)}${fld('Start Date', start ? start.toLocaleDateString() : '')}${fld(expired ? 'Expired On' : 'Valid Until', exp ? exp.toLocaleDateString() : '')}${fld('Validity', expired ? 'Expired' : (left !== null ? left + ' day(s) remaining' : 'No expiry'))}${v.note ? `<p style="margin-top:10px;">${escHtml(v.note)}</p>` : ''}</div>`;
+                        return `<div style="border:1px solid ${expired ? '#ef4444' : 'var(--navy-border)'}; background:var(--panel); border-radius:14px; padding:18px; margin-bottom:16px; ${expired ? 'opacity:.8;' : ''}"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><h3 style="margin:0; color:var(--text-pure);">${escHtml(v.packageName || v.title || v.label || 'IP Details')}</h3>${tag}</div>${v.ip ? fld('IP', v.ip, 1) + fld('Port', v.port, 1) + fld('Username', v.ipUsername || v.username, 1) + fld('Password', v.ipPassword || v.password, 1) : '<p style="margin:10px 0; color:var(--text-body);">Your IP details will appear here once the admin adds them.</p>'}${fld('Start Date', start ? start.toLocaleDateString() : '')}${fld(expired ? 'Expired On' : 'Valid Until', exp ? exp.toLocaleDateString() : '')}${fld('Validity', expired ? 'Expired' : (left !== null ? left + ' day(s) remaining' : 'No expiry'))}${v.note ? `<p style="margin-top:10px;">${escHtml(v.note)}</p>` : ''}</div>`;
                     }).join('');
                     if (!box._copyBound) { box._copyBound = true; box.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(() => showToast('Copied!', 'success')).catch(() => showToast('Copy failed.', 'error')); }); }
                 } catch (e) { console.error('displayMyIPs', e); box.innerHTML = '<p style="color:#ef4444;">Could not load your IP details.</p>'; }
@@ -4998,7 +4999,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     await Promise.all(jobs);
                     const pays = [], enrs = [];
                     rows.forEach(v => (v._col === 'payments' ? pays : enrs).push(v));
-                    const nameOf = v => v.itemName || v.courseName || v.serviceName || v.service || v.name || 'Service';
+                    const nameOf = v => String(v.itemName || v.courseName || v.serviceName || v.service || v.name || 'Service').replace(/^\[(Course|Service)\]\s*/i, '');
                     const items = pays.map(v => ({ v, kind: 'payment', name: nameOf(v), date: dxToDate(v.timestamp || v.createdAt || v.paymentDate || v.date), amount: v.amount !== undefined ? v.amount : (v.totalAmount !== undefined ? v.totalAmount : v.price), st: dxStatus(v.status) }));
                     const paidNames = new Set(pays.map(p => nameOf(p).toLowerCase().trim()));
                     enrs.forEach(v => { if (paidNames.has(String(v.courseName || '').toLowerCase().trim())) return; items.push({ v, kind: 'enrollment', name: v.courseName || 'Course', date: dxToDate(v.enrollmentDate || v.timestamp), amount: v.amount !== undefined ? v.amount : (v.paidAmount !== undefined ? v.paidAmount : v.price), st: dxStatus(v.status || 'enrolled') }); });
