@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dream's Academy - Admin Workspace</title>
-    <meta name="theme-color" content="#4f46e5">
-    <link rel="icon" type="image/png" href="https://i.ibb.co/JqgWkCg/placeholder.png">
+    <meta name="theme-color" content="#E11219">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png">
     
     <!-- Modern Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -23,11 +23,11 @@
            working; they now resolve to the green palette.
            ===================================================================== */
         :root {
-            --primary-blue: #16A765;      /* Primary Green */
-            --primary-hover: #0D8B55;     /* Emerald */
-            --secondary-blue: #2DBE7F;
-            --light-blue: #7DDDAE;
-            --accent-green: #16A765;
+            --primary-blue: #E11219;      /* Primary Green */
+            --primary-hover: #B80D13;     /* Emerald */
+            --secondary-blue: #F0343A;
+            --light-blue: #FF8A8F;
+            --accent-green: #E11219;
             --accent-red: #e5484d;
             --accent-yellow: #e8a317;
             --teal: #0f9d8a;
@@ -41,13 +41,13 @@
             --text-dark: #163B2D;
             --text-muted: #648071;
             --text-light: #ffffff;
-            --border-color: rgba(22, 167, 101, 0.16);
+            --border-color: rgba(225, 18, 25, 0.16);
 
             --blur: blur(18px) saturate(160%);
-            --shadow-sm: 0 2px 8px rgba(13, 139, 85, 0.07);
-            --shadow-4d: 0 12px 32px -12px rgba(13, 139, 85, 0.22), 0 2px 6px rgba(13, 139, 85, 0.05);
-            --shadow-hover: 0 18px 40px -12px rgba(13, 139, 85, 0.32), 0 4px 10px rgba(13, 139, 85, 0.08);
-            --shadow-glow: 0 0 0 4px rgba(22, 167, 101, 0.18);
+            --shadow-sm: 0 2px 8px rgba(184, 13, 19, 0.07);
+            --shadow-4d: 0 12px 32px -12px rgba(184, 13, 19, 0.22), 0 2px 6px rgba(184, 13, 19, 0.05);
+            --shadow-hover: 0 18px 40px -12px rgba(184, 13, 19, 0.32), 0 4px 10px rgba(184, 13, 19, 0.08);
+            --shadow-glow: 0 0 0 4px rgba(225, 18, 25, 0.18);
 
             --card-radius: 22px;
             --btn-radius: 12px;
@@ -64,7 +64,7 @@
             background-image:
                 radial-gradient(60vw 50vh at 8% 0%, rgba(125, 221, 174, 0.55), transparent 70%),
                 radial-gradient(50vw 50vh at 100% 20%, rgba(15, 157, 138, 0.18), transparent 70%),
-                radial-gradient(60vw 60vh at 70% 105%, rgba(22, 167, 101, 0.20), transparent 70%);
+                radial-gradient(60vw 60vh at 70% 105%, rgba(225, 18, 25, 0.20), transparent 70%);
             background-attachment: fixed;
             color: var(--text-dark);
             line-height: 1.6;
@@ -74,7 +74,7 @@
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(22, 167, 101, 0.35); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(225, 18, 25, 0.35); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
 
         .hidden { display: none !important; }
@@ -97,7 +97,7 @@
         }
         .login-box {
             background: rgba(255, 255, 255, 0.62); padding: 48px 40px; border-radius: 28px;
-            box-shadow: 0 30px 60px -20px rgba(13, 139, 85, 0.35);
+            box-shadow: 0 30px 60px -20px rgba(184, 13, 19, 0.35);
             border: 1px solid var(--glass-border); width: 90%; max-width: 420px; text-align: center;
             animation: fadeInFromBottom 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
             position: relative; z-index: 10;
@@ -129,9 +129,9 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--primary-blue), var(--primary-hover)); color: var(--text-light);
             width: 100%; justify-content: center; padding: 16px; font-size: 1.02em;
-            box-shadow: 0 8px 20px -6px rgba(13, 139, 85, 0.55);
+            box-shadow: 0 8px 20px -6px rgba(184, 13, 19, 0.55);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(13, 139, 85, 0.6); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(184, 13, 19, 0.6); }
         .btn-primary:active { transform: translateY(1px); }
 
         /* --- LAYOUT --- */
@@ -139,7 +139,7 @@
         .sidebar {
             width: 280px; background: rgba(255, 255, 255, 0.55); border-right: 1px solid var(--glass-border); height: 100vh;
             position: fixed; top: 0; left: 0; display: flex; flex-direction: column; z-index: 100;
-            box-shadow: 8px 0 32px -12px rgba(13, 139, 85, 0.18);
+            box-shadow: 8px 0 32px -12px rgba(184, 13, 19, 0.18);
         }
         .sidebar-header {
             padding: 24px; font-size: 1.25em; font-weight: 800; color: var(--text-dark); letter-spacing: -0.3px;
@@ -151,15 +151,15 @@
             color: var(--text-muted); font-weight: 600; font-size: 0.93em; border-radius: 14px; transition: background .2s, color .2s; margin-bottom: 4px;
         }
         .sidebar-nav a .material-symbols-outlined { font-size: 21px; }
-        .sidebar-nav a:hover { background: rgba(22, 167, 101, 0.10); color: var(--primary-hover); }
+        .sidebar-nav a:hover { background: rgba(225, 18, 25, 0.10); color: var(--primary-hover); }
         .sidebar-nav li.active a {
-            background: linear-gradient(135deg, rgba(22, 167, 101, 0.18), rgba(125, 221, 174, 0.28));
+            background: linear-gradient(135deg, rgba(225, 18, 25, 0.18), rgba(125, 221, 174, 0.28));
             color: var(--primary-hover); font-weight: 700;
-            box-shadow: inset 0 0 0 1px rgba(22, 167, 101, 0.18);
+            box-shadow: inset 0 0 0 1px rgba(225, 18, 25, 0.18);
         }
         .sidebar-nav li.active a::before {
             content: ''; position: absolute; left: -12px; top: 22%; bottom: 22%; width: 4px; border-radius: 0 4px 4px 0;
-            background: var(--primary-blue); box-shadow: 0 0 10px rgba(22, 167, 101, 0.7);
+            background: var(--primary-blue); box-shadow: 0 0 10px rgba(225, 18, 25, 0.7);
         }
 
         .logout-btn {
@@ -194,8 +194,8 @@
 
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
         .page-header h1 { color: var(--text-dark); font-size: 1.9em; font-weight: 800; letter-spacing: -0.8px; }
-        .btn-add { background: linear-gradient(135deg, var(--primary-blue), var(--primary-hover)); color: #fff; box-shadow: 0 8px 18px -6px rgba(13, 139, 85, 0.5); }
-        .btn-add:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -6px rgba(13, 139, 85, 0.55); }
+        .btn-add { background: linear-gradient(135deg, var(--primary-blue), var(--primary-hover)); color: #fff; box-shadow: 0 8px 18px -6px rgba(184, 13, 19, 0.5); }
+        .btn-add:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -6px rgba(184, 13, 19, 0.55); }
 
         /* --- GLASS CARDS & TABLES --- */
         .content-box {
@@ -213,19 +213,19 @@
 
         .data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9em; color: var(--text-dark); }
         .data-table th, .data-table td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
-        .data-table th { background: rgba(22, 167, 101, 0.09); color: var(--primary-hover); font-weight: 700; font-size: 0.78em; letter-spacing: 0.03em; white-space: nowrap; }
+        .data-table th { background: rgba(225, 18, 25, 0.09); color: var(--primary-hover); font-weight: 700; font-size: 0.78em; letter-spacing: 0.03em; white-space: nowrap; }
         .data-table th:first-child { border-top-left-radius: 12px; }
         .data-table th:last-child { border-top-right-radius: 12px; }
         .data-table tr:last-child td { border-bottom: none; }
         .data-table tbody tr { transition: background .15s ease; }
-        .data-table tbody tr:hover { background: rgba(22, 167, 101, 0.07); }
+        .data-table tbody tr:hover { background: rgba(225, 18, 25, 0.07); }
 
         .actions-cell { white-space: nowrap; width: 1%; }
         .actions-cell button {
             background: rgba(255, 255, 255, 0.8); border: none; cursor: pointer; margin: 2px; padding: 8px; border-radius: 10px;
             transition: transform .2s ease, background .2s ease, color .2s ease; display: inline-flex; align-items: center; justify-content: center;
         }
-        .btn-edit { background: rgba(22, 167, 101, 0.12) !important; color: var(--primary-hover); }
+        .btn-edit { background: rgba(225, 18, 25, 0.12) !important; color: var(--primary-hover); }
         .btn-edit:hover { background: var(--primary-blue) !important; color: #fff !important; transform: translateY(-2px); box-shadow: var(--shadow-glow); }
         .btn-delete { background: rgba(229, 72, 77, 0.10) !important; color: var(--accent-red); }
         .btn-delete:hover { background: var(--accent-red) !important; color: #fff !important; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.18); }
@@ -269,15 +269,15 @@
         .stat-card .header-row { display: flex; justify-content: space-between; align-items: flex-start; }
         .stat-card .icon-wrapper {
             width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-            background: rgba(22, 167, 101, 0.14); color: var(--primary-hover);
+            background: rgba(225, 18, 25, 0.14); color: var(--primary-hover);
         }
         .stat-card .icon { font-size: 22px; }
 
         /* The original used a rainbow of tints on the dashboard icons; keep alerts
            (amber / red) readable but pull everything else into the green family. */
         .stat-card .icon-wrapper[style*="#f3e8ff"], .stat-card .icon-wrapper[style*="#ffedd5"],
-        .stat-card .icon-wrapper[style*="#fce7f3"], .stat-card .icon-wrapper[style*="#eef2ff"] {
-            background: rgba(22, 167, 101, 0.14) !important; color: var(--primary-hover) !important;
+        .stat-card .icon-wrapper[style*="#fce7f3"], .stat-card .icon-wrapper[style*="#FDECEC"] {
+            background: rgba(225, 18, 25, 0.14) !important; color: var(--primary-hover) !important;
         }
         .stat-card .icon-wrapper[style*="#e0f2fe"] { background: rgba(15, 157, 138, 0.15) !important; color: var(--teal) !important; }
         .stat-card[style*="background: #f0fdf4"] { background: linear-gradient(160deg, rgba(220, 246, 230, 0.95), rgba(168, 229, 195, 0.55)) !important; }
@@ -325,20 +325,20 @@
             transition: all 0.2s ease;
         }
         .filter-btn:hover { color: var(--primary-hover); border-color: var(--primary-blue); }
-        .filter-btn.active { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); box-shadow: 0 6px 14px -4px rgba(13, 139, 85, 0.5); }
+        .filter-btn.active { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); box-shadow: 0 6px 14px -4px rgba(184, 13, 19, 0.5); }
 
         /* Dynamic forms & modules */
         .module-card { border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; margin-bottom: 16px; background: rgba(232, 248, 237, 0.6); }
         .module-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .lesson-row { display: grid; grid-template-columns: 2fr 2fr 1fr 80px auto; gap: 8px; align-items: center; margin-bottom: 8px; background: rgba(255, 255, 255, 0.85); padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); }
-        .btn-add-small { background: rgba(22, 167, 101, 0.12); color: var(--primary-hover); padding: 8px 14px; font-size: 0.85em; border-radius: 10px; border: 1px solid rgba(22, 167, 101, 0.3); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; transition: all 0.2s; }
+        .btn-add-small { background: rgba(225, 18, 25, 0.12); color: var(--primary-hover); padding: 8px 14px; font-size: 0.85em; border-radius: 10px; border: 1px solid rgba(225, 18, 25, 0.3); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; transition: all 0.2s; }
         .btn-add-small:hover { background: var(--primary-blue); color: #fff; }
         .btn-remove-small { background: #fde8e9; color: var(--accent-red); border: 1px solid #f7c2c4; border-radius: 10px; padding: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
         .social-link-entry { display: grid; grid-template-columns: 1fr 2fr auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--border-color); border-radius: 14px; margin-bottom: 12px; background: rgba(232, 248, 237, 0.6); }
 
         /* Inline-styled indigo bits inside the WhatsApp modal */
         #wa-template-select { border-color: var(--primary-blue) !important; background-color: var(--mint) !important; }
-        div[style*="background: #eef2ff"][style*="#c7d2fe"] { background: var(--mint) !important; border-color: rgba(22, 167, 101, 0.3) !important; }
+        div[style*="background: #FDECEC"][style*="#F3C2C4"] { background: var(--mint) !important; border-color: rgba(225, 18, 25, 0.3) !important; }
 
         /* Switch */
         .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
@@ -353,7 +353,7 @@
         .mobile-header {
             display: none; position: fixed; top: 0; left: 0; width: 100%;
             background: rgba(255, 255, 255, 0.72);
-            z-index: 90; padding: 14px 20px; box-shadow: 0 6px 20px -10px rgba(13, 139, 85, 0.3); align-items: center; gap: 16px; border-bottom: 1px solid var(--glass-border);
+            z-index: 90; padding: 14px 20px; box-shadow: 0 6px 20px -10px rgba(184, 13, 19, 0.3); align-items: center; gap: 16px; border-bottom: 1px solid var(--glass-border);
         }
         #mobile-menu-btn { background: none; border: none; font-size: 28px; cursor: pointer; color: var(--primary-hover); }
         #mobile-page-title { font-size: 1.15em; font-weight: 800; color: var(--text-dark); }
@@ -433,9 +433,9 @@
         /* floating sidebar */
         .sidebar { top: 16px; left: 16px; bottom: 16px; height: auto; width: 256px; border-radius: 28px;
             background: linear-gradient(180deg, rgba(255,255,255,.66), rgba(208,243,222,.52)); border: 1px solid rgba(255,255,255,.85);
-            box-shadow: 0 28px 50px -22px rgba(13,139,85,.4); overflow: hidden; }
+            box-shadow: 0 28px 50px -22px rgba(184,13,19,.4); overflow: hidden; }
         .sidebar-header { padding: 20px 60px 14px 20px; border-bottom: 0; gap: 12px; font-size: 1em; }
-        .brand-mark { width: 42px; height: 42px; border-radius: 13px; background: var(--emerald-grad); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 16px -6px rgba(13,139,85,.6); flex: none; }
+        .brand-mark { width: 42px; height: 42px; border-radius: 13px; background: var(--emerald-grad); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 16px -6px rgba(184,13,19,.6); flex: none; }
         .brand-mark .material-symbols-outlined { font-size: 26px; }
         .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
         .brand-text strong { font-size: 1.02rem; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; }
@@ -443,19 +443,19 @@
         .sidebar-nav { padding: 6px 14px 10px; }
         .sidebar-nav a { padding: 10px 14px; border-radius: 14px; font-size: .92rem; margin-bottom: 3px; }
         .sidebar-nav a:hover { transform: none; }
-        .sidebar-nav li.active a { background: var(--emerald-grad); color: #fff; box-shadow: 0 12px 22px -10px rgba(13,139,85,.75); }
+        .sidebar-nav li.active a { background: var(--emerald-grad); color: #fff; box-shadow: 0 12px 22px -10px rgba(184,13,19,.75); }
         .sidebar-nav li.active a::before { display: none; }
         .sidebar-profile { margin: 6px 14px 4px; padding: 10px 12px; border-radius: 18px; background: var(--g); border: 1px solid rgba(255,255,255,.8); display: flex; align-items: center; gap: 10px; }
         .sidebar-profile .profile-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
         .sidebar-profile strong { font-size: .86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .sidebar-profile small, .profile-btn small { font-size: .74rem; color: var(--text-muted); font-weight: 600; }
         .logout-btn { padding: 12px 26px 16px; border-top: 0; font-size: .9rem; }
-        .avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--emerald-grad) center/cover; border: 2px solid #fff; box-shadow: 0 4px 10px -3px rgba(13,139,85,.5); }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--emerald-grad) center/cover; border: 2px solid #fff; box-shadow: 0 4px 10px -3px rgba(184,13,19,.5); }
         .avatar.has-photo { color: transparent; }
 
         .main-content { margin-left: 296px; width: calc(100% - 296px); padding: 22px 30px 40px; max-width: 1760px; }
         #desktop-sidebar-toggle { top: 28px; left: 222px; width: 38px; height: 38px; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--text-muted); }
-        #desktop-sidebar-toggle:hover { background: rgba(22,167,101,.14); color: var(--primary-hover); box-shadow: none; }
+        #desktop-sidebar-toggle:hover { background: rgba(225,18,25,.14); color: var(--primary-hover); box-shadow: none; }
         #desktop-sidebar-toggle.collapsed { left: 18px; top: 22px; background: var(--g-strong); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); }
         @media (min-width: 769px) {
             .sidebar.collapsed { left: -300px; }
@@ -469,10 +469,10 @@
         .global-search > .material-symbols-outlined { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 22px; pointer-events: none; }
         .global-search input { width: 100%; height: 50px; padding: 0 96px 0 48px; border-radius: 18px; border: 1px solid rgba(255,255,255,.85); background: var(--g-strong); color: var(--text-dark); font-size: .93rem; box-shadow: var(--shadow-sm); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
         .global-search input:focus { border-color: var(--primary-blue); box-shadow: var(--shadow-glow); }
-        .global-search kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 600 .72rem var(--font); color: var(--text-muted); background: rgba(22,167,101,.1); padding: 4px 8px; border-radius: 8px; pointer-events: none; }
+        .global-search kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 600 .72rem var(--font); color: var(--text-muted); background: rgba(225,18,25,.1); padding: 4px 8px; border-radius: 8px; pointer-events: none; }
         #global-search-results { position: absolute; top: 58px; left: 0; right: 0; z-index: 80; padding: 8px; border-radius: 18px; background: var(--g-strong); border: 1px solid var(--glass-border); box-shadow: var(--shadow-hover); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
         #global-search-results button, #profile-dropdown button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; border-radius: 12px; cursor: pointer; font: 600 .9rem var(--font); color: var(--text-dark); text-align: left; }
-        #global-search-results button:hover, #global-search-results button:focus-visible, #profile-dropdown button:hover { background: rgba(22,167,101,.12); }
+        #global-search-results button:hover, #global-search-results button:focus-visible, #profile-dropdown button:hover { background: rgba(225,18,25,.12); }
         #global-search-results .material-symbols-outlined, #profile-dropdown .material-symbols-outlined { color: var(--primary-blue); font-size: 20px; }
         .topbar-right { display: flex; align-items: center; gap: 12px; }
         .icon-btn { position: relative; width: 48px; height: 48px; border-radius: 16px; border: 1px solid rgba(255,255,255,.85); background: var(--g-strong); color: var(--text-dark); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm); transition: background .2s, color .2s; }
@@ -499,7 +499,7 @@
         .kpi-card { position: relative; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, var(--g-strong), var(--g-soft)); border: 1px solid rgba(255,255,255,.85); box-shadow: var(--shadow-4d); cursor: pointer; display: flex; flex-direction: column; gap: 12px; min-height: 124px; -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); transition: transform .2s, box-shadow .2s; }
         .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
         .kpi-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .kpi-badge { width: 46px; height: 46px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--emerald-grad); color: #fff; box-shadow: 0 10px 18px -8px rgba(13,139,85,.7); }
+        .kpi-badge { width: 46px; height: 46px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--emerald-grad); color: #fff; box-shadow: 0 10px 18px -8px rgba(184,13,19,.7); }
         .kpi-top p { font-size: .8rem; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
         .kpi-top h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.5px; line-height: 1.15; overflow-wrap: anywhere; }
         .kpi-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; min-height: 28px; }
@@ -521,7 +521,7 @@
         .activity-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
         .activity-list li { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border-color); }
         .activity-list li:last-child { border-bottom: 0; }
-        .act-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(22,167,101,.14); color: var(--primary-hover); }
+        .act-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(225,18,25,.14); color: var(--primary-hover); }
         .act-ic .material-symbols-outlined { font-size: 20px; }
         .act-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
         .act-tx strong { font-size: .84rem; font-weight: 700; }
@@ -531,7 +531,7 @@
         .course-cards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
         .course-card { display: flex; flex-direction: column; gap: 3px; padding: 10px 10px 12px; border-radius: 18px; background: var(--g); border: 1px solid rgba(255,255,255,.85); cursor: pointer; transition: transform .2s, box-shadow .2s; min-width: 0; }
         .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-        .course-card .thumb { aspect-ratio: 16/10; border-radius: 13px; overflow: hidden; margin-bottom: 8px; display: grid; place-items: center; background: linear-gradient(135deg, #7fdcae, #16A765 60%, #0d8b55); color: rgba(255,255,255,.92); }
+        .course-card .thumb { aspect-ratio: 16/10; border-radius: 13px; overflow: hidden; margin-bottom: 8px; display: grid; place-items: center; background: linear-gradient(135deg, #7fdcae, #E11219 60%, #0d8b55); color: rgba(255,255,255,.92); }
         .course-card .thumb .material-symbols-outlined { font-size: 40px; }
         .course-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .course-card strong { font-size: .86rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
@@ -547,10 +547,10 @@
         .promo h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -.7px; margin: 22px 0 12px; line-height: 1.15; }
         .promo h2 i { font-style: normal; color: var(--primary-blue); margin: 0 2px; }
         .promo p { font-size: .88rem; color: var(--text-muted); max-width: 190px; line-height: 1.55; margin-bottom: 18px; }
-        .promo-btn { background: var(--emerald-grad); color: #fff; padding: 12px 18px; box-shadow: 0 12px 22px -10px rgba(13,139,85,.8); }
+        .promo-btn { background: var(--emerald-grad); color: #fff; padding: 12px 18px; box-shadow: 0 12px 22px -10px rgba(184,13,19,.8); }
         .promo-btn:hover { transform: translateY(-2px); }
         .promo-btn .material-symbols-outlined { font-size: 18px; }
-        .promo-cap { position: absolute !important; right: -14px; bottom: -10px; z-index: 1 !important; width: 150px; height: 150px; display: grid; place-items: center; color: rgba(13,139,85,.88); }
+        .promo-cap { position: absolute !important; right: -14px; bottom: -10px; z-index: 1 !important; width: 150px; height: 150px; display: grid; place-items: center; color: rgba(184,13,19,.88); }
         .promo-cap .material-symbols-outlined { font-size: 150px; font-variation-settings: 'FILL' 1; }
         .promo-tile { position: absolute !important; z-index: 1 !important; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.9); color: var(--primary-hover); box-shadow: var(--shadow-sm); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
         .promo-tile.t1 { right: 22px; top: 58px; } .promo-tile.t2 { right: 78px; bottom: 118px; }
@@ -588,9 +588,9 @@
             .promo { display: none; }
             .dash-side { gap: 0; }
             .course-cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-            #bottom-nav { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 95; padding: 8px; border-radius: 24px; justify-content: space-around; background: var(--g-strong); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 18px 36px -14px rgba(13,139,85,.45); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+            #bottom-nav { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 95; padding: 8px; border-radius: 24px; justify-content: space-around; background: var(--g-strong); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 18px 36px -14px rgba(184,13,19,.45); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
             #bottom-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 0; background: none; border-radius: 16px; color: var(--text-muted); font: 700 .68rem var(--font); cursor: pointer; }
-            #bottom-nav button.active { background: var(--emerald-grad); color: #fff; box-shadow: 0 10px 18px -8px rgba(13,139,85,.7); }
+            #bottom-nav button.active { background: var(--emerald-grad); color: #fff; box-shadow: 0 10px 18px -8px rgba(184,13,19,.7); }
             .toast-card { margin-bottom: 70px; }
         }
         @media (max-width: 420px) { .kpi-top { flex-direction: column; align-items: flex-start; } .spark { width: 40%; } }
@@ -613,7 +613,7 @@
         html[data-theme="dark"] .actions-cell button { background: rgba(8,28,20,.75); color: var(--text-dark); border-color: var(--border-color); }
         html[data-theme="dark"] .module-card, html[data-theme="dark"] .social-link-entry, html[data-theme="dark"] #reports-page .date-range-selector { background: rgba(14,40,30,.7); }
         html[data-theme="dark"] .filter-btn.active { background: var(--primary-blue); color: #fff; }
-        html[data-theme="dark"] .data-table th { background: rgba(22,167,101,.16); color: #7fe0b0; }
+        html[data-theme="dark"] .data-table th { background: rgba(225,18,25,.16); color: #7fe0b0; }
         html[data-theme="dark"] .login-box .input-group input:focus + label, html[data-theme="dark"] .login-box .input-group input:valid + label { background: #123626; color: #7fe0b0; }
         html[data-theme="dark"] .bell-dot { border-color: #123626; }
         html[data-theme="dark"] #desktop-sidebar-toggle.collapsed { background: var(--g-strong); }
@@ -654,11 +654,11 @@
         /* ---- student list: filters, NEW highlight, badge ---- */
         .user-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
         .uchip { border: 1px solid var(--border-color); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .82rem; font-weight: 600; color: #334155; cursor: pointer; }
-        .uchip b { margin-left: 6px; background: rgba(22,167,101,.12); color: var(--primary-blue); border-radius: 999px; padding: 1px 8px; font-size: .74rem; }
+        .uchip b { margin-left: 6px; background: rgba(225,18,25,.12); color: var(--primary-blue); border-radius: 999px; padding: 1px 8px; font-size: .74rem; }
         .uchip:hover { border-color: var(--primary-blue); }
         .uchip.active { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
         .uchip.active b { background: rgba(255,255,255,.25); color: #fff; }
-        .row-new { background: rgba(22,167,101,.07); }
+        .row-new { background: rgba(225,18,25,.07); }
         .row-new td:first-child { box-shadow: inset 3px 0 0 var(--primary-blue); }
         .new-pill { background: #16a34a; color: #fff; font-size: .62rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 8px; letter-spacing: .05em; vertical-align: middle; }
         .dx-new-badge { margin-left: auto; background: #ef4444; color: #fff; font-size: .68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
@@ -667,15 +667,15 @@
     
 /* ===================== v3 REDESIGN — Clean Indigo Workspace ===================== */
 :root{
-  --primary-blue:#4f46e5; --primary-hover:#4338ca; --secondary-blue:#6366f1; --light-blue:#a5b4fc;
+  --primary-blue:#E11219; --primary-hover:#B80D13; --secondary-blue:#F0343A; --light-blue:#FF8A8F;
   --accent-green:#10b981; --accent-red:#ef4444; --accent-yellow:#f59e0b; --teal:#0ea5e9;
-  --mint:#eef2ff; --mint-bg:#f4f6fb; --background-light:#f1f5f9; --surface:#fff; --surface-solid:#fff;
-  --glass-border:#e5e9f2; --text-dark:#0f172a; --text-muted:#64748b; --border-color:#e2e8f0;
-  --blur:none; --g-strong:#fff; --g:#fff; --g-soft:#f8fafc; --emerald-grad:linear-gradient(135deg,#6366f1,#4338ca);
+  --mint:#FDECEC; --mint-bg:#FAFAFA; --background-light:#f1f5f9; --surface:#fff; --surface-solid:#fff;
+  --glass-border:#e5e9f2; --text-dark:#121212; --text-muted:#64748b; --border-color:#e2e8f0;
+  --blur:none; --g-strong:#fff; --g:#fff; --g-soft:#f8fafc; --emerald-grad:linear-gradient(135deg,#F0343A,#B80D13);
   --shadow-sm:0 1px 2px rgba(15,23,42,.05); --shadow-4d:0 1px 3px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.10);
-  --shadow-hover:0 12px 32px -12px rgba(79,70,229,.30); --shadow-glow:0 0 0 4px rgba(79,70,229,.15);
+  --shadow-hover:0 12px 32px -12px rgba(225,18,25,.30); --shadow-glow:0 0 0 4px rgba(225,18,25,.15);
   --card-radius:16px; --btn-radius:10px; --font:'Inter','Plus Jakarta Sans',system-ui,sans-serif;
-  --side-w:260px; --nav-bg:#0f172a;
+  --side-w:260px; --nav-bg:#121212;
 }
 html,body{background:var(--mint-bg)!important;background-image:none!important}
 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -683,32 +683,32 @@ html,body{background:var(--mint-bg)!important;background-image:none!important}
 ::-webkit-scrollbar-thumb{background:#cbd5e1}
 
 /* Login */
-#login-page{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 45%,#4f46e5 100%)!important}
+#login-page{background:linear-gradient(135deg,#0A0A0A 0%,#7A0A0F 45%,#E11219 100%)!important}
 .login-box{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)!important}
 .login-box h2{font-size:1.6em}
 .login-box .input-group input{background:#f8fafc!important;border:1px solid var(--border-color)!important}
 .login-box .input-group input:focus{border-color:var(--primary-blue)!important;box-shadow:var(--shadow-glow)!important}
-.btn-primary,.btn-add,.btn-save-status{background:linear-gradient(135deg,#6366f1,#4f46e5)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px -6px rgba(79,70,229,.6)!important;border-radius:10px!important}
-.btn-primary:hover,.btn-add:hover{background:linear-gradient(135deg,#4f46e5,#4338ca)!important;transform:translateY(-1px)}
+.btn-primary,.btn-add,.btn-save-status{background:linear-gradient(135deg,#F0343A,#E11219)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px -6px rgba(225,18,25,.6)!important;border-radius:10px!important}
+.btn-primary:hover,.btn-add:hover{background:linear-gradient(135deg,#E11219,#B80D13)!important;transform:translateY(-1px)}
 
 /* Sidebar (dark) */
 .sidebar{top:0!important;left:0;bottom:0;height:100vh!important;width:var(--side-w)!important;border-radius:0!important;background:var(--nav-bg)!important;border:0!important;box-shadow:none!important;overflow:hidden}
 .sidebar-header{padding:20px 20px 16px!important;border-bottom:1px solid rgba(255,255,255,.07)}
-.brand-mark{background:linear-gradient(135deg,#818cf8,#4f46e5)!important;color:#fff!important;border-radius:12px!important;box-shadow:none!important}
+.brand-mark{background:linear-gradient(135deg,#FF5A60,#E11219)!important;color:#fff!important;border-radius:12px!important;box-shadow:none!important}
 .brand-text strong{color:#fff!important}.brand-text small{color:#94a3b8!important;letter-spacing:.08em;text-transform:uppercase;font-size:.65rem}
 .sidebar-nav{padding:12px!important}
 .sidebar-nav a{color:#94a3b8!important;border-radius:10px!important;padding:10px 12px!important;font-size:.88rem!important;font-weight:500!important;gap:12px}
 .sidebar-nav a .material-symbols-outlined{color:#64748b!important;font-size:20px!important}
 .sidebar-nav a:hover{background:rgba(255,255,255,.06)!important;color:#fff!important}
-.sidebar-nav a:hover .material-symbols-outlined{color:#c7d2fe!important}
-.sidebar-nav li.active a{background:rgba(99,102,241,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 #818cf8!important}
-.sidebar-nav li.active a .material-symbols-outlined{color:#a5b4fc!important}
+.sidebar-nav a:hover .material-symbols-outlined{color:#F3C2C4!important}
+.sidebar-nav li.active a{background:rgba(225,18,25,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 #FF5A60!important}
+.sidebar-nav li.active a .material-symbols-outlined{color:#FF8A8F!important}
 .sidebar-nav li.active a::before{display:none!important}
 .sidebar-profile{background:rgba(255,255,255,.05)!important;border-radius:12px!important;margin:8px 12px!important}
 .sidebar-profile strong{color:#fff!important}.sidebar-profile small{color:#94a3b8!important}
 .logout-btn{background:rgba(239,68,68,.12)!important;color:#fca5a5!important;border:0!important;border-radius:10px!important;margin:0 12px 14px!important}
 .logout-btn:hover{background:#ef4444!important;color:#fff!important}
-.avatar{background:linear-gradient(135deg,#818cf8,#4f46e5)!important;color:#fff!important}
+.avatar{background:linear-gradient(135deg,#FF5A60,#E11219)!important;color:#fff!important}
 
 /* Layout + header */
 .main-content{margin-left:var(--side-w)!important;width:calc(100% - var(--side-w))!important;padding:0 0 40px!important;max-width:none!important}
@@ -717,7 +717,7 @@ html,body{background:var(--mint-bg)!important;background-image:none!important}
 .topbar{position:sticky;top:0;z-index:60;height:68px;margin:0 0 4px!important;padding:0 32px 0 64px!important;background:#fff;border-bottom:1px solid var(--border-color);box-shadow:var(--shadow-sm)}
 .main-content.expanded .topbar{padding-left:64px!important}
 #desktop-sidebar-toggle{top:14px!important;left:calc(var(--side-w) + 12px)!important;width:40px!important;height:40px!important;border-radius:10px!important;background:#f1f5f9!important;border:0!important;box-shadow:none!important;color:var(--text-muted)!important;z-index:101}
-#desktop-sidebar-toggle:hover{background:#e0e7ff!important;color:var(--primary-blue)!important}
+#desktop-sidebar-toggle:hover{background:#FBD5D7!important;color:var(--primary-blue)!important}
 #desktop-sidebar-toggle.collapsed{left:12px!important;top:14px!important}
 .global-search{max-width:520px}
 .global-search input{height:42px!important;border-radius:10px!important;background:#f1f5f9!important;border:1px solid transparent!important;box-shadow:none!important}
@@ -725,33 +725,33 @@ html,body{background:var(--mint-bg)!important;background-image:none!important}
 .global-search kbd{background:#fff;border:1px solid var(--border-color);border-radius:6px}
 #global-search-results,#profile-dropdown{background:#fff!important;border:1px solid var(--border-color)!important;border-radius:12px!important;box-shadow:0 20px 40px -12px rgba(15,23,42,.2)!important}
 .icon-btn{width:42px!important;height:42px!important;border-radius:10px!important;background:#f1f5f9!important;border:0!important;box-shadow:none!important}
-.icon-btn:hover{background:#e0e7ff!important;color:var(--primary-blue)!important}
+.icon-btn:hover{background:#FBD5D7!important;color:var(--primary-blue)!important}
 .profile-btn{background:transparent!important;border:0!important;border-radius:10px!important}
 .profile-btn:hover{background:#f1f5f9!important}
 
 /* Page header, cards */
 .page-header h1,.welcome-row h1{font-weight:800;letter-spacing:-.02em;color:var(--text-dark)}
 .content-box,.stat-card,.kpi-card,.panel,.course-card,.module-card,.social-link-entry,#reports-page .chart-container,#reports-page .date-range-selector{background:#fff!important;border:1px solid var(--border-color)!important;border-radius:16px!important;box-shadow:var(--shadow-4d)!important}
-.stat-card:hover,.kpi-card:hover,.course-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)!important;border-color:#c7d2fe!important}
-.kpi-badge,.stat-card .icon-wrapper,.act-ic,.quick-item .qi{background:#eef2ff!important;color:var(--primary-blue)!important;border-radius:12px!important}
+.stat-card:hover,.kpi-card:hover,.course-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)!important;border-color:#F3C2C4!important}
+.kpi-badge,.stat-card .icon-wrapper,.act-ic,.quick-item .qi{background:#FDECEC!important;color:var(--primary-blue)!important;border-radius:12px!important}
 .date-pill{background:#fff!important;border:1px solid var(--border-color)!important;border-radius:10px!important}
 .view-all{color:var(--primary-blue)!important}
-.promo{background:linear-gradient(155deg,#312e81,#4f46e5 70%,#818cf8)!important;border:0!important;border-radius:20px!important;color:#fff}
-.promo-btn{background:#fff!important;color:#4338ca!important}
-.quick-item:hover{background:#eef2ff!important;border-color:#c7d2fe!important}
+.promo{background:linear-gradient(155deg,#7A0A0F,#E11219 70%,#FF5A60)!important;border:0!important;border-radius:20px!important;color:#fff}
+.promo-btn{background:#fff!important;color:#B80D13!important}
+.quick-item:hover{background:#FDECEC!important;border-color:#F3C2C4!important}
 
 /* Tables */
 .data-table{border-collapse:separate;border-spacing:0}
 .data-table th{background:#f8fafc!important;color:#475569!important;font-size:.72rem!important;text-transform:uppercase;letter-spacing:.06em;font-weight:700!important;border-bottom:1px solid var(--border-color)!important}
 .data-table td{border-bottom:1px solid #f1f5f9!important;font-size:.88rem}
-.data-table tbody tr:hover{background:#f5f7ff!important}
+.data-table tbody tr:hover{background:#FFF5F5!important}
 .search-bar-container input,.status-select,.form-group input,.form-group textarea,.form-group select{background:#fff!important;border:1px solid var(--border-color)!important;border-radius:10px!important}
 .search-bar-container input:focus,.status-select:focus,.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--primary-blue)!important;box-shadow:var(--shadow-glow)!important}
 .filter-btn{background:#fff!important;border:1px solid var(--border-color)!important;border-radius:999px!important;color:var(--text-muted)!important}
 .filter-btn:hover{border-color:var(--primary-blue)!important;color:var(--primary-blue)!important}
 .filter-btn.active,.uchip.active{background:var(--primary-blue)!important;border-color:var(--primary-blue)!important;color:#fff!important}
-.btn-edit{background:#eef2ff!important;color:#4338ca!important}
-.btn-edit:hover{background:#4f46e5!important;color:#fff!important}
+.btn-edit{background:#FDECEC!important;color:#B80D13!important}
+.btn-edit:hover{background:#E11219!important;color:#fff!important}
 .btn-cancel{background:#f1f5f9!important;color:#475569!important;border:0!important}
 input:checked + .slider{background:var(--primary-blue)!important}
 
@@ -760,14 +760,14 @@ input:checked + .slider{background:var(--primary-blue)!important}
 .modal-content{background:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 30px 80px -20px rgba(15,23,42,.45)!important}
 
 /* Dark theme */
-html[data-theme="dark"]{--mint-bg:#0b1020;--mint:#1e2347;--background-light:#141a30;--surface:#141a30;--glass-border:#232b4a;--text-dark:#e5e9f5;--text-muted:#8b95b5;--border-color:#252d4d;--g-strong:#141a30;--g:#141a30;--g-soft:#10162b;--nav-bg:#070b18}
-html[data-theme="dark"],html[data-theme="dark"] body{background:#0b1020!important}
-html[data-theme="dark"] .topbar,html[data-theme="dark"] .login-box,html[data-theme="dark"] .modal-content,html[data-theme="dark"] .content-box,html[data-theme="dark"] .stat-card,html[data-theme="dark"] .kpi-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .course-card,html[data-theme="dark"] .module-card,html[data-theme="dark"] .social-link-entry,html[data-theme="dark"] .date-pill,html[data-theme="dark"] #reports-page .chart-container,html[data-theme="dark"] #reports-page .date-range-selector,html[data-theme="dark"] #global-search-results,html[data-theme="dark"] #profile-dropdown{background:#141a30!important;border-color:#252d4d!important}
-html[data-theme="dark"] .data-table th,html[data-theme="dark"] .global-search input,html[data-theme="dark"] .icon-btn,html[data-theme="dark"] #desktop-sidebar-toggle{background:#1b2240!important;color:#aab4d4!important}
-html[data-theme="dark"] .data-table td{border-color:#1e2547!important}
-html[data-theme="dark"] .data-table tbody tr:hover{background:#1a2142!important}
-html[data-theme="dark"] .search-bar-container input,html[data-theme="dark"] .status-select,html[data-theme="dark"] .form-group input,html[data-theme="dark"] .form-group textarea,html[data-theme="dark"] .form-group select,html[data-theme="dark"] .filter-btn{background:#10162b!important;border-color:#252d4d!important;color:#e5e9f5!important}
-html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-theme="dark"] .quick-item .qi,html[data-theme="dark"] .btn-edit{background:#232b57!important;color:#a5b4fc!important}
+html[data-theme="dark"]{--mint-bg:#0a0a0a;--mint:#2a1416;--background-light:#161616;--surface:#161616;--glass-border:#2e2e2e;--text-dark:#f1f1f1;--text-muted:#a3a3a3;--border-color:#2e2e2e;--g-strong:#161616;--g:#161616;--g-soft:#121212;--nav-bg:#050505}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#0a0a0a!important}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .login-box,html[data-theme="dark"] .modal-content,html[data-theme="dark"] .content-box,html[data-theme="dark"] .stat-card,html[data-theme="dark"] .kpi-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .course-card,html[data-theme="dark"] .module-card,html[data-theme="dark"] .social-link-entry,html[data-theme="dark"] .date-pill,html[data-theme="dark"] #reports-page .chart-container,html[data-theme="dark"] #reports-page .date-range-selector,html[data-theme="dark"] #global-search-results,html[data-theme="dark"] #profile-dropdown{background:#161616!important;border-color:#2e2e2e!important}
+html[data-theme="dark"] .data-table th,html[data-theme="dark"] .global-search input,html[data-theme="dark"] .icon-btn,html[data-theme="dark"] #desktop-sidebar-toggle{background:#1f1f1f!important;color:#c4c4c4!important}
+html[data-theme="dark"] .data-table td{border-color:#2a2a2a!important}
+html[data-theme="dark"] .data-table tbody tr:hover{background:#1c1c1c!important}
+html[data-theme="dark"] .search-bar-container input,html[data-theme="dark"] .status-select,html[data-theme="dark"] .form-group input,html[data-theme="dark"] .form-group textarea,html[data-theme="dark"] .form-group select,html[data-theme="dark"] .filter-btn{background:#121212!important;border-color:#2e2e2e!important;color:#f1f1f1!important}
+html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-theme="dark"] .quick-item .qi,html[data-theme="dark"] .btn-edit{background:#3a1618!important;color:#FF8A8F!important}
 
 /* Tablet / mobile */
 @media (max-width:1024px){:root{--side-w:240px}.page{padding:20px 20px 0}.topbar{padding-right:20px!important}}
@@ -778,14 +778,62 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
   .page{padding:16px 14px 0}
   .topbar{display:none!important}
   .mobile-header{margin:0!important;width:100%!important;border-radius:0!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--border-color)!important;box-shadow:var(--shadow-sm)!important;padding:12px 16px!important}
-  html[data-theme="dark"] .mobile-header{background:#141a30!important}
+  html[data-theme="dark"] .mobile-header{background:#161616!important}
   #bottom-nav{left:0!important;right:0!important;bottom:0!important;border-radius:18px 18px 0 0!important;background:#fff!important;border:0!important;border-top:1px solid var(--border-color)!important;box-shadow:0 -8px 24px -12px rgba(15,23,42,.15)!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important}
-  html[data-theme="dark"] #bottom-nav{background:#141a30!important}
-  #bottom-nav button.active{background:#eef2ff!important;color:var(--primary-blue)!important;box-shadow:none!important}
-  html[data-theme="dark"] #bottom-nav button.active{background:#232b57!important;color:#a5b4fc!important}
+  html[data-theme="dark"] #bottom-nav{background:#161616!important}
+  #bottom-nav button.active{background:#FDECEC!important;color:var(--primary-blue)!important;box-shadow:none!important}
+  html[data-theme="dark"] #bottom-nav button.active{background:#3a1618!important;color:#FF8A8F!important}
   .data-table tr{background:#fff!important;border:1px solid var(--border-color)!important}
-  html[data-theme="dark"] .data-table tr{background:#141a30!important}
+  html[data-theme="dark"] .data-table tr{background:#161616!important}
 }
+/* ===================== Dream's Academy - red & black (matches the student website) ===================== */
+:root{
+  --red:#E11219; --red-2:#FF2A33; --red-d:#B80D13; --ink:#0A0A0A; --ink-2:#161616; --line:#ECE7E7;
+  --font:'Plus Jakarta Sans','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  --card-radius:22px; --btn-radius:16px; --side-w:268px; --nav-bg:#121212;
+  --mint-bg:#FAFAFA; --border-color:#ECE7E7; --emerald-grad:linear-gradient(180deg,#F0141C,#D90F17);
+  --shadow-hover:0 18px 34px -20px rgba(225,18,25,.5); --shadow-glow:0 0 0 4px rgba(225,18,25,.18);
+}
+*{font-family:var(--font)}
+html,body{background:#FAFAFA!important}
+#login-page{background:radial-gradient(120% 70% at 50% 110%,rgba(225,18,25,.35),transparent 60%),#0a0a0a!important}
+.login-box{border-radius:24px!important}
+.login-box h2{color:#111!important}
+.btn-primary,.btn-add,.btn-save-status{background:linear-gradient(180deg,#F0141C,#D90F17)!important;border-radius:16px!important;box-shadow:0 14px 30px -14px rgba(225,18,25,.7)!important}
+.btn-primary:hover,.btn-add:hover{background:#B80D13!important}
+.btn-cancel{border-radius:16px!important}
+.sidebar{background:linear-gradient(180deg,#121212 0%,#0A0A0A 100%)!important;border-right:1px solid #2E2E2E!important}
+.brand-mark{background:#fff!important;padding:4px!important;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px!important}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand-text strong{font-weight:800!important;letter-spacing:-.01em}
+.brand-text small{color:#FF6A70!important}
+.sidebar-nav a{color:#d6d6d6!important;border-radius:12px!important}
+.sidebar-nav a .material-symbols-outlined{color:#8a8a8a!important}
+.sidebar-nav a:hover{background:rgba(225,18,25,.16)!important;color:#fff!important}
+.sidebar-nav a:hover .material-symbols-outlined{color:#FF6A70!important}
+.sidebar-nav li.active a{background:linear-gradient(180deg,#F0141C,#D90F17)!important;color:#fff!important;box-shadow:0 12px 22px -12px rgba(225,18,25,.8)!important}
+.sidebar-nav li.active a .material-symbols-outlined{color:#fff!important}
+.sidebar-profile{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important}
+.avatar{background:linear-gradient(135deg,#FF5A60,#E11219)!important}
+.logout-btn{background:rgba(225,18,25,.14)!important;color:#ff8a8f!important;border-radius:14px!important}
+.logout-btn:hover{background:#E11219!important;color:#fff!important}
+.topbar{background:#fff!important}
+.content-box,.stat-card,.kpi-card,.panel,.course-card,.module-card,.social-link-entry{border-radius:22px!important;border:1px solid #EAE4E4!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+.stat-card:hover,.kpi-card:hover,.course-card:hover{border-color:var(--red)!important;box-shadow:0 18px 34px -20px rgba(225,18,25,.5)!important}
+.kpi-badge,.stat-card .icon-wrapper,.act-ic,.quick-item .qi{background:#FDECEC!important;color:var(--red)!important}
+.promo{background:radial-gradient(500px 220px at 95% 0%,rgba(225,18,25,.45),transparent 65%),#0A0A0A!important}
+.promo-btn{color:#B80D13!important}
+.page-header h1{color:#111!important}
+.data-table th{background:#FAF7F7!important;color:#555!important}
+.data-table tbody tr:hover{background:#FFF5F5!important}
+.modal-content{border-radius:22px!important}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red)!important;box-shadow:var(--shadow-glow)!important}
+.btn-edit{background:#FDECEC!important;color:#B80D13!important}
+.btn-edit:hover{background:#E11219!important;color:#fff!important}
+.status-badge.cancelled{background:#fde8e9;color:#b80d13}
+.dx-av{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;display:inline-block}
+.dx-ini{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF5A60,#E11219);color:#fff;font-weight:800;font-size:.9rem}
+html[data-theme="dark"] .sidebar{background:#0A0A0A!important}
 </style>
 </head>
 
@@ -826,7 +874,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
 
         <aside class="sidebar">
             <div class="sidebar-header">
-                <span class="brand-mark"><span class="material-symbols-outlined">school</span></span>
+                <span class="brand-mark"><img src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dream's Academy"></span>
                 <span class="brand-text"><strong>Dream's Academy</strong><small>Admin Panel</small></span>
             </div>
             <ul class="sidebar-nav">
@@ -1145,7 +1193,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                     <button class="btn btn-add" id="export-followup-btn"><span class="material-symbols-outlined">download</span> Export CSV</button>
                 </div>
                 <div class="stats-grid" style="margin-bottom: 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-                    <div class="stat-card"><div class="header-row"><div class="icon-wrapper" style="background:#eef2ff; color:var(--primary-blue);"><span class="material-symbols-outlined icon">send</span></div></div><div><h3 id="fu-total-sent">0</h3><p>Total Sent Messages</p></div></div>
+                    <div class="stat-card"><div class="header-row"><div class="icon-wrapper" style="background:#FDECEC; color:var(--primary-blue);"><span class="material-symbols-outlined icon">send</span></div></div><div><h3 id="fu-total-sent">0</h3><p>Total Sent Messages</p></div></div>
                     <div class="stat-card"><div class="header-row"><div class="icon-wrapper" style="background:#fff1f2; color:var(--accent-red);"><span class="material-symbols-outlined icon">sms_failed</span></div></div><div><h3 id="fu-total-failed">0</h3><p>Total Failed</p></div></div>
                     <div class="stat-card"><div class="header-row"><div class="icon-wrapper" style="background:#ecfdf5; color:#059669;"><span class="material-symbols-outlined icon">thumb_up</span></div></div><div><h3 id="fu-total-interested">0</h3><p>Interested Students</p></div></div>
                     <div class="stat-card pending-card"><div class="header-row"><div class="icon-wrapper" style="background:#fffbeb; color:#d97706;"><span class="material-symbols-outlined icon">pending_actions</span></div></div><div><h3 id="fu-total-pending">0</h3><p>Pending Follow-up</p></div></div>
@@ -1315,24 +1363,40 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                 <div class="content-box">
                     <p style="margin-bottom: 24px; font-size: 0.9em; color: var(--text-muted);">Record direct or cash payments here. Added sales and profits will reflect directly on your dashboard.</p>
                     <form id="manual-sale-form">
+                        <div class="form-group"><label for="manual-user-email">Student Email (registered on website)</label><input type="email" id="manual-user-email" placeholder="e.g., student@gmail.com"><small style="color:var(--text-muted);">Fill this so the sale, course access and IP appear inside the student's dashboard.</small></div>
                         <div class="form-group"><label for="manual-user-name">Customer Name (Optional)</label><input type="text" id="manual-user-name" placeholder="e.g., Shafiqul Islam"></div>
                         <div class="form-group"><label for="manual-user-mobile">Customer Mobile (Optional)</label><input type="text" id="manual-user-mobile" placeholder="e.g., 017XXXXXXXX"></div>
-                        <div class="form-group"><label for="manual-user-email">Customer Email (Optional)</label><input type="email" id="manual-user-email" placeholder="e.g., customer@email.com"></div>
                         <div class="form-group"><label for="manual-item-selection">Select Service or Course</label><select id="manual-item-selection" required><option value="">Loading...</option></select></div>
+                        <div class="form-group" id="manual-batch-group" style="display:none;"><label for="manual-batch">Batch (for courses)</label><input type="text" id="manual-batch" placeholder="e.g., 1"></div>
                         <div class="form-group">
                             <label for="manual-duration-days">Package Validity / Duration</label>
                             <select id="manual-duration-days">
                                 <option value="0">One-time / Lifetime Service</option>
                                 <option value="1">1 Day Package</option>
+                                <option value="7">7 Days Package</option>
                                 <option value="10">10 Days Package</option>
                                 <option value="15">15 Days Package</option>
                                 <option value="30">30 Days (Monthly Package)</option>
+                                <option value="60">60 Days Package</option>
+                                <option value="90">90 Days Package</option>
                             </select>
+                        </div>
+                        <div id="manual-ip-group" style="display:none;">
+                            <h4 style="margin:6px 0 10px; font-weight:700;">IP Details (shown to the student)</h4>
+                            <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px;">
+                                <div class="form-group"><label for="manual-ip">IP</label><input type="text" id="manual-ip"></div>
+                                <div class="form-group"><label for="manual-port">Port</label><input type="text" id="manual-port"></div>
+                            </div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                                <div class="form-group"><label for="manual-ip-user">Username</label><input type="text" id="manual-ip-user"></div>
+                                <div class="form-group"><label for="manual-ip-pass">Password</label><input type="text" id="manual-ip-pass"></div>
+                            </div>
                         </div>
                         <div class="form-group"><label for="manual-quantity">Quantity</label><input type="number" id="manual-quantity" value="1" min="1" required></div>
                         <div class="form-group"><label for="manual-sale-amount">Net Total Sales (BDT)</label><input type="number" id="manual-sale-amount" placeholder="e.g., 500" required></div>
                         <div class="form-group"><label for="manual-discount-amount">Discount Amount (BDT)</label><input type="number" id="manual-discount-amount" placeholder="e.g., 50" value="0"></div>
                         <div class="form-group"><label for="manual-profit-amount">Total Profit (BDT)</label><input type="number" id="manual-profit-amount" placeholder="e.g., 150" required></div>
+                        <div class="form-group"><label for="manual-status">Payment Status</label><select id="manual-status"><option value="approved">Completed (Approved)</option><option value="pending">Pending</option></select></div>
                         <button type="submit" class="btn btn-primary" style="width: auto;"><span class="material-symbols-outlined">save</span> Add Sale</button>
                     </form>
                 </div>
@@ -1740,7 +1804,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                 </div>
                 <div class="form-group">
                     <label style="color: var(--primary-blue); font-weight: 600;">Select Sales Message Template (Optional)</label>
-                    <select id="wa-template-select" style="border: 1px solid var(--primary-blue); background-color: #eef2ff;">
+                    <select id="wa-template-select" style="border: 1px solid var(--primary-blue); background-color: #FDECEC;">
                         <option value="">-- Custom Message / Write Manually --</option>
                         <option value="course_discount">🎁 Special Course Discount Offer</option>
                         <option value="service_discount">🚀 Exclusive Service/Product Offer</option>
@@ -1776,7 +1840,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                     <label>Message</label>
                     <textarea id="wa-message-text" rows="8" required placeholder="Type your message here..."></textarea>
                 </div>
-                <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; padding: 12px; background: #eef2ff; border-radius: 12px; border: 1px solid #c7d2fe;">
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; padding: 12px; background: #FDECEC; border-radius: 12px; border: 1px solid #F3C2C4;">
                     <input type="checkbox" id="wa-send-all" style="width: 18px; height: 18px; cursor: pointer;">
                     <label for="wa-send-all" style="margin-bottom: 0; cursor: pointer; font-weight: 600; color: var(--primary-blue);">Send this message to ALL Students</label>
                 </div>
@@ -2139,15 +2203,15 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                         }
 
                         html += `<tr>
-                            <td data-label="Student Info"><strong>${s.userName || 'N/A'}</strong><br><small style="color:var(--text-muted);">${s.userMobile || s.userEmail || ''}</small></td>
-                            <td data-label="Package">${s.packageName || 'Monthly Package'}</td>
+                            <td data-label="Student Info"><strong>${dxe(s.userName || 'N/A')}</strong><br><small style="color:var(--text-muted);">${s.userMobile || s.userEmail || ''}</small></td>
+                            <td data-label="Package">${dxe(s.packageName || 'Monthly Package')}${s.ip ? `<br><small style="color:var(--text-muted);">${dxe(s.ip)}${s.port ? ':' + dxe(s.port) : ''}</small>` : '<br><small style="color:#f59e0b;">No IP added</small>'}</td>
                             <td data-label="Duration">${s.durationDays || 30} Days</td>
                             <td data-label="Start">${s.startDate ? new Date(s.startDate).toLocaleDateString('en-GB') : 'N/A'}</td>
                             <td data-label="Expiry">${s.expiryDate ? new Date(s.expiryDate).toLocaleDateString('en-GB') : 'N/A'}</td>
                             <td data-label="Days Left"><strong>${diffDays < 0 ? 0 : diffDays}</strong> Days</td>
                             <td data-label="Status"><span class="status-badge ${statusClass}">${statusText}</span></td>
                             <td class="actions-cell" data-label="Action">
-                                <button class="btn-whatsapp" onclick="openStudentWhatsappModal('${s.userMobile || ''}', '${s.userName || ''}')" title="Alert Expiry via WhatsApp"><span class="material-symbols-outlined">chat</span></button>
+                                <button class="btn-whatsapp" onclick="openStudentWhatsappModal('${dxq(s.userMobile || '')}', '${dxq(s.userName || '')}')" title="Alert Expiry via WhatsApp"><span class="material-symbols-outlined">chat</span></button>
                                 <button class="btn-edit" onclick="openModalForEdit('subscriptions', '${s.id}')" title="Edit"><span class="material-symbols-outlined">edit</span></button>
                                 <button class="btn-delete" onclick="deleteItem('subscriptions', '${s.id}')" title="Delete"><span class="material-symbols-outlined">delete</span></button>
                             </td>
@@ -2299,57 +2363,57 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
 
             document.getElementById('manual-sale-form')?.addEventListener('submit', async function(e) {
                 e.preventDefault();
-                const userName = document.getElementById('manual-user-name').value || 'Cash Customer';
-                const userMobile = document.getElementById('manual-user-mobile').value || '';
-                const userEmail = document.getElementById('manual-user-email').value || '';
-                const itemName = document.getElementById('manual-item-selection').value;
-                const durationDays = Number(document.getElementById('manual-duration-days').value) || 0;
-                const quantity = Number(document.getElementById('manual-quantity').value) || 1;
-                const saleAmount = Number(document.getElementById('manual-sale-amount').value) || 0;
-                const discountAmount = Number(document.getElementById('manual-discount-amount').value) || 0;
-                const profitAmount = Number(document.getElementById('manual-profit-amount').value) || 0;
-
+                const val = id => (document.getElementById(id) || {}).value || '';
+                let userName = val('manual-user-name') || 'Cash Customer', userMobile = val('manual-user-mobile'), userEmail = val('manual-user-email').trim();
+                const itemName = val('manual-item-selection'), durationDays = Number(val('manual-duration-days')) || 0, quantity = Number(val('manual-quantity')) || 1;
+                const saleAmount = Number(val('manual-sale-amount')) || 0, discountAmount = Number(val('manual-discount-amount')) || 0, profitAmount = Number(val('manual-profit-amount')) || 0;
+                const status = val('manual-status') || 'approved';
+                const btn = this.querySelector('button[type="submit"]'); if (btn.disabled) return; btn.disabled = true;
                 try {
-                    // 1. Add to payments as approved
+                    // find the registered student so everything shows up in their dashboard
+                    let stu = null;
+                    if (userEmail) { let us = await db.collection('users').where('email', '==', userEmail).get(); if (us.empty) us = await db.collection('users').where('email', '==', userEmail.toLowerCase()).get(); if (!us.empty) stu = { id: us.docs[0].id, ...us.docs[0].data() }; }
+                    if (!stu && userMobile) { const us = await db.collection('users').where('mobile', '==', userMobile).get(); if (!us.empty) stu = { id: us.docs[0].id, ...us.docs[0].data() }; }
+                    if (!stu && !confirm('No registered student matches this email/mobile. The sale will be recorded but the student will NOT see it in their dashboard. Continue?')) { btn.disabled = false; return; }
+                    if (stu) { userName = (val('manual-user-name') || stu.name || userName); userEmail = stu.email || userEmail; userMobile = userMobile || stu.mobile || ''; }
+                    const clean = itemName.replace(/^\[(Course|Service)\]\s*/i, '');
+                    const FV = firebase.firestore.FieldValue;
                     await db.collection('payments').add({
-                        userName,
-                        userMobile,
-                        userEmail,
-                        itemName,
-                        amount: saleAmount,
-                        discountAmount,
-                        profit: profitAmount,
-                        quantity,
-                        paymentMethod: 'Cash / Manual',
-                        status: 'approved',
-                        transactionId: 'MANUAL-' + Date.now().toString().slice(-6),
-                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                        userId: stu ? stu.id : '', studentUid: stu ? stu.id : '', userName, userMobile, userEmail,
+                        itemName, courseName: clean, amount: saleAmount, discountAmount, profit: profitAmount, quantity,
+                        paymentMethod: 'Cash / Manual', status, manual: true, addedBy: 'admin',
+                        transactionId: 'MANUAL-' + Date.now().toString().slice(-6), timestamp: FV.serverTimestamp()
                     });
-
-                    // 2. If duration is selected, add subscription
-                    if(durationDays > 0) {
-                        const now = new Date();
-                        const exp = new Date(now);
-                        exp.setDate(exp.getDate() + durationDays);
-                        await db.collection('subscriptions').add({
-                            userName,
-                            userMobile,
-                            userEmail,
-                            packageName: itemName,
-                            durationDays,
-                            startDate: now.toISOString().split('T')[0],
-                            expiryDate: exp.toISOString(),
-                            timestamp: firebase.firestore.FieldValue.serverTimestamp()
-                        });
+                    // Course -> create enrollment so the student gets access
+                    if (itemName.startsWith('[Course]') && stu && status === 'approved') {
+                        const cs = await db.collection('courses').where('name', '==', clean).limit(1).get(); const cd = cs.empty ? {} : cs.docs[0].data();
+                        const bt = String(val('manual-batch') || cd.batch || '1');
+                        const ex = await db.collection('enrollments').where('studentUid', '==', stu.id).where('courseName', '==', clean).get();
+                        if (ex.empty) await db.collection('enrollments').add({ studentUid: stu.id, studentName: stu.name || userName, studentId: stu.studentId || null, studentEmail: stu.email || userEmail, courseName: clean, courseImage: cd.image || cd.imageUrl || '', courseCategory: cd.category || '', batch: bt, progressBatch: bt, date: new Date().toLocaleDateString('en-GB'), enrollmentDate: FV.serverTimestamp(), timestamp: FV.serverTimestamp(), manual: true });
                     }
-
-                    showToast("Manual sale recorded successfully!");
-                    this.reset();
+                    // Timed package / IP
+                    if (durationDays > 0) {
+                        const now = new Date(), exp = new Date(now); exp.setDate(exp.getDate() + durationDays);
+                        await db.collection('subscriptions').add({ userId: stu ? stu.id : '', userName, userMobile, userEmail, packageName: itemName, durationDays, startDate: now.toISOString().split('T')[0], expiryDate: exp.toISOString(), ip: val('manual-ip').trim(), port: val('manual-port').trim(), ipUsername: val('manual-ip-user').trim(), ipPassword: val('manual-ip-pass').trim(), timestamp: FV.serverTimestamp() });
+                    }
+                    if (stu) await db.collection('notifications').add({ targetUid: stu.id, title: status === 'approved' ? 'Payment Recorded' : 'Payment Pending', message: (status === 'approved' ? 'Your payment of \u09F3' + saleAmount + ' for ' + clean + ' has been recorded.' : 'Your payment for ' + clean + ' is pending.'), type: 'payment', read: false, timestamp: FV.serverTimestamp() });
+                    showToast(stu ? 'Manual sale recorded and linked to the student!' : 'Manual sale recorded (not linked to a student).');
+                    this.reset(); ['manual-batch-group', 'manual-ip-group'].forEach(i => document.getElementById(i).style.display = 'none');
                     renderDashboard();
                 } catch(err) {
                     showToast("Failed to save manual sale: " + err.message, "error");
-                }
+                } finally { btn.disabled = false; }
             });
+            (function () {
+                const ms = document.getElementById('manual-item-selection'), md = document.getElementById('manual-duration-days');
+                const sync = async () => {
+                    const it = (ms && ms.value) || '';
+                    document.getElementById('manual-batch-group').style.display = it.startsWith('[Course]') ? '' : 'none';
+                    document.getElementById('manual-ip-group').style.display = Number(md && md.value) > 0 ? '' : 'none';
+                    if (it.startsWith('[Course]')) { try { const cs = await db.collection('courses').where('name', '==', it.replace('[Course] ', '')).limit(1).get(); if (!cs.empty) document.getElementById('manual-batch').value = cs.docs[0].data().batch || '1'; } catch (e) {} }
+                };
+                if (ms) ms.addEventListener('change', sync); if (md) md.addEventListener('change', sync);
+            })();
 
             // ================= 6. DOLLAR RATES & USER REQUESTS =================
             async function renderDollarRatesSettings() {
@@ -2634,8 +2698,8 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                                 {
                                     label: 'Sales (BDT)',
                                     data: salesValues.length ? salesValues : [0],
-                                    borderColor: '#16A765',
-                                    backgroundColor: 'rgba(22, 167, 101, 0.14)',
+                                    borderColor: '#E11219',
+                                    backgroundColor: 'rgba(225, 18, 25, 0.14)',
                                     fill: true,
                                     tension: 0.3
                                 },
@@ -3028,12 +3092,12 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                         const profit = (payment.status === 'approved' && payment.profit != null) ? `৳ ${payment.profit}` : 'N/A';
 
                         tableHTML += `<tr>
-                            <td data-label="Customer Info"><strong>${payment.userName || 'N/A'}</strong><br><small style="color:var(--text-muted);">${payment.userEmail || payment.userMobile || ''}</small></td>
-                            <td data-label="Item">${payment.itemName || 'N/A'}</td>
+                            <td data-label="Customer Info"><strong>${dxe(payment.userName || 'N/A')}</strong><br><small style="color:var(--text-muted);">${payment.userEmail || payment.userMobile || ''}</small></td>
+                            <td data-label="Item">${dxe(payment.itemName || 'N/A')}</td>
                             <td data-label="Amount">৳ ${payment.amount || 0}</td>
                             <td data-label="Discount">৳ ${payment.discountAmount || 0}</td>
                             <td data-label="Profit" style="color:var(--accent-green); font-weight:600;">${profit}</td>
-                            <td data-label="TrxID"><span style="cursor:pointer; text-decoration:underline;" onclick="copyToClipboard('${payment.transactionId || ''}')" title="Click to copy">${payment.transactionId || 'N/A'}</span></td>
+                            <td data-label="TrxID"><span style="cursor:pointer; text-decoration:underline;" onclick="copyToClipboard('${dxq(payment.transactionId || '')}')" title="Click to copy">${dxe(payment.transactionId || 'N/A')}</span></td>
                             <td data-label="Time"><small>${timestamp}</small></td>
                             <td data-label="Status"><span class="status-badge ${statusClass}">${payment.status || 'pending'}</span></td>
                             <td class="actions-cell" data-label="Action">
@@ -3041,8 +3105,9 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                                     <option value="pending" ${payment.status === 'pending' ? 'selected' : ''}>Pending</option>
                                     <option value="approved" ${payment.status === 'approved' ? 'selected' : ''}>Approved</option>
                                     <option value="rejected" ${payment.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+                                    <option value="cancelled" ${payment.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
                                 </select>
-                                <button class="btn-whatsapp" onclick="openStudentWhatsappModal('${payment.userMobile || ''}', '${payment.userName || ''}')" title="WhatsApp Message"><span class="material-symbols-outlined">chat</span></button>
+                                <button class="btn-whatsapp" onclick="openStudentWhatsappModal('${dxq(payment.userMobile || '')}', '${dxq(payment.userName || '')}')" title="WhatsApp Message"><span class="material-symbols-outlined">chat</span></button>
                                 <button class="btn-delete" onclick="deleteItem('payments', '${payment.id}')" title="Delete"><span class="material-symbols-outlined">delete</span></button>
                             </td>
                         </tr>`;
@@ -3109,6 +3174,21 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                             });
                         }
 
+                        // Course payment approved -> make sure the student is enrolled
+                        try {
+                            const cleanItem = (paymentData.itemName || '').replace(/^\[(Course|Service)\]\s*/i, '').replace(/\s*\(x\d+\)$/, '').trim(), sUid = paymentData.userId || paymentData.studentUid;
+                            if (sUid && cleanItem) {
+                                const cs = await db.collection('courses').where('name', '==', cleanItem).limit(1).get();
+                                if (!cs.empty) {
+                                    const ex = await db.collection('enrollments').where('studentUid', '==', sUid).where('courseName', '==', cleanItem).get();
+                                    if (ex.empty) {
+                                        const cd = cs.docs[0].data(), bt = String(cd.batch || '1'), ud = ((await db.collection('users').doc(sUid).get()).data() || {});
+                                        await db.collection('enrollments').add({ studentUid: sUid, studentName: ud.name || paymentData.userName || '', studentId: ud.studentId || null, studentEmail: ud.email || paymentData.userEmail || '', courseName: cleanItem, courseImage: cd.image || cd.imageUrl || '', courseCategory: cd.category || '', batch: bt, progressBatch: bt, date: new Date().toLocaleDateString('en-GB'), enrollmentDate: firebase.firestore.FieldValue.serverTimestamp(), timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+                                    }
+                                }
+                            }
+                        } catch (enErr) { console.warn('auto-enroll failed', enErr); }
+
                         // Stock deduction logic
                         let qtyToDeduct = paymentData.quantity || 1;
                         const stockQuery = await db.collection('service_stock').where('serviceName', '==', baseName).get();
@@ -3128,7 +3208,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                         if (paymentData.userId) { 
                             await db.collection('notifications').add({ targetUid: paymentData.userId, title: 'Payment Approved', message: `Your payment of ৳${paymentData.amount} for ${paymentData.itemName} has been verified successfully.`, timestamp: firebase.firestore.FieldValue.serverTimestamp(), type: 'payment_success', read: false }); 
                         }
-                    } else if (newStatus === 'rejected') {
+                    } else if (newStatus === 'rejected' || newStatus === 'cancelled') {
                          updateData.profit = firebase.firestore.FieldValue.delete();
                          if (paymentData.userId) { await db.collection('notifications').add({ targetUid: paymentData.userId, title: 'Payment Rejected', message: `Your payment for ${paymentData.itemName} was rejected. Please contact support.`, timestamp: firebase.firestore.FieldValue.serverTimestamp(), type: 'payment_failed', read: false }); }
                     }
@@ -3157,6 +3237,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
             // RENDER STUDENTS (USERS)
             const DX_PAGE = 100;
             const dxq = s => dxe(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+            window.dxq = dxq;
             function dxAgo(ms) {
                 const m = Math.floor((Date.now() - ms) / 60000);
                 if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
@@ -3182,7 +3263,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                 const ver = u.email_verified === false ? '<span class="status-badge pending">Unverified</span>' : '<span class="status-badge approved">Verified</span>';
                 return `<tr class="${isNew ? 'row-new' : ''}">
                     <td data-label="ID"><strong>${dxe(u.studentId) || '-'}</strong></td>
-                    <td data-label="Name"><strong>${dxe(u.name) || 'N/A'}</strong>${isNew ? '<span class="new-pill">NEW</span>' : ''}</td>
+                    <td data-label="Name">${u.photoURL ? `<img src="${dxe(u.photoURL)}" alt="" class="dx-av">` : `<span class="dx-av dx-ini">${dxe(((u.name || u.email || '?').trim().charAt(0) || '?').toUpperCase())}</span>`}<strong>${dxe(u.name) || 'N/A'}</strong>${isNew ? '<span class="new-pill">NEW</span>' : ''}</td>
                     <td data-label="Email">${dxe(u.email) || 'N/A'}</td>
                     <td data-label="Mobile"><span style="cursor:pointer; text-decoration:underline;" onclick="copyToClipboard('${dxq(u.mobile)}')" title="Click to copy">${dxe(u.mobile) || 'N/A'}</span></td>
                     <td data-label="Registered" style="white-space:nowrap;">${when}</td>
@@ -3263,9 +3344,9 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
 
             // RENDER COLLECTIONS
             const renderCoupons = () => renderGeneric('coupons', 'coupons-table-body', (c) => `<tr><td data-label="Code"><strong>${c.code}</strong></td><td data-label="Item">${c.applicableItem || 'All Items'}</td><td data-label="Type">${c.discountType === 'percentage' ? 'Percentage (%)' : 'Fixed Amount (৳)'}</td><td data-label="Value">${c.discountValue}</td><td data-label="Status"><span class="status-badge ${c.active !== false ? 'approved' : 'rejected'}">${c.active !== false ? 'Active' : 'Inactive'}</span></td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('coupons', '${c.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('coupons', '${c.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
-            const renderEnrollments = () => renderGeneric('enrollments', 'enrollments-table-body', (e) => `<tr><td data-label="Email">${e.studentEmail}</td><td data-label="Course">${e.courseName}</td><td data-label="Batch">${e.batch}</td><td data-label="Date">${e.date || 'N/A'}</td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('enrollments', '${e.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('enrollments', '${e.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
+            const renderEnrollments = () => renderGeneric('enrollments', 'enrollments-table-body', (e) => `<tr><td data-label="Email">${dxe(e.studentEmail)}</td><td data-label="Course">${dxe(e.courseName)}</td><td data-label="Batch">${dxe(e.batch)}</td><td data-label="Date">${e.date || 'N/A'}</td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('enrollments', '${e.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('enrollments', '${e.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
             const renderCurriculum = () => renderGeneric('curriculum', 'curriculum-table-body', (c) => `<tr><td data-label="Course">${c.courseName}</td><td data-label="Batch">${c.batch}</td><td data-label="Modules">${c.modules ? c.modules.length : 0} Modules</td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('curriculum', '${c.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('curriculum', '${c.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
-            const renderJoinClass = () => renderGeneric('joinClass', 'join-class-table-body', (j) => `<tr><td data-label="Course">${j.courseName}</td><td data-label="Batch">${j.batch}</td><td data-label="Topic">${j.topic}</td><td data-label="Link"><a href="${j.link}" target="_blank" style="color:var(--primary-blue); font-weight:600;">Join Class</a></td><td data-label="Time">${j.dateTime ? j.dateTime.toDate().toLocaleString('en-GB') : (j.scheduleTime ? j.scheduleTime + ' ⚠ re-save' : 'N/A')}</td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('joinClass', '${j.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('joinClass', '${j.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
+            const renderJoinClass = () => renderGeneric('joinClass', 'join-class-table-body', (j) => `<tr><td data-label="Course">${dxe(j.courseName)}</td><td data-label="Batch">${dxe(j.batch)}</td><td data-label="Topic">${dxe(j.topic)}</td><td data-label="Link"><a href="${dxe(j.link)}" target="_blank" style="color:var(--primary-blue); font-weight:600;">Join Class</a></td><td data-label="Time">${j.dateTime ? j.dateTime.toDate().toLocaleString('en-GB') : (j.scheduleTime ? j.scheduleTime + ' ⚠ re-save' : 'N/A')}</td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('joinClass', '${j.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('joinClass', '${j.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
             const renderOnlineClasses = () => renderGeneric('online_classes', 'online-classes-table-body', (o) => `<tr><td data-label="Batch"><strong>${o.batchNumber}</strong></td><td data-label="Students">${o.studentCount || 0} Users</td><td data-label="Total">৳ ${o.totalBill || 0}</td><td data-label="Paid" style="color:var(--accent-green);">৳ ${o.paidBill || 0}</td><td data-label="Due" style="color:var(--accent-red);">৳ ${(Number(o.totalBill) || 0) - (Number(o.paidBill) || 0)}</td><td data-label="Schedule"><small>1: ${o.class1 || '-'}<br>2: ${o.class2 || '-'}</small></td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('online_classes', '${o.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('online_classes', '${o.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
             const renderServices = () => renderGeneric('services', 'services-table-body', (s) => `<tr><td data-label="Image"><img src="${s.imageUrl || 'https://i.ibb.co/JqgWkCg/placeholder.png'}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;"></td><td data-label="Name">${s.name}</td><td data-label="Package Type"><span class="status-badge ${s.packageType === 'subscription' ? 'expiring-soon' : 'approved'}">${s.packageType === 'subscription' ? (s.durationDays || '30') + ' Days Sub' : 'One-time'}</span></td><td data-label="Buy Price">৳ ${s.purchasePrice || 0}</td><td data-label="Sell Price">৳ ${s.currentPrice || 0}</td><td data-label="Comm">৳ ${s.commission || 0}</td><td data-label="Status"><label class="switch"><input type="checkbox" onchange="window.toggleServiceStatus('${s.id}', this.checked)" ${s.active !== false ? 'checked' : ''}><span class="slider"></span></label></td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('services', '${s.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('services', '${s.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
             const renderCourses = () => renderGeneric('courses', 'courses-table-body', (c) => `<tr><td data-label="Name">${c.name}</td><td data-label="Instructor">${c.instructor}</td><td data-label="Price">৳ ${c.price}</td><td data-label="Comm">৳ ${c.commission || 0}</td><td class="actions-cell"><button class="btn-edit" onclick="openModalForEdit('courses', '${c.id}')"><span class="material-symbols-outlined">edit</span></button><button class="btn-delete" onclick="deleteItem('courses', '${c.id}')"><span class="material-symbols-outlined">delete</span></button></td></tr>`);
@@ -3341,10 +3422,10 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                 try {
                     const [c, b] = sel.split('||');
                     const cu = await db.collection('curriculum').where('courseName', '==', c).where('batch', '==', b).get();
-                    const total = cu.empty ? 0 : (cu.docs[0].data().modules || []).reduce((a, m) => a + (m.videos || m.lessons || []).length, 0);
+                    const lessonTitles = cu.empty ? [] : (cu.docs[0].data().modules || []).flatMap(m => (m.videos || m.lessons || []).map(v => (v && v.title) || v)); const total = /survey course with instant income/i.test(c) ? 4 : lessonTitles.length;
                     const es = await db.collection('enrollments').where('courseName', '==', c).where('batch', '==', b).get();
                     tb.innerHTML = es.empty ? '<tr><td colspan="5" style="text-align:center;">No students in this batch yet.</td></tr>' : es.docs.map(d => {
-                        const e = d.data(), done = (e.completed_lessons || []).length, pct = total ? Math.min(100, Math.round(done / total * 100)) : 0;
+                        const e = d.data(), okB = !e.progressBatch || String(e.progressBatch) === String(b), ds = new Set(okB ? (e.completed_lessons || []) : []), done = Math.min(total, lessonTitles.filter(t => ds.has(t)).length), pct = total ? Math.min(100, Math.round(done / total * 100)) : 0;
                         return `<tr><td data-label="ID">${e.studentId || '-'}</td><td data-label="Name"><strong>${dxe(e.studentName) || 'Not synced yet'}</strong></td><td data-label="Course">${dxe(c)}</td><td data-label="Batch">${dxe(b)}</td><td data-label="Progress"><div style="background:#e2e8f0;border-radius:99px;height:8px;min-width:90px;"><div style="width:${pct}%;height:8px;border-radius:99px;background:var(--primary-blue);"></div></div><small>${done}/${total} lessons (${pct}%)</small></td></tr>`;
                     }).join('');
                 } catch (e) { tb.innerHTML = `<tr><td colspan="5" style="color:red;text-align:center;">Error: ${e.message}</td></tr>`; }
@@ -3411,7 +3492,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                     const paid = wd.filter(w => w.status === 'paid').reduce((a, w) => a + w.amount, 0), pend = wd.filter(w => w.status === 'pending').reduce((a, w) => a + w.amount, 0);
                     window.dxAvail = Math.max(0, total - paid - pend);
                     const card = (t, v, c) => `<div style="background:#fff;border:1px solid var(--border-color);border-radius:14px;padding:16px;"><small style="color:#64748b;">${t}</small><div style="font-size:1.5rem;font-weight:800;color:${c};">৳ ${v}</div></div>`;
-                    sum.innerHTML = card('Total Earned', total, 'var(--primary-blue)') + card('Withdrawn', paid, '#16a34a') + card('Pending', pend, '#d97706') + card('Available', window.dxAvail, '#0f172a');
+                    sum.innerHTML = card('Total Earned', total, 'var(--primary-blue)') + card('Withdrawn', paid, '#16a34a') + card('Pending', pend, '#d97706') + card('Available', window.dxAvail, '#121212');
                     hist.innerHTML = wd.length ? wd.map(w => `<tr><td data-label="Date">${w.requestDate ? w.requestDate.toDate().toLocaleDateString('en-GB') : ''}</td><td data-label="Amount">৳ ${w.amount}</td><td data-label="Method">${dxe(w.method)}</td><td data-label="Account">${dxe(w.accountNumber)}</td><td data-label="Status"><span class="status-badge ${w.status === 'paid' ? 'approved' : (w.status === 'rejected' ? 'rejected' : 'pending')}">${dxe(w.status)}</span></td><td data-label="Note">${dxe(w.trxId || w.adminNote || '')}</td></tr>`).join('') : '<tr><td colspan="6" style="text-align:center;">No withdraw requests yet.</td></tr>';
                 } catch (e) { sum.innerHTML = `<p style="color:red;">Error: ${e.message}</p>`; }
             }
@@ -3584,6 +3665,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                         <div class="form-group"><label>Class Link (Zoom / Meet / Live)</label><input type="url" name="link" value="${data.link || ''}" placeholder="https://meet.google.com/..." required></div>
                         <div class="form-group"><label>Class Number</label><input type="text" name="classNumber" value="${data.classNumber || ''}" placeholder="e.g., 1" required></div>
                         <div class="form-group"><label>Date &amp; Time</label><input type="datetime-local" name="dateTime" value="${window.dxLocal(data.dateTime)}" required></div>
+                        <div class="form-group"><label>Class Duration (minutes)</label><input type="number" name="duration" min="10" max="600" value="${data.duration || 90}" required><small style="color:var(--text-muted);">After this time the class shows as "Completed" on the student site.</small></div>
                     `;
                 }
 
@@ -3663,25 +3745,38 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                 }
 
                 if (type === 'subscriptions') {
-                    const todayStr = new Date().toISOString().split('T')[0];
+                    const todayStr = new Date().toISOString().split('T')[0]; const v = x => dxe(x == null ? '' : x);
                     return `
-                        <div class="form-group"><label>Customer Name</label><input type="text" name="userName" value="${data.userName || ''}" required></div>
-                        <div class="form-group"><label>Customer Mobile</label><input type="text" name="userMobile" value="${data.userMobile || ''}" required></div>
-                        <div class="form-group"><label>Package Name</label><input type="text" name="packageName" value="${data.packageName || ''}" required></div>
+                        <div class="form-group"><label>Student Email (registered on the website)</label><input type="email" name="userEmail" value="${v(data.userEmail)}" placeholder="student@gmail.com"><small style="color:var(--text-muted);">Required so the student can see this IP inside their dashboard.</small></div>
+                        <div class="form-group"><label>Customer Name</label><input type="text" name="userName" value="${v(data.userName)}" required></div>
+                        <div class="form-group"><label>Customer Mobile</label><input type="text" name="userMobile" value="${v(data.userMobile)}" required></div>
+                        <div class="form-group"><label>Package Name</label><input type="text" name="packageName" value="${v(data.packageName)}" required></div>
                         <div class="form-group">
                             <label>Duration / Period</label>
                             <select name="durationDays" required>
                                 <option value="1" ${data.durationDays == 1 ? 'selected' : ''}>1 Day</option>
+                                <option value="7" ${data.durationDays == 7 ? 'selected' : ''}>7 Days</option>
                                 <option value="10" ${data.durationDays == 10 ? 'selected' : ''}>10 Days</option>
                                 <option value="15" ${data.durationDays == 15 ? 'selected' : ''}>15 Days</option>
                                 <option value="30" ${data.durationDays == 30 || !data.durationDays ? 'selected' : ''}>30 Days (Monthly)</option>
+                                <option value="60" ${data.durationDays == 60 ? 'selected' : ''}>60 Days</option>
+                                <option value="90" ${data.durationDays == 90 ? 'selected' : ''}>90 Days</option>
                             </select>
                         </div>
-                        <div class="form-group"><label>Start Date</label><input type="date" name="startDate" value="${data.startDate || todayStr}" required></div>
+                        <div class="form-group"><label>Start Date</label><input type="date" name="startDate" value="${v(data.startDate || todayStr)}" required></div>
+                        <h4 style="margin:6px 0 10px; font-weight:700;">IP Details (shown to the student)</h4>
+                        <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px;">
+                            <div class="form-group"><label>IP</label><input type="text" name="ip" value="${v(data.ip)}" placeholder="e.g., 192.168.1.10"></div>
+                            <div class="form-group"><label>Port</label><input type="text" name="port" value="${v(data.port)}" placeholder="e.g., 8080"></div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                            <div class="form-group"><label>IP Username</label><input type="text" name="ipUsername" value="${v(data.ipUsername || data.username)}"></div>
+                            <div class="form-group"><label>IP Password</label><input type="text" name="ipPassword" value="${v(data.ipPassword || data.password)}"></div>
+                        </div>
                     `;
                 }
 
-                if (type === 'expenses') {
+                                if (type === 'expenses') {
                     return `<div class="form-group"><label>Expense Category</label><select name="category" required><option value="Facebook Ads" ${data.category === 'Facebook Ads' ? 'selected' : ''}>Facebook Ads</option><option value="Server/Domain" ${data.category === 'Server/Domain' ? 'selected' : ''}>Server/Domain</option><option value="Salary" ${data.category === 'Salary' ? 'selected' : ''}>Salary</option><option value="Tools/Software" ${data.category === 'Tools/Software' ? 'selected' : ''}>Tools/Software</option><option value="Others" ${data.category === 'Others' ? 'selected' : ''}>Others</option></select></div><div class="form-group"><label>Amount (BDT)</label><input type="number" name="amount" value="${data.amount || ''}" required></div><div class="form-group"><label>Note / Reason</label><textarea name="note" rows="3">${data.note || ''}</textarea></div>`;
                 }
 
@@ -3873,17 +3968,22 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                     if (us.empty) { showToast('No registered student with this email. Student must sign up first.', 'error'); return; }
                     const cs = await db.collection('courses').where('name', '==', formData.get('courseName')).get();
                     const cd = cs.empty ? {} : cs.docs[0].data();
+                    const bNew = String(formData.get('batch') || '').trim();
+                    const oldEn = id ? ((await db.collection('enrollments').doc(id).get()).data() || {}) : {};
                     newItem = {
                         studentUid: us.docs[0].id, studentName: us.docs[0].data().name || '', studentId: us.docs[0].data().studentId || null,
                         studentEmail: em,
                         courseName: formData.get('courseName'),
                         courseImage: cd.image || cd.imageUrl || '',
                         courseCategory: cd.category || '',
-                        batch: formData.get('batch'),
+                        batch: formData.get('batch'), progressBatch: bNew,
                         date: new Date().toLocaleDateString('en-GB'),
                         enrollmentDate: firebase.firestore.FieldValue.serverTimestamp(),
                         timestamp: firebase.firestore.FieldValue.serverTimestamp()
                     };
+                    // moving a student to another batch starts that batch from 0% (old batch progress is cleared)
+                    if (id && String(oldEn.batch) !== bNew) newItem.completed_lessons = [];
+                    if (id && oldEn.enrollmentDate) { delete newItem.enrollmentDate; delete newItem.date; }
                 } else if (collection === 'curriculum') {
                     const modules = [];
                     const moduleCards = document.querySelectorAll('#curriculum-builder-container .module-card');
@@ -3917,7 +4017,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                         batch: formData.get('batch'),
                         topic: formData.get('topic'),
                         link: formData.get('link'),
-                        classNumber: formData.get('classNumber'), dateTime: firebase.firestore.Timestamp.fromDate(new Date(formData.get('dateTime'))), scheduleTime: new Date(formData.get('dateTime')).toLocaleString('en-GB'),
+                        classNumber: formData.get('classNumber'), duration: Number(formData.get('duration')) || 90, dateTime: firebase.firestore.Timestamp.fromDate(new Date(formData.get('dateTime'))), scheduleTime: new Date(formData.get('dateTime')).toLocaleString('en-GB'),
                         timestamp: firebase.firestore.FieldValue.serverTimestamp()
                     };
                 } else if (collection === 'online_classes') {
@@ -3959,17 +4059,27 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
                 } else if (collection === 'subscriptions') {
                     const durationDays = Number(formData.get('durationDays')) || 30;
                     const start = new Date(formData.get('startDate'));
-                    const exp = new Date(start); 
-                    exp.setDate(exp.getDate() + durationDays);
+                    const exp = new Date(start); exp.setDate(exp.getDate() + durationDays);
                     newItem = {
-                        userName: formData.get('userName'), 
-                        userMobile: formData.get('userMobile'),
-                        packageName: formData.get('packageName'), 
-                        durationDays: durationDays,
-                        startDate: formData.get('startDate'), 
-                        expiryDate: exp.toISOString(),
+                        userName: formData.get('userName'), userMobile: formData.get('userMobile'),
+                        packageName: formData.get('packageName'), durationDays: durationDays,
+                        startDate: formData.get('startDate'), expiryDate: exp.toISOString(),
+                        ip: (formData.get('ip') || '').trim(), port: (formData.get('port') || '').trim(),
+                        ipUsername: (formData.get('ipUsername') || '').trim(), ipPassword: (formData.get('ipPassword') || '').trim(),
                         timestamp: firebase.firestore.FieldValue.serverTimestamp()
                     };
+                    const em = (formData.get('userEmail') || '').trim(); let uid = '';
+                    if (em) {
+                        newItem.userEmail = em;
+                        let us = await db.collection('users').where('email', '==', em).get();
+                        if (us.empty) us = await db.collection('users').where('email', '==', em.toLowerCase()).get();
+                        if (!us.empty) { uid = us.docs[0].id; newItem.userId = uid; }
+                        else if (!confirm('No registered student found with this email, so the student will NOT see this IP. Save anyway?')) return;
+                    }
+                    try {
+                        const old = id ? ((await db.collection('subscriptions').doc(id).get()).data() || {}) : {}; const target = uid || old.userId;
+                        if (target && newItem.ip && newItem.ip !== old.ip) await db.collection('notifications').add({ targetUid: target, title: 'IP details ready', message: 'Your IP ' + newItem.ip + (newItem.port ? ':' + newItem.port : '') + ' is now available in My IP.', type: 'general', read: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+                    } catch (e) { console.warn('ip notify', e); }
                 } else if (collection === 'expenses') {
                     newItem = { 
                         category: formData.get('category'), 
@@ -4040,7 +4150,17 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
 
                 try {
                     if (id) await db.collection(collection).doc(id).set(newItem, { merge: true }); 
-                    else await db.collection(collection).add(newItem);
+                    else {
+                        await db.collection(collection).add(newItem);
+                        if (collection === 'joinClass') {
+                            try {
+                                const es = await db.collection('enrollments').where('courseName', '==', newItem.courseName).where('batch', '==', newItem.batch).get();
+                                const uids = [...new Set(es.docs.map(d => d.data().studentUid).filter(Boolean))]; let nb = db.batch(), k = 0;
+                                for (const u of uids) { nb.set(db.collection('notifications').doc(), { targetUid: u, title: 'New live class scheduled', message: (newItem.topic || 'Live class') + ' - ' + newItem.scheduleTime, type: 'live_class', read: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() }); if (++k % 400 === 0) { await nb.commit(); nb = db.batch(); } }
+                                if (k % 400 !== 0) await nb.commit();
+                            } catch (nErr) { console.warn('class notify failed', nErr); }
+                        }
+                    }
                     
                     adminModal.classList.add('hidden'); 
                     showToast('Saved successfully.'); navigateTo(document.querySelector('.page.active').id); if (window.ROLE !== 'instructor') renderDashboard();
@@ -4140,7 +4260,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
         function applyTheme(t) {
             document.documentElement.setAttribute('data-theme', t);
             const ic = document.querySelector('#theme-toggle .material-symbols-outlined'); if (ic) ic.textContent = t === 'dark' ? 'light_mode' : 'dark_mode';
-            if (window.Chart) { Chart.defaults.color = t === 'dark' ? '#a9cbb9' : '#648071'; Chart.defaults.borderColor = t === 'dark' ? 'rgba(125,221,174,.14)' : 'rgba(22,167,101,.12)'; }
+            if (window.Chart) { Chart.defaults.color = t === 'dark' ? '#a9cbb9' : '#648071'; Chart.defaults.borderColor = t === 'dark' ? 'rgba(125,221,174,.14)' : 'rgba(225,18,25,.12)'; }
         }
         let theme = 'light'; try { theme = localStorage.getItem('da-theme') || 'light'; } catch (e) {}
         applyTheme(theme);
@@ -4192,7 +4312,7 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
             if (vals.length < 2 || max === 0) { el.innerHTML = ''; return; }
             const rng = (max - min) || 1; const pts = vals.map((v, i) => [i * (100 / (vals.length - 1)), 25 - ((v - min) / rng) * 22]);
             const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-            el.innerHTML = `<path d="${line} L100 28 L0 28 Z" fill="rgba(22,167,101,.16)"/><path d="${line}" fill="none" stroke="#16A765" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+            el.innerHTML = `<path d="${line} L100 28 L0 28 Z" fill="rgba(225,18,25,.16)"/><path d="${line}" fill="none" stroke="#E11219" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
         }
         function monthly(dates, n) { const now = new Date(), base = monthKey(now), out = new Array(n).fill(0); dates.forEach(d => { const i = n - 1 - (base - monthKey(d)); if (i >= 0 && i < n) out[i]++; }); return out; }
         function setDelta(id, text, up) { const el = $(id); if (!el) return; if (!text) { el.classList.add('hidden'); return; } el.classList.remove('hidden'); el.classList.toggle('down', up === false); el.innerHTML = `<span class="material-symbols-outlined">${up === false ? 'arrow_downward' : 'arrow_upward'}</span>${esc(text)}`; }
@@ -4212,10 +4332,10 @@ html[data-theme="dark"] .kpi-badge,html[data-theme="dark"] .act-ic,html[data-the
             for (let i = n - 1; i >= 0; i--) labels.push(new Date(now.getFullYear(), now.getMonth() - i, 1).toLocaleString('en-US', { month: 'short' }));
             ctxd.sales.forEach(s => { const i = n - 1 - (base - monthKey(s.d)); if (i >= 0 && i < n) vals[i] += s.amt; });
             const cv = $('revenue-chart'); const c = cv.getContext('2d');
-            const grad = c.createLinearGradient(0, 0, 0, cv.parentElement.clientHeight || 240); grad.addColorStop(0, 'rgba(22,167,101,.34)'); grad.addColorStop(1, 'rgba(22,167,101,0)');
+            const grad = c.createLinearGradient(0, 0, 0, cv.parentElement.clientHeight || 240); grad.addColorStop(0, 'rgba(225,18,25,.34)'); grad.addColorStop(1, 'rgba(225,18,25,0)');
             if (revChart) revChart.destroy();
             const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-            revChart = new Chart(c, { type: 'line', data: { labels, datasets: [{ label: 'Sales (BDT)', data: vals, borderColor: '#16A765', backgroundColor: grad, fill: true, tension: 0.35, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: dark ? '#0b1f17' : '#fff', pointBorderColor: '#16A765', pointBorderWidth: 2, pointHoverRadius: 6 }] },
+            revChart = new Chart(c, { type: 'line', data: { labels, datasets: [{ label: 'Sales (BDT)', data: vals, borderColor: '#E11219', backgroundColor: grad, fill: true, tension: 0.35, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: dark ? '#0b1f17' : '#fff', pointBorderColor: '#E11219', pointBorderWidth: 2, pointHoverRadius: 6 }] },
                 options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => ' ৳' + Number(x.parsed.y).toLocaleString('en-US') } } },
                     scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { maxTicksLimit: 6, callback: (v) => '৳' + (v >= 1000 ? (v / 1000) + 'k' : v) } } } } });
         }
