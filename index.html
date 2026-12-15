@@ -2416,6 +2416,7 @@
             .dash-sheet-card { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 50px -20px rgba(6,22,51,.5); animation: dashUp .22s ease; }
             .dash-sheet-card h4 { font-size: 1rem; margin-bottom: 14px; color: #111111; }
             .dash-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .dash-sheet-card { max-height: 82vh; overflow-y: auto; }
             .dash-sheet-grid button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border: 1px solid #ECE7E7; background: #F6F6F7; border-radius: 14px; color: #111111; font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; text-align: center; }
             .dash-sheet-grid button .material-symbols-outlined { color: #E11219; font-size: 26px; }
             @keyframes dashUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -3880,6 +3881,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
         <button type="button" data-go="support-page"><span class="material-symbols-outlined">support_agent</span>Support</button>
         <button type="button" data-go="noticeboard"><span class="material-symbols-outlined">campaign</span>Notices</button>
         <button type="button" data-go="my-services-page"><span class="material-symbols-outlined">design_services</span>Services</button>
+        <button type="button" data-go="my-ip-page"><span class="material-symbols-outlined">lan</span>My IP</button>
         <button type="button" data-go="ssn-generate-page"><span class="material-symbols-outlined">badge</span>SSN</button>
         <button type="button" data-go="ssn-list-page"><span class="material-symbols-outlined">list_alt</span>Saved SSN</button>
         <button type="button" data-website="1"><span class="material-symbols-outlined">language</span>Website</button>
