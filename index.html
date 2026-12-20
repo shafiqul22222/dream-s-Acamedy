@@ -1441,6 +1441,10 @@
         }
         .btn-pay-now:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(225, 18, 25, 0.5); }
 
+        /* payment modal theme: set from JS per method (bKash / Nagad / Rocket) */
+        :root { --pm:#e2136e; --pm-soft:#f1a9c8; --pm-light:#fde7f0; --pm-dark:#cc0f60; }
+        .pm-badge { color:#fff; font-weight:800; font-size:.8rem; padding:4px 10px; border-radius:6px; letter-spacing:.2px; }
+        #pm-brand-name { font-size:1.5rem; font-weight:800; color:var(--pm); }
         /* bKash Payment Page (bKash checkout style) */
         #payment-modal .login-card.bk-card { max-width: 420px; display: block; padding: 0; background: #fff; border: 0; border-radius: 14px; overflow: hidden; position: relative; box-shadow: 0 24px 60px -12px rgba(0,0,0,.55); font-family: 'Inter','Noto Sans Bengali',sans-serif; }
         .bk-header { background: #fff; padding: 14px 20px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #eee; }
@@ -1450,13 +1454,13 @@
         .bk-m-logo { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #eee; object-fit: contain; background: #fff; padding: 3px; flex: 0 0 44px; }
         .bk-m-left strong { display: block; color: #222; font-size: 0.95rem; line-height: 1.25; }
         .bk-m-left span { display: block; color: #777; font-size: 0.78rem; margin-top: 2px; }
-        .bk-amount { color: #e2136e; font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
-        .bk-body { background: #e2136e; color: #fff; padding: 22px 22px 26px; text-align: center; }
+        .bk-amount { color: var(--pm); font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
+        .bk-body { background: var(--pm); color: #fff; padding: 22px 22px 26px; text-align: center; }
         .bk-steps { display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
         .bk-step { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 74px; font-size: 0.68rem; font-weight: 600; opacity: .7; }
         .bk-step i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; }
         .bk-step.active { opacity: 1; }
-        .bk-step.active i { background: #fff; color: #e2136e; border-color: #fff; }
+        .bk-step.active i { background: #fff; color: var(--pm); border-color: #fff; }
         .bk-step.done { opacity: 1; }
         .bk-step.done i { background: rgba(255,255,255,.25); border-color: #fff; }
         .bk-step-line { flex: 0 0 34px; height: 2px; background: rgba(255,255,255,.45); margin-bottom: 18px; }
@@ -1470,23 +1474,23 @@
         .bk-sendbox { background: #fff; color: #333; border-radius: 10px; padding: 14px 16px; text-align: left; margin-bottom: 16px; }
         .bk-sendbox small { color: #777; font-size: 0.74rem; display: block; }
         .bk-sendrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 4px 0 10px; }
-        .bk-sendrow h2 { color: #e2136e; font-size: 1.5rem; letter-spacing: 1.5px; margin: 0; }
-        .bk-sendrow button { background: #fde7f0; color: #e2136e; border: 0; border-radius: 8px; padding: 7px 9px; cursor: pointer; display: flex; }
-        .bk-sum { border-top: 1px dashed #e7c8d7; padding-top: 10px; display: grid; gap: 6px; font-size: 0.84rem; }
+        .bk-sendrow h2 { color: var(--pm); font-size: 1.5rem; letter-spacing: 1.5px; margin: 0; }
+        .bk-sendrow button { background: var(--pm-light); color: var(--pm); border: 0; border-radius: 8px; padding: 7px 9px; cursor: pointer; display: flex; }
+        .bk-sum { border-top: 1px dashed var(--pm-light); padding-top: 10px; display: grid; gap: 6px; font-size: 0.84rem; }
         .bk-sum div { display: flex; justify-content: space-between; gap: 12px; }
         .bk-sum span { color: #777; }
         .bk-sum b { color: #222; text-align: right; }
-        .bk-sum .amt { color: #e2136e; }
+        .bk-sum .amt { color: var(--pm); }
         .bk-note { font-size: 0.8rem; opacity: .95; margin-bottom: 10px; text-align: left; line-height: 1.5; }
         .bk-footer { display: flex; background: #fff; }
         .bk-footer button { flex: 1; padding: 16px 10px; border: 0; font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: background .15s; }
         .bk-btn-close { background: #ececec; color: #555; }
         .bk-btn-close:hover { background: #e1e1e1; }
-        .bk-btn-confirm { background: #e2136e; color: #fff; }
-        .bk-btn-confirm:hover { background: #cc0f60; }
-        #bkash-confirm-btn { background: #f1a9c8; color: #fff; pointer-events: none; }
-        #bkash-confirm-btn.active { background: #e2136e; pointer-events: auto; }
-        #payment-submit-btn:disabled { background: #f1a9c8; cursor: wait; }
+        .bk-btn-confirm { background: var(--pm); color: #fff; }
+        .bk-btn-confirm:hover { background: var(--pm-dark); }
+        #bkash-confirm-btn { background: var(--pm-soft); color: #fff; pointer-events: none; }
+        #bkash-confirm-btn.active { background: var(--pm); pointer-events: auto; }
+        #payment-submit-btn:disabled { background: var(--pm-soft); cursor: wait; }
         .bk-overlay { position: absolute; inset: 0; background: #fff; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 26px; transition: opacity .2s; }
         .bk-overlay.hidden { display: none; }
         .bk-overlay.bk-soft { background: rgba(255,255,255,.93); }
@@ -1496,15 +1500,15 @@
         .bk-ov-btns button { flex: 1; padding: 13px; border: 0; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
         .bk-ov-icon { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
         .bk-ov-icon .material-symbols-outlined { font-size: 34px; }
-        .bk-spinner { width: 58px; height: 58px; border-radius: 50%; border: 5px solid #fbd3e3; border-top-color: #e2136e; animation: bkspin .8s linear infinite; }
+        .bk-spinner { width: 58px; height: 58px; border-radius: 50%; border: 5px solid var(--pm-light); border-top-color: var(--pm); animation: bkspin .8s linear infinite; }
         @keyframes bkspin { to { transform: rotate(360deg); } }
-        .bk-bar { width: 150px; height: 4px; background: #fbd3e3; border-radius: 4px; overflow: hidden; margin-top: 18px; }
-        .bk-bar::after { content: ""; display: block; width: 45%; height: 100%; background: #e2136e; border-radius: 4px; animation: bkbar 1.1s ease-in-out infinite; }
+        .bk-bar { width: 150px; height: 4px; background: var(--pm-light); border-radius: 4px; overflow: hidden; margin-top: 18px; }
+        .bk-bar::after { content: ""; display: block; width: 45%; height: 100%; background: var(--pm); border-radius: 4px; animation: bkbar 1.1s ease-in-out infinite; }
         @keyframes bkbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
 
         /* bKash success screen */
         .bk-success { background: #fff !important; border: 0 !important; max-width: 400px !important; border-radius: 14px !important; text-align: center; font-family: 'Inter','Noto Sans Bengali',sans-serif; }
-        .bk-s-top { background: #e2136e; color: #fff; padding: 26px 20px 22px; }
+        .bk-s-top { background: var(--pm); color: #fff; padding: 26px 20px 22px; }
         .bk-s-check { width: 70px; height: 70px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; animation: bkpop .45s cubic-bezier(.2,1.4,.4,1); }
         .bk-s-check svg { width: 38px; height: 38px; }
         .bk-s-check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: bkdraw .5s .25s ease forwards; }
@@ -1519,7 +1523,7 @@
         .bk-s-rows b { color: #222; text-align: right; word-break: break-all; }
         .bk-s-btns { display: flex; gap: 10px; }
         .bk-s-btns button { flex: 1; padding: 13px; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; border: 0; }
-        #custom-error-modal #close-custom-error-btn { background: #e2136e; border-color: #e2136e; color: #fff; }
+        #custom-error-modal #close-custom-error-btn { background: var(--pm); border-color: var(--pm); color: #fff; }
 
         /* Success & Custom Error Dialogs */
         .payment-verification-modal {
@@ -3083,6 +3087,14 @@ body:not(.in-dashboard){padding-bottom:0!important}
                             <div class="pm-right"><img loading="lazy" decoding="async" src="https://i.postimg.cc/y8gQQgPV/image-removebg-preview.png" alt="bKash Payment - Dreams Academy"></div>
                         </label>
                         <label class="payment-method-label">
+                            <div class="pm-left"><input type="radio" name="payment_method" value="nagad"> নগদ (Nagad)</div>
+                            <div class="pm-right"><span class="pm-badge" style="background:#f26b21">Nagad</span></div>
+                        </label>
+                        <label class="payment-method-label">
+                            <div class="pm-left"><input type="radio" name="payment_method" value="rocket"> রকেট (Rocket)</div>
+                            <div class="pm-right"><span class="pm-badge" style="background:#8c3494">Rocket</span></div>
+                        </label>
+                        <label class="payment-method-label">
                             <div class="pm-left"><input type="radio" name="payment_method" value="other"> কার্ড বা অন্যান্য</div>
                             <div class="pm-right" style="display: flex; gap: 8px;"><img loading="lazy" decoding="async" src="https://i.postimg.cc/KvrqdhXJ/image-removebg-preview-(2).png" alt="Visa Card - Dreams Academy" style="height: 22px;"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard - Dreams Academy" style="height: 22px;"></div>
                         </label>
@@ -3095,7 +3107,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
         <!-- bKash Modal -->
         <div class="login-modal hidden" id="payment-modal">
             <div class="login-card bk-card">
-                <div class="bk-header"><img loading="lazy" decoding="async" src="https://i.postimg.cc/44jBKNGq/image-removebg-preview-(1).png" alt="bKash Payment - Dreams Academy"></div>
+                <div class="bk-header"><img id="pm-brand-img" loading="lazy" decoding="async" src="https://i.postimg.cc/44jBKNGq/image-removebg-preview-(1).png" alt="bKash Payment - Dreams Academy"><b id="pm-brand-name" style="display:none"></b></div>
                 <div class="bk-merchant">
                     <div class="bk-m-left">
                         <img loading="lazy" decoding="async" class="bk-m-logo" src="https://i.postimg.cc/d3Y0KtS5/Dream-s-Academy-Purple-Gold-Logo.png" alt="Dreams Academy">
@@ -3111,7 +3123,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                             <div class="bk-step"><i>2</i>সেন্ড মানি</div><div class="bk-step-line"></div>
                             <div class="bk-step"><i>3</i>যাচাই</div>
                         </div>
-                        <div class="bk-label">আপনার বিকাশ অ্যাকাউন্ট নম্বর</div>
+                        <div class="bk-label" id="pm-acct-label">আপনার বিকাশ অ্যাকাউন্ট নম্বর</div>
                         <input type="number" class="bk-input" id="bkash-phone-input" placeholder="যেমন 01XXXXXXXXX" inputmode="numeric">
                         <div class="bk-terms">কনফার্ম বাটনে ক্লিক করার মাধ্যমে আপনি <u>শর্তাবলী</u> মেনে নিচ্ছেন</div>
                     </div>
@@ -3141,7 +3153,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                             </div>
                         </div>
                         <form id="payment-form">
-                            <div class="bk-label">Send Money শেষে পাওয়া ট্রানজেকশন আইডি (TrxID) লিখুন</div>
+                            <div class="bk-label" id="pm-trx-label">Send Money শেষে পাওয়া ট্রানজেকশন আইডি (TrxID) লিখুন</div>
                             <input type="text" id="payment-trx-id" class="bk-input" placeholder="যেমন: 9A7B6C5D4E" required autocomplete="off" style="text-transform: uppercase;">
                             <input type="hidden" id="payment-course-name"><input type="hidden" id="payment-amount"><input type="hidden" id="payment-user-phone">
                         </form>
@@ -3161,12 +3173,12 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 </div>
                 <!-- Cancel confirmation -->
                 <div class="bk-overlay hidden" id="bkash-cancel-confirm">
-                    <div class="bk-ov-icon" style="background:#fde7f0; color:#e2136e;"><span class="material-symbols-outlined">help</span></div>
+                    <div class="bk-ov-icon" style="background:var(--pm-light); color:var(--pm);"><span class="material-symbols-outlined">help</span></div>
                     <h3>পেমেন্ট বাতিল করবেন?</h3>
                     <p>আপনি কি নিশ্চিত যে এই পেমেন্টটি বাতিল করতে চান?</p>
                     <div class="bk-ov-btns">
                         <button type="button" id="bkash-cancel-no" style="background:#ececec;color:#555;">না</button>
-                        <button type="button" id="bkash-cancel-yes" style="background:#e2136e;color:#fff;">হ্যাঁ, বাতিল করুন</button>
+                        <button type="button" id="bkash-cancel-yes" style="background:var(--pm);color:#fff;">হ্যাঁ, বাতিল করুন</button>
                     </div>
                 </div>
                 <!-- Cancelled -->
@@ -5362,7 +5374,24 @@ body:not(.in-dashboard){padding-bottom:0!important}
             }
 
             // Checkout & Bkash Automation
-            async function loadPaymentGateways() { try { const snap = await db.collection('payment_gateways').where('status','==',true).get(); availableGateways = snap.docs.map(d=>({id:d.id, ...d.data()})); const b = availableGateways.find(g => g.name.toLowerCase().includes('bkash') || g.name.toLowerCase().includes('বিকাশ')); if (b && b.accountNumber) document.getElementById('bkash-admin-number').innerText = b.accountNumber; } catch(e){} }
+            const PM = {
+                bkash:  { label: 'bKash',  bn: 'বিকাশ', color: '#e2136e', soft: '#f1a9c8', light: '#fde7f0', dark: '#cc0f60', idName: 'TrxID', ph: 'যেমন: 9A7B6C5D4E' },
+                nagad:  { label: 'Nagad',  bn: 'নগদ',   color: '#f26b21', soft: '#f9c6a6', light: '#fdeadd', dark: '#d9560f', idName: 'TxnID', ph: 'যেমন: 72D8A9B1' },
+                rocket: { label: 'Rocket', bn: 'রকেট',  color: '#8c3494', soft: '#d3aed7', light: '#f1e4f3', dark: '#732a7a', idName: 'TxnID', ph: 'যেমন: 1234567890' }
+            };
+            let currentPm = 'bkash';
+            const gatewayNumbers = {};
+            function applyPmTheme(k, num) {
+                const m = PM[k], r = document.documentElement.style;
+                r.setProperty('--pm', m.color); r.setProperty('--pm-soft', m.soft); r.setProperty('--pm-light', m.light); r.setProperty('--pm-dark', m.dark);
+                const img = document.getElementById('pm-brand-img'), nm = document.getElementById('pm-brand-name');
+                if (k === 'bkash') { img.style.display = ''; nm.style.display = 'none'; } else { img.style.display = 'none'; nm.style.display = ''; nm.textContent = m.label; }
+                document.getElementById('pm-acct-label').innerText = `আপনার ${m.bn} অ্যাকাউন্ট নম্বর`;
+                document.getElementById('pm-trx-label').innerText = `Send Money শেষে পাওয়া ট্রানজেকশন আইডি (${m.idName}) লিখুন`;
+                document.getElementById('payment-trx-id').placeholder = m.ph;
+                if (num) document.getElementById('bkash-admin-number').innerText = num;
+            }
+            async function loadPaymentGateways() { try { const snap = await db.collection('payment_gateways').where('status','==',true).get(); availableGateways = snap.docs.map(d=>({id:d.id, ...d.data()})); Object.keys(PM).forEach(k => { const g = availableGateways.find(g => { const n = String(g.name || '').toLowerCase(); return n.includes(k) || n.includes(PM[k].bn); }); if (g && g.accountNumber) gatewayNumbers[k] = g.accountNumber; }); } catch(e){} }
             
             document.querySelectorAll('input[name="payment_method"]').forEach(r => r.addEventListener('change', function() { document.querySelectorAll('.payment-method-label').forEach(l => l.classList.remove('active')); this.closest('.payment-method-label').classList.add('active'); }));
             
@@ -5396,7 +5425,10 @@ body:not(.in-dashboard){padding-bottom:0!important}
 
             document.getElementById('checkout-pay-btn').addEventListener('click', () => { 
                 const sm = document.querySelector('input[name="payment_method"]:checked').value; 
-                if (sm === 'bkash') { 
+                if (PM[sm]) { 
+                    const pmNum = gatewayNumbers[sm] || (sm === 'bkash' ? document.getElementById('bkash-admin-number').innerText : '');
+                    if (!pmNum) { showToast(`${PM[sm].bn} পেমেন্ট এখন চালু নেই, অন্য মাধ্যম সিলেক্ট করুন।`, 'info'); return; }
+                    currentPm = sm; applyPmTheme(sm, pmNum);
                     const ri = "Inv No: DA-" + Math.floor(10000000 + Math.random() * 90000000); 
                     const fp = window.checkoutState.finalPrice.toString(); 
                     document.getElementById('bkash-invoice-no').innerText = ri; 
@@ -5414,7 +5446,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     document.getElementById('bkash-step-2').classList.add('hidden'); 
                     document.getElementById('checkout-modal').classList.add('hidden'); 
                     document.getElementById('payment-modal').classList.remove('hidden'); 
-                } else showToast("এই মাধ্যমটি সাময়িকভাবে বন্ধ আছে, অনুগ্রহ করে বিকাশ সিলেক্ট করুন।", "info"); 
+                } else showToast("কার্ড পেমেন্ট এখনো চালু হয়নি, অনুগ্রহ করে বিকাশ, নগদ বা রকেট সিলেক্ট করুন।", "info"); 
             });
 
             document.getElementById('bkash-phone-input').addEventListener('input', function() { 
@@ -5488,6 +5520,13 @@ body:not(.in-dashboard){padding-bottom:0!important}
                     }
                     const td = ts.docs[0];
                     const tv = td.data();
+                    const tm = tv.method || 'bkash';
+                    if (tm !== currentPm) {
+                        showToast(`এই ট্রানজেকশন আইডি ${(PM[tm] || {bn: tm}).bn}-এর, আপনি ${PM[currentPm].bn} সিলেক্ট করেছেন।`, 'error');
+                        document.getElementById('payment-submit-btn').disabled = false;
+                        document.getElementById('payment-submit-btn').innerText = 'পেমেন্ট যাচাই করুন';
+                        return;
+                    }
                     if (tv.isUsed === true) {
                         showToast('This TrxID has already been used!', 'error');
                         document.getElementById('payment-submit-btn').disabled = false;
@@ -5502,7 +5541,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         return;
                     }
                     await db.collection('automated_bkash_trx').doc(td.id).update({ isUsed: true, usedBy: u.uid, usedFor: cn, usedAt: firebase.firestore.FieldValue.serverTimestamp() });
-                    await db.collection('payments').add({ userId: u.uid, userEmail: u.email, itemName: cn, amount: am, paymentMethod: 'bKash', senderNumber: sn, transactionId: t, status: 'approved', timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+                    await db.collection('payments').add({ userId: u.uid, userEmail: u.email, itemName: cn, amount: am, paymentMethod: PM[currentPm].label, senderNumber: sn, transactionId: t, status: 'approved', timestamp: firebase.firestore.FieldValue.serverTimestamp() });
                     
                     const cs = await db.collection('courses').where('name', '==', cn).get();
                     let img = '', cat = '', batch = '1';
