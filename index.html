@@ -1418,7 +1418,7 @@
             background: rgba(225, 18, 25, 0.08);
             box-shadow: 0 0 15px rgba(225, 18, 25, 0.2);
         }
-        .pm-left { display: flex; align-items: center; gap: 12px; font-weight: 700; color: #fff; }
+        .pm-left { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--text-pure); }
         .pm-left input { accent-color: var(--water-cyan); width: 18px; height: 18px; }
         .pm-right img { height: 28px; }
 
@@ -5376,8 +5376,8 @@ body:not(.in-dashboard){padding-bottom:0!important}
             // Checkout & Bkash Automation
             const PM = {
                 bkash:  { label: 'bKash',  bn: 'বিকাশ', color: '#e2136e', soft: '#f1a9c8', light: '#fde7f0', dark: '#cc0f60', idName: 'TrxID', ph: 'যেমন: 9A7B6C5D4E' },
-                nagad:  { label: 'Nagad',  bn: 'নগদ',   color: '#f26b21', soft: '#f9c6a6', light: '#fdeadd', dark: '#d9560f', idName: 'TxnID', ph: 'যেমন: 72D8A9B1' },
-                rocket: { label: 'Rocket', bn: 'রকেট',  color: '#8c3494', soft: '#d3aed7', light: '#f1e4f3', dark: '#732a7a', idName: 'TxnID', ph: 'যেমন: 1234567890' }
+                nagad:  { label: 'Nagad',  bn: 'নগদ',   color: '#f26b21', soft: '#f9c6a6', light: '#fdeadd', dark: '#d9560f', idName: 'TxnID', ph: 'যেমন: 72D8A9B1', num: '01703743441' },
+                rocket: { label: 'Rocket', bn: 'রকেট',  color: '#8c3494', soft: '#d3aed7', light: '#f1e4f3', dark: '#732a7a', idName: 'TxnID', ph: 'যেমন: 1234567890', num: '01701126965' }
             };
             let currentPm = 'bkash';
             const gatewayNumbers = {};
@@ -5426,7 +5426,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
             document.getElementById('checkout-pay-btn').addEventListener('click', () => { 
                 const sm = document.querySelector('input[name="payment_method"]:checked').value; 
                 if (PM[sm]) { 
-                    const pmNum = gatewayNumbers[sm] || (sm === 'bkash' ? document.getElementById('bkash-admin-number').innerText : '');
+                    const pmNum = gatewayNumbers[sm] || PM[sm].num || (sm === 'bkash' ? document.getElementById('bkash-admin-number').innerText : '');
                     if (!pmNum) { showToast(`${PM[sm].bn} পেমেন্ট এখন চালু নেই, অন্য মাধ্যম সিলেক্ট করুন।`, 'info'); return; }
                     currentPm = sm; applyPmTheme(sm, pmNum);
                     const ri = "Inv No: DA-" + Math.floor(10000000 + Math.random() * 90000000); 
