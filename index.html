@@ -2812,13 +2812,16 @@ body:not(.in-dashboard){padding-bottom:0!important}
 @media (max-width:700px){.hero-content .hero-art{width:138%;top:37%;opacity:.4}}
 
 /* Android app download */
-.app-dl{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:32px;padding:24px;border-radius:var(--radius-lg);background:#fff;color:#334155;border:2px solid #E11219;text-align:left}
-.app-dl h2{margin:0 0 6px;font-size:1.3rem;color:#111}
-.app-dl p{margin:0 0 10px;color:#334155}
-.app-dl ol{margin:0;padding-left:20px;list-style:decimal;font-size:.92rem;line-height:1.8}
-.app-dl li{list-style:decimal;color:#334155}
-.app-dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;background:#E11219;color:#fff!important;font-weight:700}
-@media(max-width:600px){.app-dl-btn{width:100%}}
+.app-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:28px 0 8px;padding:20px 24px;border:1px solid var(--navy-border);border-left:5px solid #E11219;border-radius:var(--radius-lg);background:var(--navy-card)}
+.app-bar b{display:block;font-size:1.15rem;color:var(--text-heading)}
+.app-bar small{color:var(--text-body);font-size:.9rem}
+.app-badge{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;border-radius:12px;background:#0A0A0A;border:1px solid #E11219;color:#fff!important;text-align:left;line-height:1.3}
+.app-badge .material-symbols-outlined{font-size:34px;color:#3DDC84}
+.app-badge span span{display:block;font-size:.75rem}
+.app-badge strong{font-size:1.1rem}
+.app-badge:hover{background:#E11219}
+.app-badge:hover .material-symbols-outlined{color:#fff}
+@media(max-width:600px){.app-bar{justify-content:center;text-align:center}.app-badge{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -3323,7 +3326,6 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         <div class="hero-buttons">
                             <a href="#courses" class="btn btn-gradient internal-link-btn">কোর্সগুলো দেখুন</a>
                             <a href="#contact-us" class="btn btn-outline internal-link-btn">ভর্তি হতে চাই</a>
-                            <a href="/app/dreams-academy.apk" download class="btn btn-outline app-apk-link">অ্যাপ ডাউনলোড</a>
                     </div>
                         <div class="hero-art" aria-hidden="true">
 <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -3391,25 +3393,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         <img decoding="async" fetchpriority="high" id="hero-image" src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy Student Learning Skills - ড্রিমস একাডেমি শিক্ষার্থী">
                     </div>
                 </div>
-                <!-- ===== Android App Download ===== -->
-                <div class="container">
-                    <div class="app-dl" id="app-download">
-                        <div>
-                            <h2>Dreams Academy অ্যান্ড্রয়েড অ্যাপ</h2>
-                            <p>মোবাইল থেকেই ক্লাস ও কোর্সে ঢুকুন।</p>
-                            <ol>
-                                <li>"অ্যাপ ডাউনলোড করুন" বাটনে চাপ দিন।</li>
-                                <li>ডাউনলোড হওয়া ফাইলটি খুলুন।</li>
-                                <li>অনুমতি চাইলে ব্রাউজারের জন্য "Allow from this source" চালু করুন।</li>
-                                <li>"Install" চাপুন। ইনস্টল শেষে অনুমতিটি বন্ধ করে দিতে পারেন।</li>
-                            </ol>
-                        </div>
-                        <a href="/app/dreams-academy.apk" download class="app-dl-btn app-apk-link">
-                            <span class="material-symbols-outlined">android</span> অ্যাপ ডাউনলোড করুন
-                        </a>
-                    </div>
-                </div>
-            </section>
+</section>
 
             <!-- 3D Liquid HUD Stats -->
             <section class="stats-section page-section" id="stats">
@@ -3893,7 +3877,6 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 <div class="footer-col">
                     <h4>দ্রুত লিংক</h4>
                     <ul>
-                        <li><a href="/app/dreams-academy.apk" download class="app-apk-link">অ্যান্ড্রয়েড অ্যাপ</a></li>
                         <li><a href="#courses" class="internal-link-btn">সব কোর্স</a></li>
                         <li><a href="#about" class="internal-link-btn">আমাদের সম্পর্কে</a></li>
                         <li><a href="#video-reviews" class="internal-link-btn">শিক্ষার্থীদের সাফল্য</a></li>
@@ -3919,6 +3902,15 @@ body:not(.in-dashboard){padding-bottom:0!important}
             <div class="copyright"><p>© 2024 - 2026 Dreams Academy (ড্রিমস একাডেমি). All Rights Reserved.</p></div>
         </div>
         <button id="scrollTopBtn" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+        <div class="container">
+            <div class="app-bar" id="app-download">
+                <div><b>Dreams Academy অ্যাপ</b><small>অ্যান্ড্রয়েড ফোনে ইনস্টল করুন</small></div>
+                <a href="https://github.com/shafiqul22222/dream-s-Acamedy/raw/main/DreamsAcademy.apk" class="app-badge app-apk-link">
+                    <span class="material-symbols-outlined" aria-hidden="true">android</span>
+                    <span><span>ডাউনলোড করুন</span><strong>Android অ্যাপ</strong></span>
+                </a>
+            </div>
+        </div>
     </footer>
 
     <!-- Floating WhatsApp Agent -->
@@ -6129,7 +6121,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
 <script>
 /* অ্যাপের ডাউনলোড লিংক বদলাতে শুধু এই একটি লাইন পরিবর্তন করুন */
 var APP_APK_URL = "https://github.com/shafiqul22222/dream-s-Acamedy/raw/main/DreamsAcademy.apk";
-document.querySelectorAll(".app-apk-link").forEach(function (a) { a.href = https://github.com/shafiqul22222/dream-s-Acamedy/raw/main/DreamsAcademy.apk; });
+document.querySelectorAll(".app-apk-link").forEach(function (a) { a.href = APP_APK_URL; });
 </script>
 </body>
 </html>
