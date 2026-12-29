@@ -5566,7 +5566,8 @@ if (targetPageId === 'support-page' && window.dxSupport) window.dxSupport();
                 document.getElementById('payment-submit-btn').disabled = true;
                 document.getElementById('payment-submit-btn').innerText = 'VERIFYING...';
                 try {
-                    const ts = await db.collection('automated_bkash_trx').where('trxId', '==', t).get();
+                    const ref = await db.collection('automated_bkash_trx').doc(t.replace(/\//g, '')).get();
+                    const ts = { empty: !ref.exists, docs: [ref] };
                     if (ts.empty) {
                         document.getElementById('payment-submit-btn').disabled = false;
                         document.getElementById('payment-submit-btn').innerText = 'পেমেন্ট যাচাই করুন';
@@ -6156,7 +6157,7 @@ document.querySelectorAll(".app-apk-link").forEach(function (a) { a.href = APP_A
 </script>
 <script>
 (function () {
-var SMS_API = 'https://YOUR-WORKER.workers.dev';
+var SMS_API = 'https://sms-api.arafatislamshofiqul.workers.dev';
 var $ = function (i) { return document.getElementById('nv-' + i); }, E = escHtml;
 var services = [], deps = [], orders = [], tab = 'all', shown = 0, loaded = false, seq = 0;
 var page = function () { return document.getElementById('number-verify-page'); };
