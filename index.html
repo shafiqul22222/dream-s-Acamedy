@@ -3825,21 +3825,30 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         </div>
                     <div class="dashboard-page hidden" id="number-verify-page">
 <style>
-#number-verify-page .dx-panel{margin-bottom:18px}
-#number-verify-page .nv-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-#number-verify-page :is(input,select,button){padding:11px 12px;border-radius:8px;border:1px solid var(--navy-border);background:var(--navy-card);color:var(--text-pure);font:inherit;min-width:0}
-#number-verify-page button{background:#E11219;color:#fff;cursor:pointer}
-#number-verify-page button:disabled{opacity:.5;cursor:default}
-#number-verify-page .nv-order{border-top:1px solid var(--navy-border);padding:12px 0;overflow-wrap:anywhere}
-#number-verify-page .nv-big{font-size:1.4rem;font-weight:700;color:var(--text-pure)}
+#number-verify-page{--g:#1e3b2f}
+#number-verify-page .dx-panel{margin-bottom:16px;padding:18px}
+#number-verify-page :is(input,select,button){padding:11px 14px;border-radius:10px;border:1px solid var(--navy-border);background:var(--navy-card);color:var(--text-pure);font:inherit;min-width:0}
+#number-verify-page button{cursor:pointer;font-weight:600}
+#number-verify-page .go{background:#15803d;color:#fff}
+#number-verify-page button.on{background:var(--g);color:#fff}
+.nv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nv-row>*{flex:1 1 130px}
+.nv-hero{background:var(--g);color:#fff;border-radius:14px;padding:22px;margin-bottom:16px}
+.nv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
+.nv-item{border-top:1px solid var(--navy-border);padding:12px 0;overflow-wrap:anywhere}
+.nv-card{border:1px solid #16a34a;border-radius:12px;padding:12px;margin-bottom:12px;overflow-wrap:anywhere}
+.nv-big{font-size:1.4rem;font-weight:800;color:var(--text-pure);margin:8px 0}
+#nv-donut{width:110px;height:110px;flex:0 0 110px;border-radius:50%;-webkit-mask:radial-gradient(transparent 36px,#000 37px);mask:radial-gradient(transparent 36px,#000 37px)}
 </style>
-<section class="dx-panel"><div class="dx-head"><h3><span class="material-symbols-outlined">account_balance_wallet</span> ব্যালেন্স: <span id="nv-bal">৳…</span></h3></div>
-<p>বিকাশ, নগদ বা রকেটে <b id="nv-num"></b> নাম্বারে Send Money করে TrxID দিন।</p>
-<div class="nv-row"><select id="nv-method"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option><option value="rocket">রকেট</option></select><input id="nv-trx" placeholder="TrxID"><button type="button" id="nv-add">টাকা অ্যাড করুন</button></div></section>
-<section class="dx-panel"><div class="dx-head"><h3><span class="material-symbols-outlined">sms</span> নাম্বার কিনুন</h3></div>
-<div class="nv-row"><select id="nv-country" aria-label="দেশ"></select><input id="nv-service" list="nv-services" placeholder="সাইট লিখুন (যেমন Telegram)"><datalist id="nv-services"></datalist><button type="button" id="nv-buy" disabled>সাইট বাছাই করুন</button></div>
-<p>কোড না এলে টাকা ব্যালেন্সে ফেরত আসবে। প্রতারণা বা অন্যের পরিচয়ে অ্যাকাউন্ট খোলার কাজে ব্যবহার করা যাবে না।</p></section>
-<section class="dx-panel"><div class="dx-head"><h3><span class="material-symbols-outlined">history</span> আমার নাম্বার</h3></div><div id="nv-orders"></div></section>
+<div class="nv-hero"><div>Wallet Balance</div><div style="font-size:2rem;font-weight:800" id="nv-bal">৳…</div>
+<div class="nv-row"><input id="nv-amount" type="number" min="10" placeholder="টাকার পরিমাণ" aria-label="টাকার পরিমাণ"><select id="nv-method" aria-label="পেমেন্ট মাধ্যম"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option><option value="rocket">রকেট</option></select><button type="button" id="nv-add">+ Add Balance</button></div></div>
+<div class="dx-panel" style="border-color:#f59e0b"><b>একাধিক নাম্বার কিনবেন?</b> আগে পর্যাপ্ত ব্যালেন্স রাখুন। একসাথে সর্বোচ্চ ৫টি নাম্বার চালু রাখা যাবে। প্রতারণার কাজে ব্যবহার নিষেধ।</div>
+<div class="nv-cols">
+<section class="dx-panel"><div class="nv-row"><label>Country<br><select id="nv-country" style="width:100%"></select></label><label>Service<br><input id="nv-service" list="nv-services" placeholder="সাইট লিখুন" style="width:100%"><datalist id="nv-services"></datalist></label><label>Area Code (ঐচ্ছিক)<br><input id="nv-area" inputmode="numeric" maxlength="3" placeholder="যেমন 212" style="width:100%"></label></div>
+<div id="nv-option" style="padding:24px 0;text-align:center">দেশ ও সার্ভিস বাছাই করলে অপশন এখানে দেখাবে।</div><small>কেনার পরেই নাম্বার দেখা যাবে। অপশনে চাপ দিলে ওয়ালেট থেকে টাকা কেটে কেনা হবে।</small></section>
+<section class="dx-panel"><h3>Your verifications</h3><div id="nv-orders"></div></section></div>
+<div class="nv-cols">
+<section class="dx-panel"><h3>Deposit requests</h3><div class="nv-row" id="nv-tabs"></div><div id="nv-deps"></div></section>
+<section class="dx-panel"><h3>Wallet</h3><div class="nv-row"><div id="nv-donut"></div><div id="nv-legend"></div></div></section></div>
 </div>
 </main>
                 </div>
@@ -5553,6 +5562,7 @@ if (targetPageId === 'support-page' && window.dxSupport) window.dxSupport();
                 const am = parseFloat(document.getElementById('payment-amount').value);
                 const cn = document.getElementById('payment-course-name').value;
                 if(!u || !t || !sn) return;
+                if (cn === 'Wallet Balance') { window.dxSmsDeposit(t, currentPm, sn, am); return; }
                 document.getElementById('payment-submit-btn').disabled = true;
                 document.getElementById('payment-submit-btn').innerText = 'VERIFYING...';
                 try {
@@ -6147,61 +6157,103 @@ document.querySelectorAll(".app-apk-link").forEach(function (a) { a.href = APP_A
 <script>
 (function () {
 var SMS_API = 'https://YOUR-WORKER.workers.dev';
-var $ = function (i) { return document.getElementById('nv-' + i); };
-var services = [], shown = 0, loaded = false, seq = 0;
+var $ = function (i) { return document.getElementById('nv-' + i); }, E = escHtml;
+var services = [], deps = [], orders = [], tab = 'all', shown = 0, loaded = false, seq = 0;
+var page = function () { return document.getElementById('number-verify-page'); };
 async function api(path, body) {
   var token = await auth.currentUser.getIdToken();
   var r = await fetch(SMS_API + '/' + path, { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(body || {}) });
   var d = await r.json(); if (!r.ok) throw new Error(d.error); return d;
 }
-var fail = function (e) { showToast(escHtml(e.message), 'error'); };
-var label = { buying: 'কেনা হচ্ছে', pending: 'কোডের অপেক্ষায়', done: 'কোড এসেছে', refunded: 'টাকা ফেরত', review: 'যাচাই চলছে' };
+var fail = function (e) { showToast(E(e.message), 'error'); };
+var label = { buying: 'কেনা হচ্ছে', pending: 'কোডের অপেক্ষায়', done: 'Code received', refunded: 'টাকা ফেরত', review: 'যাচাই চলছে' };
+var btn = function (act, id, text, cls) { return '<button type="button" class="' + (cls || '') + '" data-' + act + '="' + E(id) + '">' + text + '</button>'; };
+function drawDeps() {
+  $('tabs').innerHTML = ['all', 'pending', 'approved', 'rejected'].map(function (t) {
+    var n = deps.filter(function (d) { return t === 'all' || d.status === t; }).length;
+    return btn('tab', t, t[0].toUpperCase() + t.slice(1) + ' (' + n + ')', t === tab ? 'on' : '');
+  }).join('');
+  $('deps').innerHTML = deps.filter(function (d) { return tab === 'all' || d.status === tab; }).map(function (d) {
+    return '<div class="nv-item"><b>৳' + d.amount + ' deposit, ' + E(d.method) + '</b> <span style="float:right">' + E(d.status) + '</span><br><small>TrxID ' + E(d.trx) + ', From ***' + E(d.from || '') + ', ' + new Date(d.at).toLocaleString() + (d.note ? '<br>' + E(d.note) : '') + '</small></div>';
+  }).join('') || '<p class="dx-empty">কোনো ডিপোজিট নেই।</p>';
+}
+function drawOrders() {
+  $('orders').innerHTML = orders.map(function (o) {
+    var h = '<div class="nv-card"><b>' + E(o.service) + '</b> <span style="float:right">' + label[o.status] + '</span><br><small>৳' + o.price + '</small>';
+    if (o.number) h += '<div class="nv-big">+' + E(o.number.replace('+', '')) + ' ' + btn('copy', o.number, 'Copy') + '</div>';
+    if (o.code) h += '<div class="nv-big">' + E(o.code) + '</div>';
+    h += '<div class="nv-row">';
+    if (o.code) h += btn('copy', o.code, 'Copy code', 'go') + btn('full', o.id, 'Full SMS');
+    if (o.status === 'done' && !o.resent) h += btn('resend', o.id, 'Resend');
+    if (o.status === 'done' || o.status === 'refunded') h += btn('archive', o.id, 'Archive');
+    if (o.status === 'pending' && !o.code) h += btn('cancel', o.id, 'বাতিল করুন');
+    return h + '</div><div hidden id="nv-sms-' + E(o.id) + '">' + E(o.sms || '') + '</div></div>';
+  }).join('') || '<p class="dx-empty">এখনো কোনো নাম্বার কেনেননি।</p>';
+}
 async function refresh() {
   clearTimeout(window.dxSmsTimer);
-  if (!auth.currentUser || document.getElementById('number-verify-page').classList.contains('hidden')) return;
+  if (!auth.currentUser || page().classList.contains('hidden')) return;
   try {
-    var d = await api('me');
-    $('bal').textContent = '৳' + d.balance;
-    $('orders').innerHTML = d.orders.map(function (o) {
-      return '<div class="nv-order">' + escHtml(o.service) + ' | ৳' + o.price + ' | ' + label[o.status] +
-        (o.number ? '<div class="nv-big">+' + escHtml(o.number.replace('+', '')) + ' <button type="button" data-copy="' + escHtml(o.number) + '">কপি</button></div>' : '') +
-        (o.code ? '<div class="nv-big">কোড: ' + escHtml(o.code) + ' <button type="button" data-copy="' + escHtml(o.code) + '">কপি</button></div><div>' + escHtml(o.sms) + '</div>' : '') +
-        (o.status === 'pending' ? '<button type="button" data-cancel="' + escHtml(o.id) + '">বাতিল করুন</button>' : '') + '</div>';
-    }).join('') || '<p class="dx-empty">এখনো কোনো নাম্বার কেনেননি।</p>';
-    if (d.orders.some(function (o) { return o.status === 'pending'; })) window.dxSmsTimer = setTimeout(refresh, 6000);
+    var d = await api('me'), s = d.stats, total = s.debit + s.credit + s.refund || 1;
+    deps = d.deposits; orders = d.orders; $('bal').textContent = '৳' + d.balance; drawDeps(); drawOrders();
+    var a = s.debit / total * 100, b = a + s.credit / total * 100;
+    $('donut').style.background = 'conic-gradient(#dc2626 ' + a + '%, #0f766e 0 ' + b + '%, #2563eb 0)';
+    $('legend').innerHTML = [['#dc2626', 'Debit', s.debit], ['#0f766e', 'Credit', s.credit], ['#2563eb', 'Refund', s.refund]].map(function (x) { return '<div><span style="color:' + x[0] + '">■</span> ' + x[1] + ': ৳' + x[2] + '</div>'; }).join('');
+    if (orders.some(function (o) { return o.status === 'pending'; }) || deps.some(function (x) { return x.status === 'pending'; })) window.dxSmsTimer = setTimeout(refresh, 7000);
   } catch (e) { fail(e); }
 }
+var picked = function () { return services.find(function (x) { return x.name === $('service').value; }); };
 async function price() {
-  var s = services.find(function (x) { return x.name === $('service').value; }), n = ++seq;
-  $('buy').disabled = true; $('buy').textContent = 'সাইট বাছাই করুন';
-  if (!s) return;
-  $('buy').textContent = 'দাম দেখা হচ্ছে…';
-  try { var d = await api('price', { country: $('country').value, service: s.id }); if (n !== seq) return; shown = d.bdt; $('buy').textContent = '৳' + shown + ' দিয়ে কিনুন'; $('buy').disabled = false; }
-  catch (e) { if (n === seq) { $('buy').textContent = 'পাওয়া যাচ্ছে না'; fail(e); } }
+  var s = picked(), n = ++seq;
+  if (!s) { $('option').textContent = 'দেশ ও সার্ভিস বাছাই করলে অপশন এখানে দেখাবে।'; return; }
+  $('option').textContent = 'দাম দেখা হচ্ছে…';
+  try {
+    var d = await api('price', { country: $('country').value, service: s.id, area: $('area').value });
+    if (n !== seq) return; shown = d.bdt;
+    $('option').innerHTML = '<button type="button" class="go" style="width:100%">' + E(s.name) + ': ৳' + d.bdt + (d.rate ? ' (সফলতার হার ' + d.rate + '%)' : '') + ' দিয়ে কিনুন</button>';
+  } catch (e) { if (n === seq) $('option').textContent = e.message; }
 }
+async function run(b, fn) { b.disabled = true; try { await fn(); } catch (e) { fail(e); } b.disabled = false; refresh(); }
 window.dxSms = async function () {
-  $('num').textContent = document.getElementById('bkash-admin-number').textContent;
   setTimeout(refresh, 0);
   if (loaded) return; loaded = true;
   try {
     var d = await api('catalog'); services = d.services;
-    $('services').innerHTML = services.map(function (x) { return '<option value="' + escHtml(x.name) + '">'; }).join('');
-    $('country').innerHTML = d.countries.map(function (x) { return '<option value="' + x.id + '">' + escHtml(x.name) + '</option>'; }).join('');
+    $('services').innerHTML = services.map(function (x) { return '<option value="' + E(x.name) + '">'; }).join('');
+    $('country').innerHTML = d.countries.map(function (x) { return '<option value="' + E(x.id) + '">' + E(x.name) + '</option>'; }).join('');
     var us = d.countries.find(function (x) { return x.name === 'United States'; }); if (us) $('country').value = us.id;
   } catch (e) { loaded = false; fail(e); }
 };
-$('service').addEventListener('change', price);
-$('country').addEventListener('change', price);
-async function run(btn, fn) { btn.disabled = true; try { await fn(); } catch (e) { fail(e); } btn.disabled = false; refresh(); }
-$('add').addEventListener('click', function () { run(this, async function () { var d = await api('deposit', { method: $('method').value, trxId: $('trx').value }); $('trx').value = ''; showToast('৳' + d.added + ' যোগ হয়েছে', 'success'); }); });
-$('buy').addEventListener('click', function () { var s = services.find(function (x) { return x.name === $('service').value; }); if (s) run(this, async function () { await api('buy', { country: $('country').value, service: s.id, serviceName: s.name, shown: shown }); showToast('নাম্বার কেনা হয়েছে', 'success'); }); });
-$('orders').addEventListener('click', function (e) {
-  var c = e.target.closest('[data-copy]'), x = e.target.closest('[data-cancel]');
-  if (c) navigator.clipboard.writeText(c.dataset.copy).then(function () { showToast('কপি হয়েছে', 'success'); });
-  if (x) run(x, function () { return api('cancel', { id: x.dataset.cancel }); });
+// Uses the site's own bKash / Nagad / Rocket popup
+$('add').addEventListener('click', function () {
+  var amt = Number($('amount').value);
+  if (!(amt >= 10)) return showToast('কমপক্ষে ৳১০ লিখুন', 'info');
+  window.checkoutState = { courseName: 'Wallet Balance', originalPrice: amt, finalPrice: amt, discount: 0 };
+  document.querySelector('input[name="payment_method"][value="' + $('method').value + '"]').checked = true;
+  document.getElementById('checkout-pay-btn').click();
 });
-if (auth.currentUser) refresh();
-auth.onAuthStateChanged(function (u) { if (u && !document.getElementById('number-verify-page').classList.contains('hidden')) window.dxSms(); else { clearTimeout(window.dxSmsTimer); $('orders').innerHTML = ''; } });
+window.dxSmsDeposit = async function (trx, method, from, amount) {
+  var b = document.getElementById('payment-submit-btn'), text = b.innerText; b.disabled = true;
+  try {
+    var d = await api('deposit', { trxId: trx, method: method, from: from, amount: amount });
+    document.getElementById('payment-modal').classList.add('hidden');
+    showToast(d.status === 'approved' ? 'ব্যালেন্স যোগ হয়েছে' : d.status === 'pending' ? 'যাচাই চলছে, নিজে থেকেই যোগ হবে' : 'ডিপোজিট বাতিল হয়েছে', d.status === 'rejected' ? 'error' : 'success');
+  } catch (e) { fail(e); }
+  b.disabled = false; b.innerText = text; refresh();
+};
+['country', 'service', 'area'].forEach(function (i) { $(i).addEventListener('change', price); });
+$('option').addEventListener('click', function (e) {
+  var b = e.target.closest('button'), s = picked();
+  if (b && s) run(b, async function () { await api('buy', { country: $('country').value, service: s.id, serviceName: s.name, area: $('area').value, shown: shown }); showToast('নাম্বার কেনা হয়েছে', 'success'); });
+});
+page().addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.tab) { tab = d.tab; drawDeps(); }
+  if (d.copy) navigator.clipboard.writeText(d.copy).then(function () { showToast('কপি হয়েছে', 'success'); });
+  if (d.full) { var x = $('sms-' + d.full); x.hidden = !x.hidden; clearTimeout(window.dxSmsTimer); }
+  ['cancel', 'resend', 'archive'].forEach(function (a) { if (d[a]) run(b, function () { return api(a, { id: d[a] }); }); });
+});
+auth.onAuthStateChanged(function (u) { if (u && !page().classList.contains('hidden')) window.dxSms(); else { clearTimeout(window.dxSmsTimer); deps = []; orders = []; ['orders', 'deps', 'legend'].forEach(function (i) { $(i).innerHTML = ''; }); $('bal').textContent = '৳…'; } });
 })();
 </script>
 </body>
