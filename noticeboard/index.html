@@ -2809,6 +2809,18 @@ body:not(.in-dashboard){padding-bottom:0!important}
 .hero-content p{text-shadow:0 1px 14px rgba(0,0,0,.8)}
 @media (max-width:700px){.hero-content .hero-art{width:210%;top:40%;opacity:.38}}
 @media (max-width:700px){.hero-content .hero-art{width:138%;top:37%;opacity:.4}}
+
+/* Android app download */
+.app-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:28px 0 8px;padding:20px 24px;border:1px solid var(--navy-border);border-left:5px solid #E11219;border-radius:var(--radius-lg);background:var(--navy-card)}
+.app-bar b{display:block;font-size:1.15rem;color:var(--text-heading)}
+.app-bar small{color:var(--text-body);font-size:.9rem}
+.app-badge{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;border-radius:12px;background:#0A0A0A;border:1px solid #E11219;color:#fff!important;text-align:left;line-height:1.3}
+.app-badge .material-symbols-outlined{font-size:34px;color:#3DDC84}
+.app-badge span span{display:block;font-size:.75rem}
+.app-badge strong{font-size:1.1rem}
+.app-badge:hover{background:#E11219}
+.app-badge:hover .material-symbols-outlined{color:#fff}
+@media(max-width:600px){.app-bar{justify-content:center;text-align:center}.app-badge{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -3313,7 +3325,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         <div class="hero-buttons">
                             <a href="#courses" class="btn btn-gradient internal-link-btn">কোর্সগুলো দেখুন</a>
                             <a href="#contact-us" class="btn btn-outline internal-link-btn">ভর্তি হতে চাই</a>
-                        </div>
+                    </div>
                         <div class="hero-art" aria-hidden="true">
 <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img">
 <defs>
@@ -3380,7 +3392,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         <img decoding="async" fetchpriority="high" id="hero-image" src="https://i.postimg.cc/0Nyd3wCr/photo-6127637989216161105-y-removebg-preview.png" alt="Dreams Academy Student Learning Skills - ড্রিমস একাডেমি শিক্ষার্থী">
                     </div>
                 </div>
-            </section>
+</section>
 
             <!-- 3D Liquid HUD Stats -->
             <section class="stats-section page-section" id="stats">
@@ -3571,7 +3583,8 @@ body:not(.in-dashboard){padding-bottom:0!important}
                                 <li data-page="my-services-page"><a href="#my-services-page"><span class="material-symbols-outlined">design_services</span> My Services</a></li>
                                 <li data-page="my-ip-page"><a href="#my-ip-page"><span class="material-symbols-outlined">lan</span> My IP</a></li>
                                 <li data-page="ssn-generate-page"><a href="#ssn-generate-page"><span class="material-symbols-outlined">badge</span> SSN Generator</a></li>
-                                <li data-page="ssn-list-page"><a href="#ssn-list-page"><span class="material-symbols-outlined">list_alt</span> Saved SSN List</a></li>
+                                <li data-page="number-verify-page"><a href="#number-verify-page"><span class="material-symbols-outlined">sms</span> Number Verification</a></li>
+<li data-page="ssn-list-page"><a href="#ssn-list-page"><span class="material-symbols-outlined">list_alt</span> Saved SSN List</a></li>
                             </ul>
                         </nav>
                         <div class="dx-promo"><p>Learn Today</p><strong>Build Your Tomorrow</strong><em>Dream's Academy</em></div>
@@ -3809,7 +3822,34 @@ body:not(.in-dashboard){padding-bottom:0!important}
                                 </div>
                             </div>
                         </div>
-                    </main>
+                    <div class="dashboard-page hidden" id="number-verify-page">
+<style>
+#number-verify-page{--g:#1e3b2f}
+#number-verify-page .dx-panel{margin-bottom:16px;padding:18px}
+#number-verify-page :is(input,select,button){padding:11px 14px;border-radius:10px;border:1px solid var(--navy-border);background:var(--navy-card);color:var(--text-pure);font:inherit;min-width:0}
+#number-verify-page button{cursor:pointer;font-weight:600}
+#number-verify-page .go{background:#15803d;color:#fff}
+#number-verify-page button.on{background:var(--g);color:#fff}
+.nv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nv-row>*{flex:1 1 130px}
+.nv-hero{background:var(--g);color:#fff;border-radius:14px;padding:22px;margin-bottom:16px}
+.nv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
+.nv-item{border-top:1px solid var(--navy-border);padding:12px 0;overflow-wrap:anywhere}
+.nv-card{border:1px solid #16a34a;border-radius:12px;padding:12px;margin-bottom:12px;overflow-wrap:anywhere}
+.nv-big{font-size:1.4rem;font-weight:800;color:var(--text-pure);margin:8px 0}
+#nv-donut{width:110px;height:110px;flex:0 0 110px;border-radius:50%;-webkit-mask:radial-gradient(transparent 36px,#000 37px);mask:radial-gradient(transparent 36px,#000 37px)}
+</style>
+<div class="nv-hero"><div>Wallet Balance</div><div style="font-size:2rem;font-weight:800" id="nv-bal">৳…</div>
+<div class="nv-row"><input id="nv-amount" type="number" min="10" placeholder="টাকার পরিমাণ" aria-label="টাকার পরিমাণ"><select id="nv-method" aria-label="পেমেন্ট মাধ্যম"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option><option value="rocket">রকেট</option></select><button type="button" id="nv-add">+ Add Balance</button></div></div>
+<div class="dx-panel" style="border-color:#f59e0b"><b>একাধিক নাম্বার কিনবেন?</b> আগে পর্যাপ্ত ব্যালেন্স রাখুন। একসাথে সর্বোচ্চ ৫টি নাম্বার চালু রাখা যাবে। প্রতারণার কাজে ব্যবহার নিষেধ।</div>
+<div class="nv-cols">
+<section class="dx-panel"><div class="nv-row"><label>Country<br><select id="nv-country" style="width:100%"></select></label><label>Service<br><input id="nv-service" list="nv-services" placeholder="সাইট লিখুন" style="width:100%"><datalist id="nv-services"></datalist></label><label>Area Code (ঐচ্ছিক)<br><input id="nv-area" inputmode="numeric" maxlength="3" placeholder="যেমন 212" style="width:100%"></label></div>
+<div id="nv-option" style="padding:24px 0;text-align:center">দেশ ও সার্ভিস বাছাই করলে অপশন এখানে দেখাবে।</div><small>কেনার পরেই নাম্বার দেখা যাবে। অপশনে চাপ দিলে ওয়ালেট থেকে টাকা কেটে কেনা হবে।</small></section>
+<section class="dx-panel"><h3>Your verifications</h3><div id="nv-orders"></div></section></div>
+<div class="nv-cols">
+<section class="dx-panel"><h3>Deposit requests</h3><div class="nv-row" id="nv-tabs"></div><div id="nv-deps"></div></section>
+<section class="dx-panel"><h3>Wallet</h3><div class="nv-row"><div id="nv-donut"></div><div id="nv-legend"></div></div></section></div>
+</div>
+</main>
                 </div>
             </section>
         </div>
@@ -3889,6 +3929,15 @@ body:not(.in-dashboard){padding-bottom:0!important}
             <div class="copyright"><p>© 2024 - 2026 Dreams Academy (ড্রিমস একাডেমি). All Rights Reserved.</p></div>
         </div>
         <button id="scrollTopBtn" aria-label="Scroll to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+        <div class="container">
+            <div class="app-bar" id="app-download">
+                <div><b>Dreams Academy অ্যাপ</b><small>অ্যান্ড্রয়েড ফোনে ইনস্টল করুন</small></div>
+                <a href="https://github.com/shafiqul22222/dream-s-Acamedy/raw/main/DreamsAcademy.apk" class="app-badge app-apk-link">
+                    <span class="material-symbols-outlined" aria-hidden="true">android</span>
+                    <span><span>ডাউনলোড করুন</span><strong>Android অ্যাপ</strong></span>
+                </a>
+            </div>
+        </div>
     </footer>
 
     <!-- Floating WhatsApp Agent -->
@@ -3914,7 +3963,8 @@ body:not(.in-dashboard){padding-bottom:0!important}
         <button type="button" data-go="my-services-page"><span class="material-symbols-outlined">design_services</span>Services</button>
         <button type="button" data-go="my-ip-page"><span class="material-symbols-outlined">lan</span>My IP</button>
         <button type="button" data-go="ssn-generate-page"><span class="material-symbols-outlined">badge</span>SSN</button>
-        <button type="button" data-go="ssn-list-page"><span class="material-symbols-outlined">list_alt</span>Saved SSN</button>
+        <button type="button" data-go="number-verify-page"><span class="material-symbols-outlined">sms</span> Number Verify</button>
+<button type="button" data-go="ssn-list-page"><span class="material-symbols-outlined">list_alt</span>Saved SSN</button>
         <button type="button" data-website="1"><span class="material-symbols-outlined">language</span>Website</button>
     </div></div></div>
     <script>
@@ -4218,7 +4268,8 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 if (targetPageId === 'progress-page' && window.dxProgressPage) window.dxProgressPage();
                 if (targetPageId === 'assignments-page' && window.dxAssignments) window.dxAssignments();
                 if (targetPageId === 'materials-page' && window.dxMaterials) window.dxMaterials();
-                if (targetPageId === 'support-page' && window.dxSupport) window.dxSupport();
+                if (targetPageId === 'number-verify-page') window.dxSms(); else clearTimeout(window.dxSmsTimer);
+if (targetPageId === 'support-page' && window.dxSupport) window.dxSupport();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
@@ -5510,6 +5561,7 @@ body:not(.in-dashboard){padding-bottom:0!important}
                 const am = parseFloat(document.getElementById('payment-amount').value);
                 const cn = document.getElementById('payment-course-name').value;
                 if(!u || !t || !sn) return;
+                if (cn === 'Wallet Balance') { window.dxSmsDeposit(t, currentPm, sn, am); return; }
                 document.getElementById('payment-submit-btn').disabled = true;
                 document.getElementById('payment-submit-btn').innerText = 'VERIFYING...';
                 try {
@@ -6094,6 +6146,113 @@ body:not(.in-dashboard){padding-bottom:0!important}
   h.querySelectorAll('.main-nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
   document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
   window.addEventListener('resize',function(){if(window.innerWidth>1024)set(false);});
+})();
+</script>
+<script>
+/* অ্যাপের ডাউনলোড লিংক বদলাতে শুধু এই একটি লাইন পরিবর্তন করুন */
+var APP_APK_URL = "https://github.com/shafiqul22222/dream-s-Acamedy/raw/main/DreamsAcademy.apk";
+document.querySelectorAll(".app-apk-link").forEach(function (a) { a.href = APP_APK_URL; });
+</script>
+<script>
+(function () {
+var SMS_API = 'https://YOUR-WORKER.workers.dev';
+var $ = function (i) { return document.getElementById('nv-' + i); }, E = escHtml;
+var services = [], deps = [], orders = [], tab = 'all', shown = 0, loaded = false, seq = 0;
+var page = function () { return document.getElementById('number-verify-page'); };
+async function api(path, body) {
+  var token = await auth.currentUser.getIdToken();
+  var r = await fetch(SMS_API + '/' + path, { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(body || {}) });
+  var d = await r.json(); if (!r.ok) throw new Error(d.error); return d;
+}
+var fail = function (e) { showToast(E(e.message), 'error'); };
+var label = { buying: 'কেনা হচ্ছে', pending: 'কোডের অপেক্ষায়', done: 'Code received', refunded: 'টাকা ফেরত', review: 'যাচাই চলছে' };
+var btn = function (act, id, text, cls) { return '<button type="button" class="' + (cls || '') + '" data-' + act + '="' + E(id) + '">' + text + '</button>'; };
+function drawDeps() {
+  $('tabs').innerHTML = ['all', 'pending', 'approved', 'rejected'].map(function (t) {
+    var n = deps.filter(function (d) { return t === 'all' || d.status === t; }).length;
+    return btn('tab', t, t[0].toUpperCase() + t.slice(1) + ' (' + n + ')', t === tab ? 'on' : '');
+  }).join('');
+  $('deps').innerHTML = deps.filter(function (d) { return tab === 'all' || d.status === tab; }).map(function (d) {
+    return '<div class="nv-item"><b>৳' + d.amount + ' deposit, ' + E(d.method) + '</b> <span style="float:right">' + E(d.status) + '</span><br><small>TrxID ' + E(d.trx) + ', From ***' + E(d.from || '') + ', ' + new Date(d.at).toLocaleString() + (d.note ? '<br>' + E(d.note) : '') + '</small></div>';
+  }).join('') || '<p class="dx-empty">কোনো ডিপোজিট নেই।</p>';
+}
+function drawOrders() {
+  $('orders').innerHTML = orders.map(function (o) {
+    var h = '<div class="nv-card"><b>' + E(o.service) + '</b> <span style="float:right">' + label[o.status] + '</span><br><small>৳' + o.price + '</small>';
+    if (o.number) h += '<div class="nv-big">+' + E(o.number.replace('+', '')) + ' ' + btn('copy', o.number, 'Copy') + '</div>';
+    if (o.code) h += '<div class="nv-big">' + E(o.code) + '</div>';
+    h += '<div class="nv-row">';
+    if (o.code) h += btn('copy', o.code, 'Copy code', 'go') + btn('full', o.id, 'Full SMS');
+    if (o.status === 'done' && !o.resent) h += btn('resend', o.id, 'Resend');
+    if (o.status === 'done' || o.status === 'refunded') h += btn('archive', o.id, 'Archive');
+    if (o.status === 'pending' && !o.code) h += btn('cancel', o.id, 'বাতিল করুন');
+    return h + '</div><div hidden id="nv-sms-' + E(o.id) + '">' + E(o.sms || '') + '</div></div>';
+  }).join('') || '<p class="dx-empty">এখনো কোনো নাম্বার কেনেননি।</p>';
+}
+async function refresh() {
+  clearTimeout(window.dxSmsTimer);
+  if (!auth.currentUser || page().classList.contains('hidden')) return;
+  try {
+    var d = await api('me'), s = d.stats, total = s.debit + s.credit + s.refund || 1;
+    deps = d.deposits; orders = d.orders; $('bal').textContent = '৳' + d.balance; drawDeps(); drawOrders();
+    var a = s.debit / total * 100, b = a + s.credit / total * 100;
+    $('donut').style.background = 'conic-gradient(#dc2626 ' + a + '%, #0f766e 0 ' + b + '%, #2563eb 0)';
+    $('legend').innerHTML = [['#dc2626', 'Debit', s.debit], ['#0f766e', 'Credit', s.credit], ['#2563eb', 'Refund', s.refund]].map(function (x) { return '<div><span style="color:' + x[0] + '">■</span> ' + x[1] + ': ৳' + x[2] + '</div>'; }).join('');
+    if (orders.some(function (o) { return o.status === 'pending'; }) || deps.some(function (x) { return x.status === 'pending'; })) window.dxSmsTimer = setTimeout(refresh, 7000);
+  } catch (e) { fail(e); }
+}
+var picked = function () { return services.find(function (x) { return x.name === $('service').value; }); };
+async function price() {
+  var s = picked(), n = ++seq;
+  if (!s) { $('option').textContent = 'দেশ ও সার্ভিস বাছাই করলে অপশন এখানে দেখাবে।'; return; }
+  $('option').textContent = 'দাম দেখা হচ্ছে…';
+  try {
+    var d = await api('price', { country: $('country').value, service: s.id, area: $('area').value });
+    if (n !== seq) return; shown = d.bdt;
+    $('option').innerHTML = '<button type="button" class="go" style="width:100%">' + E(s.name) + ': ৳' + d.bdt + (d.rate ? ' (সফলতার হার ' + d.rate + '%)' : '') + ' দিয়ে কিনুন</button>';
+  } catch (e) { if (n === seq) $('option').textContent = e.message; }
+}
+async function run(b, fn) { b.disabled = true; try { await fn(); } catch (e) { fail(e); } b.disabled = false; refresh(); }
+window.dxSms = async function () {
+  setTimeout(refresh, 0);
+  if (loaded) return; loaded = true;
+  try {
+    var d = await api('catalog'); services = d.services;
+    $('services').innerHTML = services.map(function (x) { return '<option value="' + E(x.name) + '">'; }).join('');
+    $('country').innerHTML = d.countries.map(function (x) { return '<option value="' + E(x.id) + '">' + E(x.name) + '</option>'; }).join('');
+    var us = d.countries.find(function (x) { return x.name === 'United States'; }); if (us) $('country').value = us.id;
+  } catch (e) { loaded = false; fail(e); }
+};
+// Uses the site's own bKash / Nagad / Rocket popup
+$('add').addEventListener('click', function () {
+  var amt = Number($('amount').value);
+  if (!(amt >= 10)) return showToast('কমপক্ষে ৳১০ লিখুন', 'info');
+  window.checkoutState = { courseName: 'Wallet Balance', originalPrice: amt, finalPrice: amt, discount: 0 };
+  document.querySelector('input[name="payment_method"][value="' + $('method').value + '"]').checked = true;
+  document.getElementById('checkout-pay-btn').click();
+});
+window.dxSmsDeposit = async function (trx, method, from, amount) {
+  var b = document.getElementById('payment-submit-btn'), text = b.innerText; b.disabled = true;
+  try {
+    var d = await api('deposit', { trxId: trx, method: method, from: from, amount: amount });
+    document.getElementById('payment-modal').classList.add('hidden');
+    showToast(d.status === 'approved' ? 'ব্যালেন্স যোগ হয়েছে' : d.status === 'pending' ? 'যাচাই চলছে, নিজে থেকেই যোগ হবে' : 'ডিপোজিট বাতিল হয়েছে', d.status === 'rejected' ? 'error' : 'success');
+  } catch (e) { fail(e); }
+  b.disabled = false; b.innerText = text; refresh();
+};
+['country', 'service', 'area'].forEach(function (i) { $(i).addEventListener('change', price); });
+$('option').addEventListener('click', function (e) {
+  var b = e.target.closest('button'), s = picked();
+  if (b && s) run(b, async function () { await api('buy', { country: $('country').value, service: s.id, serviceName: s.name, area: $('area').value, shown: shown }); showToast('নাম্বার কেনা হয়েছে', 'success'); });
+});
+page().addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.tab) { tab = d.tab; drawDeps(); }
+  if (d.copy) navigator.clipboard.writeText(d.copy).then(function () { showToast('কপি হয়েছে', 'success'); });
+  if (d.full) { var x = $('sms-' + d.full); x.hidden = !x.hidden; clearTimeout(window.dxSmsTimer); }
+  ['cancel', 'resend', 'archive'].forEach(function (a) { if (d[a]) run(b, function () { return api(a, { id: d[a] }); }); });
+});
+auth.onAuthStateChanged(function (u) { if (u && !page().classList.contains('hidden')) window.dxSms(); else { clearTimeout(window.dxSmsTimer); deps = []; orders = []; ['orders', 'deps', 'legend'].forEach(function (i) { $(i).innerHTML = ''; }); $('bal').textContent = '৳…'; } });
 })();
 </script>
 </body>
