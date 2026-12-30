@@ -6188,11 +6188,20 @@ function drawDeps() {
     return '<div class="nv-item"><b>৳' + d.amount + ' deposit, ' + E(d.method) + '</b> <span style="float:right">' + E(d.status) + '</span><br><small>TrxID ' + E(d.trx) + ', From ***' + E(d.from || '') + ', ' + new Date(d.at).toLocaleString() + (d.note ? '<br>' + E(d.note) : '') + '</small></div>';
   }).join('') || '<p class="dx-empty">No deposits yet.</p>';
 }
+function timeLeft(exp, resent) {
+  var s = Math.max(0, Math.ceil((exp - Date.now()) / 1000));
+  if (!s) return resent ? 'Time is over.' : 'Time is over. Processing your refund…';
+  return '⏳ ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + (resent ? ' left' : ' left. No code means an automatic refund.');
+}
+setInterval(function () {
+  page().querySelectorAll('[data-exp]').forEach(function (el) { el.textContent = timeLeft(Number(el.dataset.exp), (orders.find(function (o) { return o.expiresAt == el.dataset.exp; }) || {}).resent); });
+}, 1000);
 function drawOrders() {
   $('orders').innerHTML = orders.map(function (o) {
     var h = '<div class="nv-card"><b>' + E(o.service) + '</b> <span style="float:right">' + label[o.status] + '</span><br><small>' + E(o.country || '') + (o.area ? ' · Area ' + E(o.area) : '') + (o.tier ? ' · ' + E(o.tier) : '') + ' · ৳' + o.price + '</small>';
     if (o.number) h += '<div class="nv-big">+' + E(o.number.replace('+', '')) + ' ' + btn('copy', o.number, 'Copy') + '</div>';
     if (o.code) h += '<div class="nv-big">' + E(o.code) + '</div>';
+    if (o.status === 'pending' && !o.code && o.expiresAt) h += '<div data-exp="' + Number(o.expiresAt) + '">' + timeLeft(o.expiresAt, o.resent) + '</div>';
     h += '<div class="nv-row">';
     if (o.code) h += btn('copy', o.code, 'Copy code', 'go') + btn('full', o.id, 'Full SMS');
     if (o.status === 'done' && !o.resent) h += btn('resend', o.id, 'Resend');
