@@ -6173,6 +6173,8 @@ var COLORS = { approved: '#15803d', done: '#15803d', rejected: '#b91c1c', refund
 var badge = function (status, text) { return '<span style="float:right;background:' + (COLORS[status] || '#475569') + ';color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700">' + E(text) + '</span>'; };
 var otab = 'all', OTABS = { all: ['All', null], active: ['Active', ['buying', 'pending', 'review']], done: ['Code received', ['done']], refunded: ['Refunded', ['refunded']] };
 var buying = false, codes = null;
+var RESENDS = { Cheap: 0, Standard: 1, Premium: 3 };
+var PERKS = { Cheap: 'One code', Standard: 'One code + 1 resend', Premium: 'One code + up to 3 resends' };
 var services = [], deps = [], orders = [], tab = 'all', shown = 0, loaded = false, seq = 0;
 var page = function () { return document.getElementById('number-verify-page'); };
 async function api(path, body) {
@@ -6210,7 +6212,7 @@ function drawOrders() {
     if (o.status === 'pending' && !o.code && o.expiresAt) h += '<div data-exp="' + Number(o.expiresAt) + '">' + timeLeft(o.expiresAt, o.resent) + '</div>';
     h += '<div class="nv-row">';
     if (o.code) h += btn('copy', o.code, 'Copy code', 'go') + btn('full', o.id, 'Full SMS');
-    if (o.status === 'done' && !o.resent) h += btn('resend', o.id, 'Resend');
+    if (o.status === 'done' && (o.resends || (o.resent ? 1 : 0)) < (RESENDS[o.tier] || 0)) h += btn('resend', o.id, 'Resend');
     if (o.status === 'done' || o.status === 'refunded') h += btn('archive', o.id, 'Archive');
     if (o.status === 'pending' && !o.code) h += btn('cancel', o.id, 'Cancel');
     return h + '</div><div hidden id="nv-sms-' + E(o.id) + '">' + E(o.sms || '') + '</div></div>';
@@ -6255,7 +6257,7 @@ function drawCombos() {
 function drawOptions() {
   var area = picks.area && picks.area.id;
   $('option').innerHTML = options.map(function (o, i) {
-    return '<button type="button" class="nv-opt nv-' + o.tier + '" data-n="' + i + '"><span><b>' + o.tier + '</b>' + (o.best ? ' · Recommended' : '') + '<br><small>' + E(picks.country.name) + ' · ' + E(picks.service.name) + ' · ' + (area ? 'Area ' + area : 'Any area code') + ' · Tap to buy' + (o.same ? '<br>Same number source as ' + o.same : '') + (area ? '<br>Area code +' + fee + ' BDT' : '') + '</small></span><b>৳' + (o.bdt + (area ? fee : 0)) + ' ›</b></button>';
+    return '<button type="button" class="nv-opt nv-' + o.tier + '" data-n="' + i + '"><span><b>' + o.tier + '</b>' + (o.best ? ' · Recommended' : '') + '<br><small>' + E(picks.country.name) + ' · ' + E(picks.service.name) + ' · ' + (area ? 'Area ' + area : 'Any area code') + ' · Tap to buy' + '<br>' + PERKS[o.tier] + (RESENDS[o.tier] ? ' (if the number supports it)' : '') + (area ? '<br>Area code +' + fee + ' BDT' : '') + '</small></span><b>৳' + (o.bdt + (area ? fee : 0)) + ' ›</b></button>';
   }).join('');
 }
 async function changed(key) {
