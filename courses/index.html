@@ -3844,26 +3844,36 @@ body:not(.in-dashboard){padding-bottom:0!important}
                         </div>
                     <div class="dashboard-page hidden" id="number-verify-page">
 <style>
-#number-verify-page{--g:#1e3b2f}
-#number-verify-page .dx-panel{margin-bottom:16px;padding:18px}
+#number-verify-page .dx-panel{margin-bottom:16px;padding:18px;overflow:visible}
 #number-verify-page :is(input,select,button){padding:11px 14px;border-radius:10px;border:1px solid var(--navy-border);background:var(--navy-card);color:var(--text-pure);font:inherit;min-width:0}
 #number-verify-page button{cursor:pointer;font-weight:600}
-#number-verify-page .go{background:#15803d;color:#fff}
-#number-verify-page button.on{background:var(--g);color:#fff}
-.nv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nv-row>*{flex:1 1 130px}
-.nv-hero{background:var(--g);color:#fff;border-radius:14px;padding:22px;margin-bottom:16px}
-.nv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:start}
+#number-verify-page button.go{background:#15803d;color:#fff}
+#number-verify-page button.on{background:#1e3b2f;color:#fff}
+.nv-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nv-row>*{flex:1 1 140px}
+.nv-hero{background:#1e3b2f;color:#fff;border-radius:14px;padding:22px;margin-bottom:16px}
+.nv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;align-items:start}
+.nv-combo{position:relative}
+#number-verify-page .nv-pick{width:100%;text-align:left;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nv-drop{position:absolute;z-index:30;left:0;right:0;min-width:210px;background:var(--navy-card);border:1px solid var(--navy-border);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.nv-drop input{width:100%;box-sizing:border-box}.nv-list{max-height:260px;overflow:auto}
+#number-verify-page .nv-list button{display:flex;gap:10px;align-items:center;width:100%;border:0;text-align:left}
+.nv-combo img{width:22px;height:16px;object-fit:cover;border-radius:2px}
+#number-verify-page button.nv-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:14px;color:#14241c}
+#number-verify-page .nv-Cheap{background:#e3f6e8;border-color:#4ade80}
+#number-verify-page .nv-Standard{background:#e3edfd;border-color:#60a5fa}
+#number-verify-page .nv-Premium{background:#fdf1d3;border-color:#f59e0b}
 .nv-item{border-top:1px solid var(--navy-border);padding:12px 0;overflow-wrap:anywhere}
 .nv-card{border:1px solid #16a34a;border-radius:12px;padding:12px;margin-bottom:12px;overflow-wrap:anywhere}
 .nv-big{font-size:1.4rem;font-weight:800;color:var(--text-pure);margin:8px 0}
 #nv-donut{width:110px;height:110px;flex:0 0 110px;border-radius:50%;-webkit-mask:radial-gradient(transparent 36px,#000 37px);mask:radial-gradient(transparent 36px,#000 37px)}
 </style>
+<h2>Number Verification</h2>
 <div class="nv-hero"><div>Wallet Balance</div><div style="font-size:2rem;font-weight:800" id="nv-bal">৳…</div>
-<div class="nv-row"><input id="nv-amount" type="number" min="10" placeholder="টাকার পরিমাণ" aria-label="টাকার পরিমাণ"><select id="nv-method" aria-label="পেমেন্ট মাধ্যম"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option><option value="rocket">রকেট</option></select><button type="button" id="nv-add">+ Add Balance</button></div></div>
-<div class="dx-panel" style="border-color:#f59e0b"><b>একাধিক নাম্বার কিনবেন?</b> আগে পর্যাপ্ত ব্যালেন্স রাখুন। একসাথে সর্বোচ্চ ৫টি নাম্বার চালু রাখা যাবে। প্রতারণার কাজে ব্যবহার নিষেধ।</div>
+<div class="nv-row"><input id="nv-amount" type="number" min="10" placeholder="Amount (BDT)" aria-label="Amount"><select id="nv-method" aria-label="Payment method"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option></select><button type="button" id="nv-add">+ Add Balance</button></div></div>
+<div class="dx-panel" style="border-color:#f59e0b"><b>Buying more than one number?</b> Keep enough balance first. You can have at most 5 active numbers at a time. Use for fraud is not allowed.</div>
 <div class="nv-cols">
-<section class="dx-panel"><div class="nv-row"><label>Country<br><select id="nv-country" style="width:100%"></select></label><label>Service<br><input id="nv-service" list="nv-services" placeholder="সাইট লিখুন" style="width:100%"><datalist id="nv-services"></datalist></label><label>Area Code (ঐচ্ছিক)<br><input id="nv-area" inputmode="numeric" maxlength="3" placeholder="যেমন 212" style="width:100%"></label></div>
-<div id="nv-option" style="padding:24px 0;text-align:center">দেশ ও সার্ভিস বাছাই করলে অপশন এখানে দেখাবে।</div><small>কেনার পরেই নাম্বার দেখা যাবে। অপশনে চাপ দিলে ওয়ালেট থেকে টাকা কেটে কেনা হবে।</small></section>
+<section class="dx-panel"><div class="nv-row"><div>Country<div class="nv-combo" id="nv-country"></div></div><div>Service<div class="nv-combo" id="nv-service"></div></div><div>Area Code (optional)<div class="nv-combo" id="nv-area"></div></div></div>
+<div id="nv-option" style="padding:14px 0">Select a country and service. Available options will show here.</div><small>The number is shown only after purchase. Tapping an option buys it from your wallet.</small></section>
 <section class="dx-panel"><h3>Your verifications</h3><div id="nv-orders"></div></section></div>
 <div class="nv-cols">
 <section class="dx-panel"><h3>Deposit requests</h3><div class="nv-row" id="nv-tabs"></div><div id="nv-deps"></div></section>
@@ -5585,7 +5595,8 @@ if (targetPageId === 'support-page' && window.dxSupport) window.dxSupport();
                 document.getElementById('payment-submit-btn').disabled = true;
                 document.getElementById('payment-submit-btn').innerText = 'VERIFYING...';
                 try {
-                    const ts = await db.collection('automated_bkash_trx').where('trxId', '==', t).get();
+                    const ref = await db.collection('automated_bkash_trx').doc(t.replace(/\//g, '')).get();
+                    const ts = { empty: !ref.exists, docs: [ref] };
                     if (ts.empty) {
                         document.getElementById('payment-submit-btn').disabled = false;
                         document.getElementById('payment-submit-btn').innerText = 'পেমেন্ট যাচাই করুন';
@@ -6175,8 +6186,14 @@ document.querySelectorAll(".app-apk-link").forEach(function (a) { a.href = APP_A
 </script>
 <script>
 (function () {
-var SMS_API = 'https://YOUR-WORKER.workers.dev';
+var SMS_API = 'https://sms-api.arafatislamshofiqul.workers.dev';
 var $ = function (i) { return document.getElementById('nv-' + i); }, E = escHtml;
+var COLORS = { approved: '#15803d', done: '#15803d', rejected: '#b91c1c', refunded: '#1d4ed8', pending: '#b45309', buying: '#475569', review: '#475569' };
+var badge = function (status, text) { return '<span style="float:right;background:' + (COLORS[status] || '#475569') + ';color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700">' + E(text) + '</span>'; };
+var otab = 'all', OTABS = { all: ['All', null], active: ['Active', ['buying', 'pending', 'review']], done: ['Code received', ['done']], refunded: ['Refunded', ['refunded']] };
+var buying = false, codes = null;
+var RESENDS = { Cheap: 0, Standard: 1, Premium: 3 };
+var PERKS = { Cheap: 'One code', Standard: 'One code + 1 resend', Premium: 'One code + up to 3 resends' };
 var services = [], deps = [], orders = [], tab = 'all', shown = 0, loaded = false, seq = 0;
 var page = function () { return document.getElementById('number-verify-page'); };
 async function api(path, body) {
@@ -6185,7 +6202,7 @@ async function api(path, body) {
   var d = await r.json(); if (!r.ok) throw new Error(d.error); return d;
 }
 var fail = function (e) { showToast(E(e.message), 'error'); };
-var label = { buying: 'কেনা হচ্ছে', pending: 'কোডের অপেক্ষায়', done: 'Code received', refunded: 'টাকা ফেরত', review: 'যাচাই চলছে' };
+var label = { buying: 'Buying', pending: 'Waiting for code', done: 'Code received', refunded: 'Refunded', review: 'Under review' };
 var btn = function (act, id, text, cls) { return '<button type="button" class="' + (cls || '') + '" data-' + act + '="' + E(id) + '">' + text + '</button>'; };
 function drawDeps() {
   $('tabs').innerHTML = ['all', 'pending', 'approved', 'rejected'].map(function (t) {
@@ -6193,60 +6210,101 @@ function drawDeps() {
     return btn('tab', t, t[0].toUpperCase() + t.slice(1) + ' (' + n + ')', t === tab ? 'on' : '');
   }).join('');
   $('deps').innerHTML = deps.filter(function (d) { return tab === 'all' || d.status === tab; }).map(function (d) {
-    return '<div class="nv-item"><b>৳' + d.amount + ' deposit, ' + E(d.method) + '</b> <span style="float:right">' + E(d.status) + '</span><br><small>TrxID ' + E(d.trx) + ', From ***' + E(d.from || '') + ', ' + new Date(d.at).toLocaleString() + (d.note ? '<br>' + E(d.note) : '') + '</small></div>';
-  }).join('') || '<p class="dx-empty">কোনো ডিপোজিট নেই।</p>';
+    return '<div class="nv-item"><b>৳' + d.amount + ' deposit, ' + E(d.method) + '</b> ' + badge(d.status, d.status[0].toUpperCase() + d.status.slice(1)) + '<br><small>TrxID ' + E(d.trx) + ', From ***' + E(d.from || '') + ', ' + new Date(d.at).toLocaleString() + (d.note ? '<br>' + E(d.note) : '') + '</small></div>';
+  }).join('') || '<p class="dx-empty">No deposits yet.</p>';
 }
+function timeLeft(exp, resent) {
+  var s = Math.max(0, Math.ceil((exp - Date.now()) / 1000));
+  if (!s) return resent ? 'Time is over.' : 'Time is over. Processing your refund…';
+  return '⏳ ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + (resent ? ' left' : ' left. No code means an automatic refund.');
+}
+setInterval(function () {
+  page().querySelectorAll('[data-exp]').forEach(function (el) { el.textContent = timeLeft(Number(el.dataset.exp), (orders.find(function (o) { return o.expiresAt == el.dataset.exp; }) || {}).resent); });
+}, 1000);
 function drawOrders() {
-  $('orders').innerHTML = orders.map(function (o) {
-    var h = '<div class="nv-card"><b>' + E(o.service) + '</b> <span style="float:right">' + label[o.status] + '</span><br><small>৳' + o.price + '</small>';
+  var inTab = function (o, k) { return !OTABS[k][1] || OTABS[k][1].indexOf(o.status) > -1; };
+  var bar = '<div class="nv-row">' + Object.keys(OTABS).map(function (k) { return '<button type="button" data-otab="' + k + '" class="' + (k === otab ? 'go' : '') + '">' + OTABS[k][0] + ' (' + orders.filter(function (o) { return inTab(o, k); }).length + ')</button>'; }).join('') + '</div>';
+  $('orders').innerHTML = bar + (orders.filter(function (o) { return inTab(o, otab); }).map(function (o) {
+    var h = '<div class="nv-card"><b>' + E(o.service) + '</b> ' + badge(o.status, label[o.status]) + '<br><small>' + E(o.country || '') + (o.area ? ' · Area ' + E(o.area) : '') + (o.tier ? ' · ' + E(o.tier) : '') + ' · ৳' + o.price + (o.at ? ' · ' + new Date(o.at).toLocaleString() : '') + '</small>';
     if (o.number) h += '<div class="nv-big">+' + E(o.number.replace('+', '')) + ' ' + btn('copy', o.number, 'Copy') + '</div>';
     if (o.code) h += '<div class="nv-big">' + E(o.code) + '</div>';
+    if (o.status === 'pending' && !o.code && o.expiresAt) h += '<div data-exp="' + Number(o.expiresAt) + '">' + timeLeft(o.expiresAt, o.resent) + '</div>';
     h += '<div class="nv-row">';
     if (o.code) h += btn('copy', o.code, 'Copy code', 'go') + btn('full', o.id, 'Full SMS');
-    if (o.status === 'done' && !o.resent) h += btn('resend', o.id, 'Resend');
+    if (o.status === 'done' && (o.resends || (o.resent ? 1 : 0)) < (RESENDS[o.tier] || 0)) h += btn('resend', o.id, 'Resend');
     if (o.status === 'done' || o.status === 'refunded') h += btn('archive', o.id, 'Archive');
-    if (o.status === 'pending' && !o.code) h += btn('cancel', o.id, 'বাতিল করুন');
+    if (o.status === 'pending' && !o.code) h += btn('cancel', o.id, 'Cancel');
     return h + '</div><div hidden id="nv-sms-' + E(o.id) + '">' + E(o.sms || '') + '</div></div>';
-  }).join('') || '<p class="dx-empty">এখনো কোনো নাম্বার কেনেননি।</p>';
+  }).join('') || '<p class="dx-empty">No numbers here.</p>');
 }
 async function refresh() {
   clearTimeout(window.dxSmsTimer);
   if (!auth.currentUser || page().classList.contains('hidden')) return;
   try {
     var d = await api('me'), s = d.stats, total = s.debit + s.credit + s.refund || 1;
-    deps = d.deposits; orders = d.orders; $('bal').textContent = '৳' + d.balance; drawDeps(); drawOrders();
+    deps = d.deposits; orders = d.orders;
+    if (codes && orders.some(function (o) { return o.code && codes[o.id] !== o.code; })) showToast('Your code has arrived', 'success');
+    codes = {}; orders.forEach(function (o) { codes[o.id] = o.code; }); $('bal').textContent = '৳' + d.balance; drawDeps(); drawOrders();
     var a = s.debit / total * 100, b = a + s.credit / total * 100;
     $('donut').style.background = 'conic-gradient(#dc2626 ' + a + '%, #0f766e 0 ' + b + '%, #2563eb 0)';
     $('legend').innerHTML = [['#dc2626', 'Debit', s.debit], ['#0f766e', 'Credit', s.credit], ['#2563eb', 'Refund', s.refund]].map(function (x) { return '<div><span style="color:' + x[0] + '">■</span> ' + x[1] + ': ৳' + x[2] + '</div>'; }).join('');
     if (orders.some(function (o) { return o.status === 'pending'; }) || deps.some(function (x) { return x.status === 'pending'; })) window.dxSmsTimer = setTimeout(refresh, 7000);
-  } catch (e) { fail(e); }
+  } catch (e) { fail(e); window.dxSmsTimer = setTimeout(refresh, 15000); }
 }
-var picked = function () { return services.find(function (x) { return x.name === $('service').value; }); };
-async function price() {
-  var s = picked(), n = ++seq;
-  if (!s) { $('option').textContent = 'দেশ ও সার্ভিস বাছাই করলে অপশন এখানে দেখাবে।'; return; }
-  $('option').textContent = 'দাম দেখা হচ্ছে…';
-  try {
-    var d = await api('price', { country: $('country').value, service: s.id, area: $('area').value });
-    if (n !== seq) return; shown = d.bdt;
-    $('option').innerHTML = '<button type="button" class="go" style="width:100%">' + E(s.name) + ': ৳' + d.bdt + (d.rate ? ' (সফলতার হার ' + d.rate + '%)' : '') + ' দিয়ে কিনুন</button>';
-  } catch (e) { if (n === seq) $('option').textContent = e.message; }
+var picks = { country: null, service: null, area: null }, countries = [], options = [], fee = 0;
+var AREAS = '201 202 203 205 206 207 208 209 210 212 213 214 215 216 217 218 219 220 223 224 225 228 229 231 234 239 240 248 251 252 253 254 256 260 262 267 269 270 272 276 279 281 301 302 303 304 305 307 308 309 310 312 313 314 315 316 317 318 319 320 321 323 325 326 330 331 332 334 336 337 339 346 347 351 352 360 361 364 380 385 386 401 402 404 405 406 407 408 409 410 412 413 414 415 417 419 423 424 425 430 432 434 435 440 442 443 445 447 458 463 464 469 470 475 478 479 480 484 501 502 503 504 505 507 508 509 510 512 513 515 516 517 518 520 530 531 534 539 540 541 551 559 561 562 563 564 567 570 571 572 573 574 575 580 585 586 601 602 603 605 606 607 608 609 610 612 614 615 616 617 618 619 620 623 626 628 629 630 631 636 640 641 646 650 651 657 659 660 661 662 667 669 678 680 681 682 689 701 702 703 704 706 707 708 712 713 714 715 716 717 718 719 720 724 725 726 727 731 732 734 737 740 743 747 754 757 760 762 763 765 769 770 772 773 774 775 779 781 785 786 801 802 803 804 805 806 808 810 812 813 814 815 816 817 818 820 828 830 831 832 838 839 840 843 845 847 848 850 854 856 857 858 859 860 862 863 864 865 870 872 878 901 903 904 906 907 908 909 910 912 913 914 915 916 917 918 919 920 925 928 929 930 931 934 936 937 938 940 941 945 947 949 951 952 954 956 959 970 971 972 973 978 979 980 984 985 986 989'.split(' ');
+var flag = function (c) { return c && c.code ? '<img loading="lazy" alt="" src="https://flagcdn.com/w40/' + E(c.code) + '.png">' : ''; };
+// searchable dropdown
+function combo(key, items, empty) {
+  var box = $(key), cur = picks[key];
+  box.innerHTML = '<button type="button" class="nv-pick"' + (items.length ? '' : ' disabled') + '><span>' + flag(cur) + ' ' + E(cur ? cur.name : empty) + '</span><span>▾</span></button><div class="nv-drop" hidden><input placeholder="Search…"><div class="nv-list"></div></div>';
+  var drop = box.querySelector('.nv-drop'), input = drop.querySelector('input'), list = drop.querySelector('.nv-list');
+  var draw = function () {
+    var q = input.value.toLowerCase();
+    list.innerHTML = items.filter(function (x) { return x.name.toLowerCase().indexOf(q) > -1; }).slice(0, 400).map(function (x) { return '<button type="button" data-i="' + items.indexOf(x) + '">' + flag(x) + E(x.name) + '</button>'; }).join('') || 'No match';
+  };
+  box.querySelector('.nv-pick').onclick = function () { var open = drop.hidden; page().querySelectorAll('.nv-drop').forEach(function (d) { d.hidden = true; }); drop.hidden = !open; if (open) { draw(); input.focus(); } };
+  input.oninput = draw;
+  list.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; picks[key] = items[b.dataset.i]; drop.hidden = true; changed(key); };
+}
+function drawCombos() {
+  combo('country', countries, 'Select country (' + countries.length + ')');
+  combo('service', picks.country ? services : [], 'Select service');
+  var us = picks.country && picks.country.code === 'us' && picks.service;
+  combo('area', us ? [{ id: '', name: 'Any area code' }].concat(AREAS.map(function (a) { return { id: a, name: 'Area ' + a }; })) : [], 'Any area code');
+}
+function drawOptions() {
+  var area = picks.area && picks.area.id;
+  $('option').innerHTML = options.map(function (o, i) {
+    return '<button type="button" class="nv-opt nv-' + o.tier + '" data-n="' + i + '"><span><b>' + o.tier + '</b>' + (o.best ? ' · Recommended' : '') + '<br><small>' + E(picks.country.name) + ' · ' + E(picks.service.name) + ' · ' + (area ? 'Area ' + area : 'Any area code') + ' · Tap to buy' + '<br>' + PERKS[o.tier] + (RESENDS[o.tier] ? ' (if the number supports it)' : '') + (area ? '<br>Area code +' + fee + ' BDT' : '') + '</small></span><b>৳' + (o.bdt + (area ? fee : 0)) + ' ›</b></button>';
+  }).join('');
+}
+async function changed(key) {
+  if (key === 'area') { drawCombos(); if (options.length) drawOptions(); return; }
+  if (key === 'country') picks.service = null;
+  picks.area = null; options = []; drawCombos();
+  var n = ++seq;
+  if (!picks.service) { $('option').textContent = 'Select a country and service. Available options will show here.'; return; }
+  $('option').textContent = 'Checking prices…';
+  try { var d = await api('options', { country: picks.country.id, service: picks.service.id }); if (n !== seq) return; options = d.options; fee = d.fee; drawOptions(); }
+  catch (e) { if (n === seq) $('option').textContent = e.message; }
 }
 async function run(b, fn) { b.disabled = true; try { await fn(); } catch (e) { fail(e); } b.disabled = false; refresh(); }
 window.dxSms = async function () {
   setTimeout(refresh, 0);
-  if (loaded) return; loaded = true;
+  if (loaded) return; loaded = true; drawCombos();
   try {
-    var d = await api('catalog'); services = d.services;
-    $('services').innerHTML = services.map(function (x) { return '<option value="' + E(x.name) + '">'; }).join('');
-    $('country').innerHTML = d.countries.map(function (x) { return '<option value="' + E(x.id) + '">' + E(x.name) + '</option>'; }).join('');
-    var us = d.countries.find(function (x) { return x.name === 'United States'; }); if (us) $('country').value = us.id;
+    var d = await api('catalog'), top = ['bd', 'us', 'gb', 'in'];
+    var rank = function (c) { var i = top.indexOf(c.code); return i < 0 ? 9 : i; };
+    services = d.services.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    countries = d.countries.sort(function (a, b) { return rank(a) - rank(b) || a.name.localeCompare(b.name); });
+    drawCombos();
   } catch (e) { loaded = false; fail(e); }
 };
 // Uses the site's own bKash / Nagad / Rocket popup
 $('add').addEventListener('click', function () {
   var amt = Number($('amount').value);
-  if (!(amt >= 10)) return showToast('কমপক্ষে ৳১০ লিখুন', 'info');
+  if (!(amt >= 10)) return showToast('Enter at least ৳10', 'info');
   window.checkoutState = { courseName: 'Wallet Balance', originalPrice: amt, finalPrice: amt, discount: 0 };
   document.querySelector('input[name="payment_method"][value="' + $('method').value + '"]').checked = true;
   document.getElementById('checkout-pay-btn').click();
@@ -6256,23 +6314,27 @@ window.dxSmsDeposit = async function (trx, method, from, amount) {
   try {
     var d = await api('deposit', { trxId: trx, method: method, from: from, amount: amount });
     document.getElementById('payment-modal').classList.add('hidden');
-    showToast(d.status === 'approved' ? 'ব্যালেন্স যোগ হয়েছে' : d.status === 'pending' ? 'যাচাই চলছে, নিজে থেকেই যোগ হবে' : 'ডিপোজিট বাতিল হয়েছে', d.status === 'rejected' ? 'error' : 'success');
+    showToast(d.status === 'approved' ? 'Balance added' : d.status === 'pending' ? 'Verifying. It will be added automatically.' : 'Deposit rejected', d.status === 'rejected' ? 'error' : 'success');
   } catch (e) { fail(e); }
   b.disabled = false; b.innerText = text; refresh();
 };
-['country', 'service', 'area'].forEach(function (i) { $(i).addEventListener('change', price); });
 $('option').addEventListener('click', function (e) {
-  var b = e.target.closest('button'), s = picked();
-  if (b && s) run(b, async function () { await api('buy', { country: $('country').value, service: s.id, serviceName: s.name, area: $('area').value, shown: shown }); showToast('নাম্বার কেনা হয়েছে', 'success'); });
+  var b = e.target.closest('button'); if (!b) return;
+  var o = options[b.dataset.n], area = (picks.area && picks.area.id) || '';
+  if (buying) return;
+  buying = true; $('option').style.opacity = '0.5'; showToast('Buying your number…', 'info');
+  var done = function () { buying = false; $('option').style.opacity = ''; };
+  run(b, async function () { try { await api('buy', { country: picks.country.id, countryName: picks.country.name, service: picks.service.id, serviceName: picks.service.name, tier: o.tier, area: area, shown: o.bdt + (area ? fee : 0) }); showToast('Number purchased', 'success'); } finally { done(); } });
 });
 page().addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
   if (d.tab) { tab = d.tab; drawDeps(); }
-  if (d.copy) navigator.clipboard.writeText(d.copy).then(function () { showToast('কপি হয়েছে', 'success'); });
+  if (d.otab) { otab = d.otab; drawOrders(); }
+  if (d.copy) navigator.clipboard.writeText(d.copy).then(function () { showToast('Copied', 'success'); });
   if (d.full) { var x = $('sms-' + d.full); x.hidden = !x.hidden; clearTimeout(window.dxSmsTimer); }
   ['cancel', 'resend', 'archive'].forEach(function (a) { if (d[a]) run(b, function () { return api(a, { id: d[a] }); }); });
 });
-auth.onAuthStateChanged(function (u) { if (u && !page().classList.contains('hidden')) window.dxSms(); else { clearTimeout(window.dxSmsTimer); deps = []; orders = []; ['orders', 'deps', 'legend'].forEach(function (i) { $(i).innerHTML = ''; }); $('bal').textContent = '৳…'; } });
+auth.onAuthStateChanged(function (u) { if (u && !page().classList.contains('hidden')) window.dxSms(); else { clearTimeout(window.dxSmsTimer); deps = []; orders = []; codes = null; ['orders', 'deps', 'legend'].forEach(function (i) { $(i).innerHTML = ''; }); $('bal').textContent = '৳…'; } });
 })();
 </script>
 </body>
