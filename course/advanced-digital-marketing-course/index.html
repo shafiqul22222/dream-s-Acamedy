@@ -3874,6 +3874,14 @@ body:not(.in-dashboard){padding-bottom:0!important}
 #number-verify-page .nv-Premium{background:#fdf1d3;border-color:#f59e0b}
 .nv-item{border-top:1px solid var(--navy-border);padding:12px 0;overflow-wrap:anywhere}
 .nv-card{border:1px solid #16a34a;border-radius:12px;padding:12px;margin-bottom:12px;overflow-wrap:anywhere}
+#number-verify-page button.nv-ico{flex:0 0 36px;width:36px;height:36px;min-width:0;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+#number-verify-page button.nv-ico:disabled{opacity:.35;cursor:default}
+.nv-ico svg{width:17px;height:17px;pointer-events:none}
+.nv-line{display:flex;align-items:center;gap:8px;margin:10px 0}
+.nv-line .nv-big{margin:0}
+.nv-otp{justify-content:flex-end}
+.nv-code{border:1px dashed var(--navy-border);border-radius:10px;padding:6px 14px;font-size:1.4rem;font-weight:800;letter-spacing:4px;color:var(--text-pure);min-width:120px;text-align:center}
+.nv-card .nv-row>*{flex:1 1 calc(50% - 10px)}
 .nv-big{font-size:1.4rem;font-weight:800;color:var(--text-pure);margin:8px 0}
 #nv-donut{width:110px;height:110px;flex:0 0 110px;border-radius:50%;-webkit-mask:radial-gradient(transparent 36px,#000 37px);mask:radial-gradient(transparent 36px,#000 37px)}
 </style>
@@ -6212,6 +6220,8 @@ async function api(path, body) {
   var d = await r.json(); if (!r.ok) throw new Error(d.error); return d;
 }
 var fail = function (e) { showToast(E(e.message), 'error'); };
+var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+var ico = function (value, name) { return '<button type="button" class="nv-ico" aria-label="Copy ' + name + '" title="Copy ' + name + '"' + (value ? ' data-copy="' + E(value) + '"' : ' disabled') + '>' + ICON + '</button>'; };
 var label = { buying: 'Buying', pending: 'Waiting for code', done: 'Code received', refunded: 'Refunded', review: 'Under review' };
 var btn = function (act, id, text, cls) { return '<button type="button" class="' + (cls || '') + '" data-' + act + '="' + E(id) + '">' + text + '</button>'; };
 function drawDeps() {
@@ -6236,9 +6246,10 @@ function drawOrders() {
   var bar = '<div class="nv-row">' + Object.keys(OTABS).map(function (k) { return '<button type="button" data-otab="' + k + '" class="' + (k === otab ? 'go' : '') + '">' + OTABS[k][0] + ' (' + orders.filter(function (o) { return inTab(o, k); }).length + ')</button>'; }).join('') + '</div>';
   $('orders').innerHTML = bar + (orders.filter(function (o) { return inTab(o, otab); }).map(function (o) {
     var h = '<div class="nv-card"><b>' + E(o.service) + '</b> ' + badge(o.status, label[o.status]) + '<br><small>' + E(o.country || '') + (o.area ? ' · Area ' + E(o.area) : '') + (o.tier ? ' · ' + E(o.tier) : '') + ' · ৳' + o.price + (o.at ? ' · ' + new Date(o.at).toLocaleString() : '') + '</small>';
-    if (o.number) h += '<div class="nv-big">+' + E(o.number.replace('+', '')) + ' ' + btn('copy', o.number, 'Copy') + '</div>';
-    if (o.code) h += '<div class="nv-big">' + E(o.code) + '</div>';
-    if (o.status === 'pending' && !o.code && o.expiresAt) h += '<div data-exp="' + Number(o.expiresAt) + '">' + timeLeft(o.expiresAt, o.resent) + '</div>';
+    var code = o.status === 'pending' ? '' : o.code || ''; // while waiting for a resend, show stars again
+    if (o.number) h += '<div class="nv-line"><span class="nv-big">+' + E(o.number.replace('+', '')) + '</span>' + ico(o.number, 'number') + '</div>';
+    if (o.number && (code || o.status === 'pending')) h += '<div class="nv-line nv-otp"><small>OTP</small><span class="nv-code">' + (code ? E(code) : '*****') + '</span>' + ico(code, 'OTP') + '</div>';
+    if (o.status === 'pending' && o.expiresAt) h += '<div data-exp="' + Number(o.expiresAt) + '">' + timeLeft(o.expiresAt, o.resent) + '</div>';
     h += '<div class="nv-row">';
     if (o.code) h += btn('copy', o.code, 'Copy code', 'go') + btn('full', o.id, 'Full SMS');
     if (o.status === 'done' && (o.resends || (o.resent ? 1 : 0)) < (RESENDS[o.tier] || 0)) h += btn('resend', o.id, 'Resend');
